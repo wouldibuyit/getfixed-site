@@ -73,9 +73,11 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .note{font-size:13px;color:var(--muted)}
 .vs{padding:40px 0 44px;background:#fff}
 .vs-h{font-size:clamp(30px,7vw,46px);line-height:1}
-.vs-sub{font-size:18px;color:var(--muted);margin-top:10px}
+.vs-sub{font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4}
+.vs-h span{color:var(--blue)}
+.vs-sub b{color:var(--navy)}
 .vs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
-@media(min-width:860px){.vs-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+@media(min-width:860px){.vs-grid{max-width:620px}}
 .vs-col{border-radius:22px;padding:20px}
 .vs-tag{white-space:nowrap;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
 .vs-time{margin-top:16px;font-size:16px}
@@ -124,17 +126,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </div></div>
 
 <div class="vs"><div class="wrap">
-<h2 class="vs-h">Skip the legwork</h2>
-<p class="vs-sub">Finding a good tradie shouldn't take your whole evening.</p>
+<h2 class="vs-h">No searching. <span>No guessing.</span></h2>
+<p class="vs-sub">Most people spend <b>half an hour</b> searching, ringing around and reading reviews. We do it for you.</p>
 <div class="vs-grid">
-<div class="vs-col google">
-<div class="vs-top"><p class="vs-tag">Doing it yourself</p><p class="vs-big">30 mins</p></div>
-<ul class="g-dots">
-<li>Work out what the problem is</li>
-<li>Compare tradies and reviews</li>
-<li>Guess what a fair price is</li>
-</ul>
-</div>
 <div class="vs-col gf">
 <div class="vs-top"><p class="vs-tag">With Get Fixed</p><p class="vs-big">1 min</p></div>
 <ol class="vs-steps">
