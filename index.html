@@ -111,12 +111,27 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <!-- RESULTS -->
 <section id="v-fix" class="view hide">
 <style>
-.rs{max-width:760px;margin:0 auto;padding:20px 20px 64px;display:grid;gap:18px}
-.rs .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;min-height:44px;text-decoration:none;color:var(--blue)}
-.step{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px}
-.step-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.step-h .dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
-.step-h h2{font-stretch:100%;text-transform:none;letter-spacing:0;font-size:15px;font-weight:800;color:var(--muted);line-height:1.2}
+#v-fix{background:var(--soft)}
+.rs{max-width:760px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:18px}
+.sum{background:var(--blue);color:#fff}
+.sum .in2{max-width:760px;margin:0 auto;padding:18px 20px 22px}
+.sum .back{color:#fff}
+.sum h1{font-stretch:100%;text-transform:none;letter-spacing:-.01em;font-size:clamp(24px,5.5vw,30px);font-weight:800;line-height:1.15;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:flex;gap:12px;align-items:center;background:#fff;color:var(--navy);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:64px}
+.tile .tn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.tile small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.tile b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.sum .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;min-height:44px;text-decoration:none}
+.step{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 rgba(14,22,96,.06),0 8px 24px rgba(14,22,96,.08);scroll-margin-top:76px}
+.step-b{padding:20px}
+.step-h{display:flex;align-items:center;gap:12px;padding:14px 20px;color:#fff}
+.s1 .step-h,.t1 .tn{background:var(--navy)}
+.s2 .step-h{background:var(--yel);color:var(--navy)}.t2 .tn{background:#E0A800}
+.s3 .step-h,.t3 .tn{background:var(--blue)}
+.step-h .dot{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}
+.step-h h2{font-stretch:100%;text-transform:none;letter-spacing:0;font-size:19px;font-weight:800;color:inherit;line-height:1.2}
 .big{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
 .issue{display:flex;gap:14px;align-items:flex-start}
 .issue img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:14px}
@@ -173,27 +188,38 @@ details.inc ul{margin:4px 0 0;padding-left:18px}
 .acts .btn{min-height:54px;font-size:18px}
 .acts .web{justify-self:center;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 .empty{background:var(--soft);border-radius:16px;padding:18px}
-.how{background:var(--soft);border-radius:16px;padding:16px;font-size:15px;line-height:1.55}
+.how{background:#fff;border-radius:16px;padding:16px;font-size:15px;line-height:1.55;color:var(--muted)}
+.how b{color:var(--navy)}
 .how b{font-weight:800}
 </style>
-<div class="rs">
+<div class="sum"><div class="in2">
 <a class="back" href="#home">← Start a new search</a>
+<h1>Here's what we found</h1>
+<div class="tiles">
+<a class="tile t1" href="#s1"><span class="tn">1</span><span><small>The problem</small><b id="tProb"></b></span></a>
+<a class="tile t2" href="#s2"><span class="tn">2</span><span><small>Fair price</small><b id="tPrice"></b></span></a>
+<a class="tile t3" href="#s3"><span class="tn">3</span><span><small>Who to call</small><b id="tWho"></b></span></a>
+</div>
+</div></div>
+<div class="rs">
 
-<div class="step" id="s1">
+<div class="step s1" id="s1">
 <div class="step-h"><span class="dot">1</span><h2>What we think it is</h2></div>
+<div class="step-b">
 <div class="issue"><img id="rPhoto" class="hide" alt="Your photo"><div><p class="big" id="rTitle"></p><p class="plain hide" id="rWhat"></p></div></div>
 <p class="urgent hide" id="rUrgent">Needs attention today</p>
 <p class="safety hide" id="rSafety" role="note"></p>
 <div class="alt hide" id="rAlt"></div>
-</div>
+</div></div>
 
-<div class="step" id="s2">
+<div class="step s2" id="s2">
 <div class="step-h"><span class="dot">2</span><h2>What it should cost</h2></div>
-<div id="rPrice"></div>
+<div class="step-b" id="rPrice"></div>
 </div>
 
-<div class="step" id="s3">
+<div class="step s3" id="s3">
 <div class="step-h"><span class="dot">3</span><h2>Who to call</h2></div>
+<div class="step-b">
 <div class="callfirst" id="rFirst"></div>
 <p class="top3" id="rFor"></p>
 <div class="sort" role="tablist" id="tabs"><span>Sort by</span>
@@ -202,7 +228,7 @@ details.inc ul{margin:4px 0 0;padding-left:18px}
 <button role="tab" data-m="fastest" aria-selected="false">Fastest</button>
 </div>
 <div class="picks" id="picks" aria-live="polite"></div>
-</div>
+</div></div>
 
 <div class="how" id="rFoot"></div>
 </div>
@@ -351,6 +377,7 @@ function show(v) {
 }
 function go(v) { if (location.hash === '#' + v) show(v); else location.hash = v; }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+document.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) return; e.preventDefault(); document.querySelector(t.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); });
 
 // catalog
 async function loadCatalog() {
@@ -454,6 +481,10 @@ const an = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 function renderResults(r) {
   const j = r.job, sub = $('suburb').value;
   const m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null;
+  // summary tiles
+  $('tProb').textContent = j.problem;
+  $('tPrice').textContent = j.price ? `${money(j.price.low)} to ${money(j.price.high)}` : 'Get an itemised quote';
+  $('tWho').textContent = 'Call ' + (j.first ? an(lower(j.first.label)) : an(lower(j.trade)));
   // 1. what it is
   $('rTitle').textContent = j.problem;
   const showPhoto = !!(m && state.photo);
