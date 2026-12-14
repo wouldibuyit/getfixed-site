@@ -217,6 +217,19 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct q{display:block;margin:0 14px 10px;padding:10px 12px;background:#f6f4ee;border-radius:12px;font-size:15px;line-height:1.4;color:#3a3f57;quotes:none}
 .ct q small{display:block;margin-top:4px;font-size:12px;color:#8a8d99}
 .ct q small a{color:inherit}
+.ct .gsum{margin:0 14px 10px;padding:10px 12px;border:2px solid #1E5BB8;border-radius:12px;background:#F3F7FD}
+.ct .gsum .sh{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1E5BB8}
+.ct .gsum .ld{margin:0;color:#6B6455;font-size:14px}
+.ct .gsum ul{list-style:none;margin:0;padding:0}
+.ct .gsum li{display:block;padding:6px 0;border-top:1px solid #DCE6F5;font-size:15px;line-height:1.35;color:#24283A}
+.ct .gsum li:first-child{border-top:0}
+.ct .gsum li b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#1E5BB8}
+.ct .gsum li.neg b{color:#A0410D}
+.ct .gsum li::before{content:none}
+.ct .gsum .src{margin-top:6px;font-size:12px;color:#6B6455}
+.ct .gsum .src summary{cursor:pointer}
+.ct .gsum .src ol{margin:4px 0 0 18px;padding:0}
+.ct .gsum .src a{color:#1E5BB8}
 .ct .said{margin:0 14px 10px;border-top:1px dashed #D8D2C4;padding-top:8px}
 .ct .said .sh{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6B6455}
 .ct .said q{margin-left:0;margin-right:0}
@@ -508,6 +521,7 @@ function card(p, i) {
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
+    ${p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
     ${p.review ? gq(p.review) : ''}
     ${p.on_price || p.on_service ? `<div class="said"><p class="sh">What customers say</p>${p.on_price ? gq(p.on_price, 'On price') : ''}${p.on_service ? gq(p.on_service, 'On service') : ''}</div>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
@@ -563,6 +577,24 @@ async function narrate(r, m, intro) {
   sidePanel(r);
 }
 function an(w) { const plain = w.replace(/<[^>]+>/g, ''); return (/^[aeiou]/i.test(plain) ? 'an ' : 'a ') + w; }
+// What all of a tradie's Google reviews say, read by Gemini from Google Maps. Loads after the cards so nothing waits on it.
+const SUM_ROWS = [['price', 'Price'], ['reliability', 'Turning up'], ['quality', 'The work'], ['communication', 'Explaining things'], ['complaints', 'Repeat complaints']];
+function loadSummaries(box) {
+  box.querySelectorAll('.gsum[data-id]').forEach(async (el) => {
+    try {
+      const r = await call('gf-api', { action: 'summary', tradie_id: el.dataset.id });
+      if (!r || !r.summary) { el.remove(); return; }
+      const rows = SUM_ROWS.filter(([k]) => r.summary[k] && !/^not mentioned/i.test(r.summary[k]))
+        .map(([k, label]) => `<li class="${k === 'complaints' && !/^none/i.test(r.summary[k]) ? 'neg' : ''}"><b>${label}</b><span>${esc(r.summary[k])}</span></li>`).join('');
+      if (!rows) { el.remove(); return; }
+      el.innerHTML = `<p class="sh">${el.querySelector('.sh').textContent}</p><ul>${rows}</ul>
+        <details class="src"><summary>${esc(r.disclosure || 'Summarized with Gemini')} from <span translate="no">Google Maps</span> reviews · Sources (${r.sources.length})</summary>
+        <ol>${r.sources.map((x) => `<li><a href="${esc(x.uri)}" target="_blank" rel="noopener nofollow">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+      // the full summary replaces the two single-review quotes
+      const said = el.parentElement && el.parentElement.querySelector('.said'); if (said) said.remove();
+    } catch { el.remove(); }
+  });
+}
 async function showPicks(r, lead) {
   if (!r.picks.length) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
@@ -572,6 +604,7 @@ async function showPicks(r, lead) {
     if (top.confirmed && pickLine(top)) await say(`<b>1. ${esc(top.name)}</b> is my pick: ${esc(pickLine(top))}.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
+    loadSummaries(c);
     if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
   }
   add(node('fine', 'Nobody pays to be recommended. Ratings from Google.'));
