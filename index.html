@@ -77,20 +77,17 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .vs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
 @media(min-width:860px){.vs-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .vs-col{border-radius:22px;padding:20px}
-.vs-tag{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.vs-tag{white-space:nowrap;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
 .vs-time{margin-top:16px;font-size:16px}
 .vs-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.vs-big{font-family:var(--disp, inherit);font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em}
+.vs-big{white-space:nowrap;font-weight:900;font-size:36px;line-height:1;letter-spacing:-.02em}
 .google{background:#FFE9E6;color:#3d1512}
 .google .vs-tag{color:#B3261E}
 .google .vs-big{color:#B3261E}
 .gf .vs-big{color:var(--yel)}
-.g-tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.g-tiles li{background:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:96px}
-.g-tiles b{font-size:17px;line-height:1.2;font-weight:800;color:#3d1512}
-.gi{width:40px;height:40px;border-radius:12px;background:#FFD5CF;display:grid;place-items:center}
-.gi svg{width:24px;height:24px;fill:none;stroke:#B3261E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.g-end{margin-top:12px;font-size:16px;font-weight:700;color:#8a2a22}
+.g-dots{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.g-dots li{position:relative;padding-left:24px;font-size:19px;font-weight:700;line-height:1.3;color:#3d1512}
+.g-dots li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:10px;border-radius:50%;background:#B3261E}
 .gf{background:var(--blue);color:#fff}
 .gf .vs-tag{color:var(--yel)}
 .vs-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
@@ -127,18 +124,16 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </div></div>
 
 <div class="vs"><div class="wrap">
-<h2 class="vs-h">Skip the Google rabbit hole</h2>
+<h2 class="vs-h">Skip the legwork</h2>
 <p class="vs-sub">Finding a good tradie shouldn't take your whole evening.</p>
 <div class="vs-grid">
 <div class="vs-col google">
-<div class="vs-top"><p class="vs-tag">The Google way</p><p class="vs-big">2 hrs</p></div>
-<ul class="g-tiles">
-<li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span><b>Guess the problem</b></li>
-<li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01"/></svg></span><b>Open 10 websites</b></li>
-<li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><b>Read 500 reviews</b></li>
-<li><span class="gi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></span><b>Guess the price</b></li>
+<div class="vs-top"><p class="vs-tag">Doing it yourself</p><p class="vs-big">30 mins</p></div>
+<ul class="g-dots">
+<li>Work out what the problem is</li>
+<li>Compare tradies and reviews</li>
+<li>Guess what a fair price is</li>
 </ul>
-<p class="g-end">…and still not sure who to call.</p>
 </div>
 <div class="vs-col gf">
 <div class="vs-top"><p class="vs-tag">With Get Fixed</p><p class="vs-big">1 min</p></div>
