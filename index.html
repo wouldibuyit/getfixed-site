@@ -300,6 +300,17 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .sendbox input{flex:1;min-width:0;border:2px solid #DCDFF3;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
 .sendbox button{border:0;background:var(--yel);color:var(--navy);font:inherit;font-weight:900;font-size:16px;border-radius:14px;padding:0 18px;cursor:pointer}
 .sendbox .sbm{font-size:15px;color:var(--navy)}
+.ratebox{display:grid;gap:16px;padding:30px 0 50px}
+.ratebox h2{font-size:clamp(28px,6vw,40px);line-height:1.05}
+.ratebox .rpick{display:grid;gap:10px}
+.ratebox .pk{background:var(--blue);color:#fff}
+.ratebox .stars{display:flex;gap:6px}
+.ratebox .stars button{border:0;background:none;font-size:46px;line-height:1;color:#D8D2C4;cursor:pointer;padding:0 2px}
+.ratebox .stars button.on{color:#F5B400}
+.ratebox .yn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ratebox .yn span{flex:1 1 100%;font-weight:800}
+.ratebox .yn button{border:2px solid #DCDFF3;background:#fff;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.ratebox .yn button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .newmsg{position:sticky;bottom:84px;align-self:center;margin:0 auto;z-index:6;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;box-shadow:0 6px 16px rgba(14,22,96,.3)}
 .composer{position:sticky;bottom:0;margin-top:auto;background:linear-gradient(rgba(242,239,232,0),#f2efe8 30%);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
 @media(min-width:980px){.composer{padding:12px 36px 20px}}
@@ -333,6 +344,30 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </section>
 
 <!-- HOW WE PICK -->
+<section id="v-privacy" class="view hide">
+<div class="wrap page howp" style="max-width:760px">
+<a class="back" href="#home">← Back</a>
+<h2>Privacy</h2>
+<p class="lead">Short version: we only keep what we need to find you a good tradie, and we never sell it.</p>
+<div class="fineprint">
+<p><b>What we collect.</b> The problem you describe, any photo you add, your suburb, and your email if you ask us to send your top 3.</p>
+<p><b>Why.</b> To work out what's wrong, find the right local tradies, email you your results, and check in once after the job to ask how it went.</p>
+<p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it.</p>
+<p><b>Your ratings.</b> If you rate a tradie, the rating counts towards their Fix Score. We don't show your name or email.</p>
+<p><b>Who sees it.</b> We use trusted services to run Get Fixed (hosting, email and AI). We never sell your details or give them to tradies.</p>
+<p><b>Stopping emails.</b> Every email has an unsubscribe link. One tap and we won't email you again.</p>
+<p><b>Your details.</b> To see or delete what we hold about you, email <a href="mailto:hello@getfixed.com.au">hello@getfixed.com.au</a>.</p>
+</div>
+<a class="btn y" href="#home">Back to Get Fixed</a>
+</div>
+</section>
+
+<section id="v-rate" class="view hide">
+<div class="wrap page howp" style="max-width:620px">
+<div id="rateBox" class="ratebox"><p class="ld">Loading…</p></div>
+</div>
+</section>
+
 <section id="v-how" class="view hide">
 <style>
 .howp{padding-top:22px;padding-bottom:48px}
@@ -458,7 +493,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <footer class="site-foot"><div class="wrap">
 <p><b>GET FIXED</b> · See it. Snap it. Get fixed.</p>
-<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
+<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
 </div></footer>
 <div class="loading hide" id="loading" role="status" aria-live="assertive">Checking…</div>
 
@@ -481,9 +516,12 @@ async function call(fn, body) {
 const loading = (on, text) => { $('loading').textContent = text || 'Checking…'; $('loading').classList.toggle('hide', !on); };
 
 // views
-const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon'];
+const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon', 'privacy', 'rate'];
 function show(v) {
+  if (v && v.startsWith('rate/')) { state.rate = v.split('/').slice(1); v = 'rate'; }
+  else if (v === 'rate') v = 'home';
   if (!VIEWS.includes(v)) v = 'home';
+  if (v === 'rate' && typeof renderRate === 'function') renderRate();
   if ((v === 'fix' && !state.chatOn) || (v === 'soon' && !state.job)) v = 'home';
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
   if (v === 'home' && typeof renderLast === 'function') renderLast();
@@ -530,6 +568,44 @@ async function reopenLast(L) {
   const stop = typing();
   try { state.deepP = results('value', true).catch(() => null); const r = await results('value'); stop(); await narrate(r, null, `Welcome back. Here's <b>${esc(lower(L.problem))}</b> again, freshly checked:`); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
+}
+// rating page, from the check-in email: who did you use, and how did they go?
+async function renderRate() {
+  const box = $('rateBox'), [tok, pick] = state.rate || [];
+  box.innerHTML = '<p class="ld">Loading…</p>';
+  let info;
+  try { info = await call('gf-api', { action: 'rate_info', token: tok }); }
+  catch (e) { box.innerHTML = `<h2>Hmm.</h2><p class="lead">${esc(e.message)}</p><a class="btn y" href="#home">Go to Get Fixed</a>`; return; }
+  const thanks = (msg) => { box.innerHTML = `<h2>Thanks!</h2><p class="lead">${msg}</p><a class="btn y" href="#home">Fix something else</a>`; };
+  if (info.done) return thanks("We've already got your answer for this job.");
+  const send = async (body) => call('gf-api', { action: 'rate', token: tok, ...body });
+  if (pick === 'someone_else' || pick === 'not_yet') {
+    try { await send({ outcome: pick }); thanks(pick === 'not_yet' ? "Good luck with it. Your top 3 are still in your email when you're ready." : "Thanks for letting us know. It helps us pick better."); }
+    catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    return;
+  }
+  const t = info.picks.find((x) => x.id === pick);
+  if (!t) {
+    box.innerHTML = `<h2>How did your ${esc(lower(info.problem))} go?</h2><p class="lead">Who did you end up using?</p><div class="rpick">${info.picks.map((x) => `<a class="btn full pk" href="#rate/${esc(tok)}/${esc(x.id)}">${esc(x.name)}</a>`).join('')}<a class="btn ghost full" href="#rate/${esc(tok)}/someone_else">Someone else</a><a class="btn ghost full" href="#rate/${esc(tok)}/not_yet">Not fixed yet</a></div>`;
+    return;
+  }
+  const ans = { stars: 0, fair_price: null, on_time: null };
+  box.innerHTML = `<h2>How was ${esc(t.name)}?</h2>
+    <div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>
+    <div class="yn" data-k="fair_price"><span>Was the price fair?</span><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div>
+    <div class="yn" data-k="on_time"><span>Did they turn up on time?</span><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div>
+    <textarea class="in" id="rateNote" rows="3" maxlength="600" placeholder="Anything else? (optional)"></textarea>
+    <p class="err hide" id="rateErr"></p>
+    <button class="btn y full" id="rateGo" type="button">Send my rating</button>
+    <p class="note">Your rating counts towards their Fix Score. We never show your name or email.</p>`;
+  box.querySelectorAll('.stars button').forEach((b) => b.onclick = () => { ans.stars = +b.dataset.n; box.querySelectorAll('.stars button').forEach((x) => x.classList.toggle('on', +x.dataset.n <= ans.stars)); });
+  box.querySelectorAll('.yn').forEach((row) => row.querySelectorAll('button').forEach((b) => b.onclick = () => { ans[row.dataset.k] = b.dataset.v === '1'; row.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); }));
+  $('rateGo').onclick = async () => {
+    if (!ans.stars) { $('rateErr').textContent = 'Tap a star rating first.'; $('rateErr').classList.remove('hide'); return; }
+    $('rateGo').disabled = true; $('rateGo').textContent = 'Sending…';
+    try { await send({ outcome: 'used', tradie_id: t.id, ...ans, comment: $('rateNote').value }); thanks(`Your rating of ${esc(t.name)} will help the next person pick well.`); }
+    catch (e) { $('rateGo').disabled = false; $('rateGo').textContent = 'Send my rating'; $('rateErr').textContent = e.message; $('rateErr').classList.remove('hide'); }
+  };
 }
 // photo: shrink on the phone before sending
 $('photo').addEventListener('change', async (e) => {
@@ -756,7 +832,7 @@ function sendBox(picks) {
   if (!picks.length) return node('hide', '');
   const f = node('sendbox', `<p class="sbh">Email me my top 3</p><p class="sbs">Names and numbers in your inbox, so you can call them later.</p>
     <div class="sbr"><input type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" value="${esc(store.get('email') || '')}"><button type="submit">Send</button></div>
-    <p class="sbf">We'll check in once after the job to ask how it went. No spam, unsubscribe any time.</p><p class="sbm hide" role="status"></p>`, 'form');
+    <p class="sbf">We'll check in once after the job to ask how it went. No spam, unsubscribe any time. <a href="#privacy">Privacy</a></p><p class="sbm hide" role="status"></p>`, 'form');
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inp = f.querySelector('input'), btn = f.querySelector('button'), msg = f.querySelector('.sbm'), email = inp.value.trim();
