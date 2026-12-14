@@ -527,9 +527,13 @@ function flushT() {
 }
 function track(ev, o = {}) {
   const sub = $('suburb') && $('suburb').value;
+  if (SRC || REF) o.props = { ...(o.props || {}), ...(SRC ? { src: SRC } : {}), ...(REF && ev === 'page_view' ? { ref: REF } : {}) };
   tq.push({ ev, problem_id: o.problem_id ?? state.jobId ?? null, suburb: o.suburb ?? (sub && sub !== 'other' ? sub : null), tradie_id: o.tradie_id || null, rank: Number.isInteger(o.rank) ? o.rank : null, props: o.props || {} });
   clearTimeout(tt); tt = setTimeout(flushT, o.now ? 0 : 800);
 }
+// where they came from: ?s=fb-bondi style tags on links we share (kept for the visit), plus the referring site
+const SRC = (() => { try { const q = new URLSearchParams(location.search); const v = (q.get('s') || q.get('utm_source') || '').slice(0, 40); if (v) { sessionStorage.setItem('gf_src', v); return v; } return sessionStorage.getItem('gf_src') || ''; } catch { return ''; } })();
+const REF = (() => { try { const r = document.referrer ? new URL(document.referrer).hostname : ''; return r && r !== location.hostname ? r : ''; } catch { return ''; } })();
 addEventListener('pagehide', flushT);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushT(); });
 // any tap on a tradie's Call or website link, wherever it is on the page
