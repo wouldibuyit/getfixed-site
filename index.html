@@ -268,43 +268,58 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <!-- HOW WE PICK -->
 <section id="v-how" class="view hide">
 <style>
-.story{display:grid;gap:14px;margin-top:24px}
-.beat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border-radius:22px;padding:20px}
-.beat b{font-stretch:125%;font-weight:900;font-size:44px;line-height:.85;color:var(--blue)}
-.beat h3{font-size:22px;line-height:1.05;text-transform:none;letter-spacing:0;font-weight:900}
-.beat p{margin-top:6px}
+.howp{padding-top:22px;padding-bottom:48px}
+.howp .back{display:inline-block;margin-bottom:22px}
+.howp h2{font-size:clamp(34px,6vw,52px);line-height:.95}
+.howp .lead{font-size:18px;line-height:1.45;margin-top:14px;color:var(--muted)}
+.story{display:grid;gap:16px;margin-top:30px}
+.beat{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:22px;padding:22px 20px}
+.beat b{font-stretch:125%;font-weight:900;font-size:44px;line-height:.85;color:var(--blue);text-align:center}
+.beat h3{font-size:22px;line-height:1.1;text-transform:none;letter-spacing:0;font-weight:900}
+.beat p{margin-top:8px;font-size:17px;line-height:1.45}
 .beat.last{background:var(--yel)}
 .beat.last b{color:var(--navy)}
-.funnel{background:var(--navy);color:#fff;border-radius:22px;padding:20px;margin-top:24px}
-.funnel .k{font-size:13px;font-weight:800;color:var(--yel)}
-.bars{display:grid;gap:12px;margin-top:14px}
-.bar em{display:block;font-style:normal;font-weight:800;margin-bottom:4px}
+.pts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.pts li{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:700}
+.pts li span{color:var(--blue);font-weight:900;white-space:nowrap}
+.funnel{background:var(--navy);color:#fff;border-radius:22px;padding:22px 20px;margin-top:32px}
+.funnel .k{font-size:14px;font-weight:800;color:var(--yel)}
+.bars{display:grid;gap:16px;margin-top:16px}
+.bar em{display:block;font-style:normal;font-weight:800;margin-bottom:6px}
 .bar i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.12)}
 .bar span{display:block;height:100%;border-radius:7px;background:#6F7BFF}
 .bar.win span{background:var(--yel)}
+.fineprint{display:grid;gap:18px;margin-top:32px}
+.fineprint p{font-size:17px;line-height:1.45}
+.howp .btn{margin-top:34px}
 </style>
-<div class="wrap page" style="max-width:760px">
+<div class="wrap page howp" style="max-width:760px">
 <a class="back" href="#home">← Back</a>
-<h2 style="font-size:clamp(34px,6vw,52px)">How we find<br>your top 3</h2>
-<p style="font-size:18px;margin-top:12px">Asking around for a good tradie takes days. We do the asking for you, in seconds.</p>
+<h2>How we find<br>your top 3</h2>
+<p class="lead">Asking around for a good tradie takes days. We do the asking for you, in seconds.</p>
 <div class="story">
-<div class="beat"><b>1</b><div><h3>We look at every local business</h3><p>Everyone near you who does this kind of job, not just the ones who pay for ads.</p></div></div>
-<div class="beat"><b>2</b><div><h3>We check them</h3><p>Is their licence current with NSW Fair Trading? Any serious record? Are they a real, registered business, based close to you? Most don't make it past here.</p></div></div>
-<div class="beat"><b>3</b><div><h3>We read what customers say</h3><p>Real reviews, how recent they are, and whether they've done jobs like yours before.</p></div></div>
-<div class="beat last"><b>4</b><div><h3>You get the top 3, and why</h3><p>Every pick shows the reasons we chose them. Nobody pays to rank higher.</p></div></div>
+<div class="beat"><b>1</b><div><h3>We find every local tradie</h3><p>Everyone near you who does this kind of job, not just the ones who pay for ads.</p></div></div>
+<div class="beat"><b>2</b><div><h3>We check their licence and record</h3><p>Their NSW Fair Trading licence (even if it's in the owner's name), any serious record, and whether they're a registered local business. Most don't make it past here.</p></div></div>
+<div class="beat"><b>3</b><div><h3>We read every review</h3><p>Google's own AI reads all of their Google reviews, not just a few, and tells us what people say about price, turning up on time, the quality of the work and any repeat complaints.</p></div></div>
+<div class="beat"><b>4</b><div><h3>We score them out of 100</h3>
+<ul class="pts"><li>What customers say<span>30</span></li><li>Licence and record<span>25</span></li><li>Does this job, nearby<span>25</span></li><li>Fair pricing<span>20</span></li></ul></div></div>
+<div class="beat last"><b>5</b><div><h3>You get the top 3, and why</h3><p>Every pick shows its score and the reasons behind it. Nobody pays to rank higher.</p></div></div>
 </div>
 <div class="funnel">
 <p class="k">A real search: power keeps tripping, near Bondi</p>
 <div class="bars">
 <div class="bar"><em>34 local electricians</em><i><span style="width:100%"></span></i></div>
-<div class="bar"><em>17 passed our checks</em><i><span style="width:50%"></span></i></div>
+<div class="bar"><em>20 passed our checks</em><i><span style="width:59%"></span></i></div>
 <div class="bar win"><em>3 recommended</em><i><span style="width:9%"></span></i></div>
 </div>
-<p style="margin-top:12px;font-size:14px;color:#C5CAF5">Numbers from December 2026.</p>
+<p style="margin-top:14px;font-size:14px;color:#C5CAF5">Numbers from December 2026.</p>
 </div>
-<p style="margin-top:24px"><b>Trusted badge.</b> Some tradies are also recommended by a partner, like a local buyers agency. We say who, and it never changes the order.</p>
-<p style="margin-top:12px"><b>Prices.</b> Our fair prices start from published Sydney prices and get sharper as real local quotes come in. Each one tells you which it is.</p>
-<a class="btn y" href="#home" style="margin-top:24px">Find my top 3</a>
+<div class="fineprint">
+<p><b>Prices.</b> Our fair prices start from published Sydney prices. We also use what reviews say about each tradie's pricing, and it all gets sharper as real local quotes come in.</p>
+<p><b>Past problems.</b> If a tradie once had a licence issue and NSW Fair Trading has licensed them again since, we show it openly on their card.</p>
+<p><b>Trusted badge.</b> Some tradies are also recommended by a partner, like a local buyers agency. We say who, and it never changes the order.</p>
+</div>
+<a class="btn y" href="#home">Find my top 3</a>
 </div>
 </section>
 
