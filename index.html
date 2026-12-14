@@ -515,7 +515,7 @@ function typing() { const t = add(node('b-typing', '<i></i><i></i><i></i>')); re
 async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1600, 700 + html.replace(/<[^>]+>/g, '').length * 10)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
 async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
 function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
-const tradePlural = (j) => j.first ? lower(j.first.label) + 's' : 'tradies';
+const tradePlural = (j) => j.first ? (/^[A-Z]{2}/.test(j.first.label) ? j.first.label : lower(j.first.label)) + 's' : 'tradies';
 function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
 function pickLine(p) {
   const bits = [];
@@ -666,7 +666,7 @@ async function showPicks(r, lead) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
   } else {
     const top = r.picks[0];
-    await say(`${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, their licence and record, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.`);
+    await say(r.passed ? `${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, their licence and record, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.` : `${lead} I haven't been able to confirm any of their businesses yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
     if (top.confirmed && pickLine(top)) await say(`<b>1. ${esc(top.name)}</b> is my pick: ${esc(pickLine(top))}.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
