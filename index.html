@@ -65,17 +65,14 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ticks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:16px;font-weight:700}
 .ticks li::before{content:"✓";color:var(--yel);font-weight:900;margin-right:10px}
 .ask{background:#fff;color:var(--navy);border-radius:20px;padding:16px;display:grid;gap:12px;margin-top:22px}
-.ask .q{display:block;font-weight:900;font-size:22px;line-height:1.15;color:var(--navy)}
-.ask .sub2{color:var(--muted);font-size:15px;margin-top:4px}
-.ask .bar{display:flex;align-items:flex-end;gap:8px;border:2px solid #DCDFF3;border-radius:28px;padding:6px 6px 6px 16px;background:#fff}
-.ask .bar:focus-within{border-color:var(--blue)}
-.ask .bar textarea{flex:1;border:0;outline:0;resize:none;font:inherit;font-size:17px;line-height:1.35;padding:11px 0;min-height:46px;max-height:120px;color:var(--navy);background:none}
-.ask .cam,.ask .send{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer}
-.ask .cam{position:relative;overflow:hidden;background:#F4F5FD;color:var(--blue)}
-.ask .cam input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.ask .send{background:var(--yel);color:var(--navy)}
-.ask .ex{display:flex;flex-wrap:wrap;gap:8px}
-.ask .ex button{border:0;background:#F4F5FD;color:var(--navy);border-radius:999px;padding:9px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ask .q{font-weight:900;font-size:22px;line-height:1.15;color:var(--navy)}
+.ask .shot{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:140px;border:3px dashed #C9CDF2;background:#F4F5FD;border-radius:20px;color:var(--blue);cursor:pointer;text-align:center}
+.ask .shot b{font-weight:900;font-size:20px}
+.ask .shot small{font-size:14px;color:var(--muted)}
+.ask .shot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ask .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.ask .or::before,.ask .or::after{content:"";flex:1;height:1px;background:#E3E5F2}
+.ask .q + .shot{margin-top:2px}
 .snap{position:relative;overflow:hidden;min-height:50px;font-size:16px}
 .snap input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .thumb{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:8px}
@@ -133,13 +130,15 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <div><h1>Got an issue at home?<br><em>Get it fixed.</em></h1>
 <p class="sub"><b>We do the research, so you hire the best trade.</b><br>Every local trade goes through our Fix Score. Only the best 3 make it.</p></div>
 <form class="ask" id="askForm" novalidate>
-<div><label class="q" for="what">What needs fixing?</label><p class="sub2">Snap it or say it. That's it.</p></div>
-<div class="bar"><textarea id="what" maxlength="500" rows="1" placeholder="e.g. Tap dripping" aria-label="What needs fixing?"></textarea><label class="cam" aria-label="Add a photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input id="photo" type="file" accept="image/*"></label><button class="send" id="askBtn" type="submit" aria-label="Get it fixed"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+<p class="q">What needs fixing?</p>
+<label class="shot" id="shot"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Snap a photo</b><small>We'll work out what it is</small><input id="photo" type="file" accept="image/*"></label>
 <div class="thumb hide" id="thumb"><img id="thumbImg" alt="Your photo"><span>Photo added</span><button type="button" id="rmPhoto">Remove</button></div>
-<div class="ex" id="exChips"><button type="button">Power keeps tripping</button><button type="button">Blocked drain</button><button type="button">Overgrown garden</button></div>
+<p class="or">or</p>
+<textarea class="in" id="what" maxlength="500" rows="2" placeholder="Type it, e.g. tap won't stop dripping" aria-label="Or type what needs fixing"></textarea>
 <div><label class="lbl" for="suburb">Your suburb</label>
 <select class="in" id="suburb"><option value="">Choose your suburb</option></select></div>
 <p class="err hide" id="askErr" role="alert"></p>
+<button class="btn y full" id="askBtn" type="submit">Get it fixed</button>
 <p class="note">Free. No sign-up.</p>
 </form>
 </div></div>
@@ -483,10 +482,10 @@ $('photo').addEventListener('change', async (e) => {
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
     state.photo = c.toDataURL('image/jpeg', 0.75);
-    $('thumbImg').src = state.photo; $('thumb').classList.remove('hide');
+    $('thumbImg').src = state.photo; $('thumb').classList.remove('hide'); $('shot').classList.add('hide');
   } catch { $('askErr').textContent = "We couldn't read that photo. Try another, or describe it."; $('askErr').classList.remove('hide'); }
 });
-$('rmPhoto').addEventListener('click', () => { state.photo = null; $('photo').value = ''; $('thumb').classList.add('hide'); });
+$('rmPhoto').addEventListener('click', () => { state.photo = null; $('photo').value = ''; $('thumb').classList.add('hide'); $('shot').classList.remove('hide'); });
 
 function suburbOk() {
   const s = $('suburb').value;
@@ -733,10 +732,6 @@ $('newMsg').addEventListener('click', () => { const t = state.pillTo; state.pill
 $('askMore').addEventListener('submit', (e) => { e.preventDefault(); const q = $('askQ').value; $('askQ').value = ''; if (!state.jobId) { go('home'); return; } ask(q); });
 
 // start the chat from the home form
-// message bar: grows as they type, Enter sends, quick picks start straight away
-$('what').addEventListener('input', (e) => { e.target.style.height = 'auto'; e.target.style.height = Math.min(120, e.target.scrollHeight) + 'px'; });
-$('what').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('askForm').requestSubmit(); } });
-$('exChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('what').value = b.textContent; $('askForm').requestSubmit(); });
 $('askForm').addEventListener('submit', async (e) => {
   e.preventDefault(); $('askErr').classList.add('hide');
   const text = $('what').value.trim();
