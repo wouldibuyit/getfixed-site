@@ -202,6 +202,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .place{margin:0;background:var(--blue);color:#fff;font-size:17px;font-weight:900;letter-spacing:.08em;padding:12px 70px 12px 16px}
 .ct:not(.first) .place{background:var(--navy)}
 .ct.unc .place{background:#7A3E00}
+.ct.nb{border:3px solid var(--yel)}
+.ct.nb .place{background:var(--yel);color:var(--navy)}
+.ct.nb .rank{font-size:15px}
 .score{margin:0 14px 10px;background:#f6f7fd;border-radius:12px;padding:10px 12px}
 .score .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:15px}
 .score .tot b{font-size:22px;color:var(--navy)}
@@ -489,6 +492,7 @@ function reasons(p, mode) {
   const yrs = w.map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean);
   if (yrs) out.push(`${yrs[1]} years in the trade`);
   if (w.some((x) => /mention this kind of job/.test(x))) out.push('Customers mention doing this exact job');
+  if (p.newcomer) out.push('Newer business: fewer reviews so far, but passed every check');
   if (/Fair on price/.test(h)) out.push('Charges a fair price for this job');
   else if (/Well under/.test(h)) out.push('Cheaper than most, so ask what is included');
   if (mode === 'fastest' && h && !/★/.test(h)) out.push(h);
@@ -560,14 +564,15 @@ function wireSaid(root) {
   });
 }
 function card(p, i) {
-  const pick = i === 0 && p.confirmed;
+  const pick = i === 0 && p.confirmed && !p.newcomer;
   const meta = [p.suburb, p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : null, yearsOf(p) ? `${yearsOf(p)} yrs` : null].filter(Boolean).join(' · ');
   const why = reasons(p, state.mode).filter((x) => !/^Rated /.test(x)).slice(0, 3);
   const PLACE = ['1ST CHOICE', '2ND CHOICE', '3RD CHOICE', '4TH CHOICE', '5TH CHOICE'];
   const pt = p.parts, bar = (label, v, max) => `<div class="sc-row"><span>${label}</span><span class="sc-t"><span class="sc-f" style="width:${Math.max(4, Math.round((v / max) * 100))}%"></span></span></div>`;
-  const el = node('ct' + (i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
-    <span class="rank" aria-label="Number ${i + 1}">${i + 1}</span>
-    <p class="place">${PLACE[i] || ''}</p>
+  const nb = !!p.newcomer;
+  const el = node('ct' + (nb ? ' nb' : i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
+    <span class="rank" aria-label="${nb ? 'New and local' : 'Number ' + (i + 1)}">${nb ? 'NEW' : i + 1}</span>
+    <p class="place">${nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
@@ -587,7 +592,7 @@ function sidePanel(r) {
   <div class="sa sa1"><small>The problem</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
   ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
   <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
-  ${(r.picks || []).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
+  ${(r.picks || []).filter((p) => !p.newcomer).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
   <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our ${noLic(j) ? 'business' : 'licence'} and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -663,6 +668,8 @@ function loadSummaries(box) {
   });
 }
 async function showPicks(r, lead, nl) {
+  const nbp = (r.picks || []).find((p) => p.newcomer);
+  r = { ...r, picks: (r.picks || []).filter((p) => !p.newcomer) };
   if (!r.picks.length) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
   } else {
@@ -672,6 +679,10 @@ async function showPicks(r, lead, nl) {
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
     loadSummaries(c);
+    if (nbp) {
+      await say(`<b>Also worth a look:</b> a newer local business. Fewer reviews so far, but they passed every check, and everyone starts somewhere.`);
+      const c2 = node('cards'); c2.appendChild(card(nbp, 3)); await show2(c2); loadSummaries(c2);
+    }
     if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
   }
   add(node('fine', 'Nobody pays to be recommended. Ratings from Google.'));
