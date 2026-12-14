@@ -220,9 +220,19 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .gsum .src summary{cursor:pointer}
 .ct .gsum .src ol{margin:4px 0 0 18px;padding:0}
 .ct .gsum .src a{color:#1E5BB8}
-.ct .said{margin:0 14px 10px;border-top:1px dashed #D8D2C4;padding-top:8px}
-.ct .said .sh{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6B6455}
-.ct .said q{margin-left:0;margin-right:0}
+.ct .said{margin:0 0 12px}
+.ct .said .sh{display:flex;justify-content:space-between;align-items:baseline;margin:0 14px 6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6B6455}
+.ct .said .sh span{font-size:12px;letter-spacing:0;text-transform:none;color:#1E5BB8}
+.ct .said .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;padding:0 14px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ct .said .row::-webkit-scrollbar{display:none}
+.ct .said .row q{flex:0 0 84%;margin:0;scroll-snap-align:start;display:flex;flex-direction:column}
+.ct .said.one .row q{flex-basis:100%}
+.ct .said q .tx{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.ct .said q small{margin-top:auto;padding-top:6px}
+.ct .said .dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.ct .said .dots i{width:7px;height:7px;border-radius:50%;background:#D8D2C4}
+.ct .said .dots i.on{background:#1E5BB8}
+.ct .said.one .dots,.ct .said.one .sh span{display:none}
 .ct q .lb{display:block;font-style:normal;font-size:12px;font-weight:800;color:#1E5BB8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .ct .cau.nt{font-weight:600;color:#3B3B3B;background:#F1EEE6}
 .ct .cau{margin:0 14px 10px;font-size:14px;font-weight:700;color:#7A3E00;background:#FFF4E5;border-radius:10px;padding:8px 10px}
@@ -510,9 +520,28 @@ function scoreBox(p, pt, bar) {
   return `<div class="score"><div class="tot"><span>Fix Score <em>${word}</em></span><b>${sc}/100</b></div>${bar('Customer reviews', pt.reviews, 30)}${bar('Licence and record', pt.trust, 25)}${bar('Does this job, nearby', pt.fit, 25)}${priceKnown ? bar('Fair pricing', pt.price, 20) : '<div class="sc-row"><span>Fair pricing</span><span class="na">Added as quotes come in</span></div>'}${p.confirmed ? '' : '<p class="note">Licence and record points are added once we confirm their business.</p>'}</div>`;
 }
 // a Google review in the customer's own words, with their name and stars (required by Google)
-function gq(v, label) {
+function gq(v, label, cls) {
   const who = v.author ? (v.uri ? `<a href="${esc(v.uri)}" target="_blank" rel="noopener nofollow">${esc(v.author)}</a>` : esc(v.author)) : 'A customer';
-  return `<q>${label ? `<em class="lb">${label}</em>` : ''}“${esc(v.text)}”<small>${'★'.repeat(Math.round(v.rating || 0))} ${who} on Google${v.when ? `, ${esc(v.when)}` : ''}</small></q>`;
+  return `<q${cls ? ` class="${cls}"` : ''}>${label ? `<em class="lb">${label}</em>` : ''}<span class="tx">“${esc(v.text)}”</span><small>${'★'.repeat(Math.round(v.rating || 0))} ${who} on Google${v.when ? `, ${esc(v.when)}` : ''}</small></q>`;
+}
+// all the customer quotes in one row you swipe through, so the card stays short
+function saidRow(p) {
+  const q = [];
+  if (p.review) q.push(gq(p.review, 'Recent review'));
+  if (!p.gsum && p.on_price && (!p.review || p.on_price.text !== p.review.text)) q.push(gq(p.on_price, 'On price', 'ex'));
+  if (!p.gsum && p.on_service && (!p.review || p.on_service.text !== p.review.text)) q.push(gq(p.on_service, 'On service', 'ex'));
+  if (!q.length) return '';
+  return `<div class="said${q.length === 1 ? ' one' : ''}"><p class="sh">What customers say <span>Swipe →</span></p><div class="row">${q.join('')}</div><div class="dots">${q.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
+}
+function wireSaid(root) {
+  root.querySelectorAll('.said .row').forEach((row) => {
+    if (row.dataset.w) return; row.dataset.w = 1;
+    row.addEventListener('scroll', () => {
+      const qs = [...row.children], dots = row.parentElement.querySelectorAll('.dots i');
+      let k = 0, best = 1e9; qs.forEach((q, n) => { const d = Math.abs(q.offsetLeft - row.offsetLeft - row.scrollLeft - 14); if (d < best) { best = d; k = n; } });
+      dots.forEach((d, n) => d.classList.toggle('on', n === k));
+    }, { passive: true });
+  });
 }
 function card(p, i) {
   const pick = i === 0 && p.confirmed;
@@ -527,13 +556,13 @@ function card(p, i) {
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
-    ${p.review ? gq(p.review) : ''}
-    ${!p.gsum && (p.on_price || p.on_service) ? `<div class="said"><p class="sh">What customers say</p>${p.on_price ? gq(p.on_price, 'On price') : ''}${p.on_service ? gq(p.on_service, 'On service') : ''}</div>` : ''}
+    ${saidRow(p)}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow">Visit their website</a>` : ''}
     ${p.phone ? `<a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}`);
+  wireSaid(el);
   return el;
 }
 function sidePanel(r) {
@@ -612,7 +641,8 @@ function loadSummaries(box) {
       if (!gsumRows(r)) { el.remove(); return; }
       el.innerHTML = gsumInner(r, el.querySelector('.sh').textContent);
       // the full summary replaces the two single-review quotes
-      const said = el.parentElement && el.parentElement.querySelector('.said'); if (said) said.remove();
+      const said = el.parentElement && el.parentElement.querySelector('.said');
+      if (said) { said.querySelectorAll('q.ex').forEach((q) => q.remove()); const n = said.querySelectorAll('q').length; if (!n) said.remove(); else { const dots = said.querySelectorAll('.dots i'); dots.forEach((d, k) => { if (k >= n) d.remove(); }); if (n === 1) said.classList.add('one'); } }
     } catch { el.remove(); }
   });
 }
