@@ -80,12 +80,10 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .vs-tag{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
 .google{background:#F1F1F3;color:#5c5f6e}
 .google .vs-tag{color:#8a8c97}
-.tabs-ill{display:flex;margin:14px 0 6px;height:30px}
-.tabs-ill span{flex:1;margin-right:-10px;background:#fff;border:2px solid #cfd0d6;border-bottom:0;border-radius:10px 10px 0 0}
-.tabs-ill span:nth-child(odd){transform:translateY(4px)}
-.vs-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;font-size:17px}
-.vs-list li{display:flex;gap:12px;align-items:center;text-decoration:line-through;text-decoration-color:rgba(179,38,30,.55);text-decoration-thickness:2px}
-.vs-list svg{flex:none;width:26px;height:26px;fill:none;stroke:#8a8c97;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vs-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;font-size:17px;line-height:1.35;color:#3d4050}
+.vs-list li{display:flex;gap:12px;align-items:flex-start}
+.vs-list .x{flex:none;width:28px;height:28px;border-radius:50%;background:#FBE3E1;display:grid;place-items:center;margin-top:-1px}
+.vs-list .x svg{width:14px;height:14px;fill:none;stroke:#B3261E;stroke-width:3;stroke-linecap:round}
 .vs-time{margin-top:16px;font-size:16px}
 .google .vs-time b{color:var(--red)}
 .gf{background:var(--blue);color:#fff}
@@ -129,12 +127,11 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <div class="vs-grid">
 <div class="vs-col google">
 <p class="vs-tag">Doing it yourself</p>
-<div class="tabs-ill" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <ol class="vs-list">
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search and guess what the problem is</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Open 10 tradie websites</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Read hundreds of reviews</li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Still not sure what's a fair price</li>
+<li><span class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><span>Google the problem and guess what it is</span></li>
+<li><span class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><span>Open 10 tradie websites</span></li>
+<li><span class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><span>Read hundreds of reviews</span></li>
+<li><span class="x"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><span>Still not sure what a fair price is</span></li>
 </ol>
 <p class="vs-time"><b>About 2 hours</b> and a lot of guessing</p>
 </div>
@@ -521,9 +518,9 @@ function card(p, i) {
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
-    ${p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
+    ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
     ${p.review ? gq(p.review) : ''}
-    ${p.on_price || p.on_service ? `<div class="said"><p class="sh">What customers say</p>${p.on_price ? gq(p.on_price, 'On price') : ''}${p.on_service ? gq(p.on_service, 'On service') : ''}</div>` : ''}
+    ${!p.gsum && (p.on_price || p.on_service) ? `<div class="said"><p class="sh">What customers say</p>${p.on_price ? gq(p.on_price, 'On price') : ''}${p.on_service ? gq(p.on_service, 'On service') : ''}</div>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
@@ -541,10 +538,10 @@ function sidePanel(r) {
   <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our licence and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-async function results(mode) {
+async function results(mode, deep) {
   const sub = $('suburb').value;
   const f = state.diag && state.diag.match && state.diag.match.id === state.jobId ? state.diag.match.first : null;
-  return call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
+  return call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, deep: deep ? true : undefined, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
 }
 async function narrate(r, m, intro) {
   const j = r.job, sub = $('suburb').value;
@@ -573,23 +570,39 @@ async function narrate(r, m, intro) {
   }
   const who = j.first ? j.first.label : j.trade;
   await say(`You want ${an('<b>' + esc(lower(who)) + '</b>')}.${j.first && j.first.why ? ' ' + esc(j.first.why) : ''}${j.then ? ` If they find more work, you might also need ${esc(an(lower(j.then.label)))}.` : ''}`);
-  await showPicks(r, `I went through ${r.checked} local ${esc(tradePlural(j))} and checked their licences, records and reviews.`);
+  let rr = r;
+  if (state.deepP && r.picks.length > 1) {
+    const pending = state.deepP; state.deepP = null;
+    let done = false; pending.then(() => { done = true; });
+    await sleep(50);
+    if (!done) await say(`Now I'm reading every Google review for the top ${Math.min(5, r.passed || 5)}, to check what people say about price and any repeat complaints…`);
+    const d = await Promise.race([pending, sleep(30000).then(() => null)]);
+    if (d && d.deep && d.picks && d.picks.length) { rr = d; state.last = d; }
+  }
+  await showPicks(rr, `I went through ${rr.checked} local ${esc(tradePlural(j))} and checked their licences, records and reviews.`);
+  r = rr;
   sidePanel(r);
 }
 function an(w) { const plain = w.replace(/<[^>]+>/g, ''); return (/^[aeiou]/i.test(plain) ? 'an ' : 'a ') + w; }
 // What all of a tradie's Google reviews say, read by Gemini from Google Maps. Loads after the cards so nothing waits on it.
 const SUM_ROWS = [['price', 'Price'], ['reliability', 'Turning up'], ['quality', 'The work'], ['communication', 'Explaining things'], ['complaints', 'Repeat complaints']];
+function gsumRows(r) {
+  return SUM_ROWS.filter(([k]) => r.summary[k] && !/^not mentioned/i.test(r.summary[k]))
+    .map(([k, label]) => `<li class="${k === 'complaints' && !/^none/i.test(r.summary[k]) ? 'neg' : ''}"><b>${label}</b><span>${esc(r.summary[k])}</span></li>`).join('');
+}
+function gsumInner(r, head) {
+  return `<p class="sh">${head}</p><ul>${gsumRows(r)}</ul>
+        <details class="src"><summary>${esc(r.disclosure || 'Summarized with Gemini')} from <span translate="no">Google Maps</span> reviews · Sources (${r.sources.length})</summary>
+        <ol>${r.sources.map((x) => `<li><a href="${esc(x.uri)}" target="_blank" rel="noopener nofollow">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+}
+function gsumHtml(r, n) { return gsumRows(r) ? `<div class="gsum">${gsumInner(r, `What all ${n} Google reviews say`)}</div>` : ''; }
 function loadSummaries(box) {
   box.querySelectorAll('.gsum[data-id]').forEach(async (el) => {
     try {
       const r = await call('gf-api', { action: 'summary', tradie_id: el.dataset.id });
       if (!r || !r.summary) { el.remove(); return; }
-      const rows = SUM_ROWS.filter(([k]) => r.summary[k] && !/^not mentioned/i.test(r.summary[k]))
-        .map(([k, label]) => `<li class="${k === 'complaints' && !/^none/i.test(r.summary[k]) ? 'neg' : ''}"><b>${label}</b><span>${esc(r.summary[k])}</span></li>`).join('');
-      if (!rows) { el.remove(); return; }
-      el.innerHTML = `<p class="sh">${el.querySelector('.sh').textContent}</p><ul>${rows}</ul>
-        <details class="src"><summary>${esc(r.disclosure || 'Summarized with Gemini')} from <span translate="no">Google Maps</span> reviews · Sources (${r.sources.length})</summary>
-        <ol>${r.sources.map((x) => `<li><a href="${esc(x.uri)}" target="_blank" rel="noopener nofollow">${esc(x.title)}</a></li>`).join('')}</ol></details>`;
+      if (!gsumRows(r)) { el.remove(); return; }
+      el.innerHTML = gsumInner(r, el.querySelector('.sh').textContent);
       // the full summary replaces the two single-review quotes
       const said = el.parentElement && el.parentElement.querySelector('.said'); if (said) said.remove();
     } catch { el.remove(); }
@@ -621,7 +634,7 @@ async function switchJob(a) {
   state.alts = [{ id: state.jobId, problem: state.job ? state.job.problem : '' }, ...(state.alts || [])].filter((x) => x.id && x.id !== a.id);
   state.jobId = a.id; state.mode = 'value'; state.fromList = true;
   const stop = typing();
-  try { const r = await results('value'); stop(); await narrate(r, null, `No worries. For <b>${esc(lower(a.problem))}</b>:`); }
+  try { state.deepP = results('value', true).catch(() => null); const r = await results('value'); stop(); await narrate(r, null, `No worries. For <b>${esc(lower(a.problem))}</b>:`); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
 }
 async function ask(q) {
@@ -655,6 +668,8 @@ $('askForm').addEventListener('submit', async (e) => {
     if (!state.diag.match) { stop(); await say("Hmm, I couldn't work out what that is. Could you describe it in a few more words, or add a clearer photo?"); chips([['Start again', () => go('home')]]); return; }
     state.alts = state.diag.alternatives || [];
     state.jobId = state.diag.match.id;
+    // the deep check (Gemini reading every Google review of the top 5) runs while the chat explains the problem and price
+    state.deepP = results('value', true).catch(() => null);
     const r = await results('value');
     stop(); await narrate(r, state.diag.match);
   } catch (err) { stop(); await say(esc(err.message), 'warn'); chips([['Start again', () => go('home')]]); }
