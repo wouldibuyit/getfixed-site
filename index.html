@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Fixed | Find the right tradie</title>
+<meta name="description" content="Snap or describe a problem at home. Get Fixed tells you what it likely is, what it should cost, and the top 3 licensed local tradies to fix it. Nobody pays to rank higher.">
+<meta name="theme-color" content="#1F2FC9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;100,800;125,800;125,900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1F2FC9;--navy:#0E1660;--yel:#FFD23F;--ink:#0E1660;--bg:#FFFFFF;--soft:#EEF0FD;--line:#D9DCF5;--muted:#4A5190;--red:#B3261E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:14px;border:0;font-weight:800;font-size:17px;text-decoration:none}
+.y{background:var(--yel);color:var(--navy)}.b{background:var(--blue);color:#fff}.n{background:var(--navy);color:#fff}
+.ghost{background:transparent;border:2px solid currentColor}
+.full{width:100%}
+.lbl{display:block;font-size:13px;font-weight:800;margin:0 0 6px}
+.in{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:0 16px;font-size:17px}
+textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
+.err{color:var(--red);font-weight:700;font-size:15px}
+.hide{display:none!important}
+.view{min-height:70vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.logo{font-stretch:125%;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--yel)}
+.top nav{display:flex;gap:6px}
+.top nav a{font-weight:700;font-size:15px;text-decoration:none;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:560px){.top nav a.opt{display:none}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home">GET <span>FIXED</span></a>
+<nav><a class="opt" href="#how">How we pick</a><a href="#tradies">For tradies</a></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section id="v-home" class="view">
+<style>
+.hero{background:var(--blue);color:#fff;padding:32px 0 36px}
+.hero .wrap{max-width:600px}
+@media(min-width:900px){.hero{padding:56px 0 64px}.hero .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:56px;align-items:center}.hero .ask{margin-top:0}.hero h1{font-size:60px}.hero .sub{font-size:20px}}
+.hero h1{font-size:clamp(36px,8vw,56px);line-height:.98}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .sub{font-size:18px;margin-top:12px;color:#E4E7FF;max-width:44ch}
+.hero .sub b{color:#fff;font-weight:800}
+.ticks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:16px;font-weight:700}
+.ticks li::before{content:"✓";color:var(--yel);font-weight:900;margin-right:10px}
+.ask{background:#fff;color:var(--navy);border-radius:20px;padding:16px;display:grid;gap:12px;margin-top:22px}
+.snap{position:relative;overflow:hidden;min-height:50px;font-size:16px}
+.snap input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumb{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:8px}
+.thumb img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.thumb button{margin-left:auto;background:none;border:0;font-weight:800;min-height:44px;padding:0 10px;text-decoration:underline}
+.note{font-size:13px;color:var(--muted)}
+.pickjob{padding:32px 0 40px}
+.pickjob .wrap{max-width:1120px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cats button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:700;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--navy);color:#fff}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700}
+.job small{font-weight:600;color:var(--muted);white-space:nowrap}
+.strip{background:var(--yel);color:var(--navy);padding:16px 0;font-weight:800}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;max-width:1120px}
+</style>
+<div class="hero"><div class="wrap">
+<div><h1>Got an issue at home?<br><em>Get it fixed.</em></h1>
+<p class="sub"><b>We do the research, so you hire the best trade.</b><br>Every local trade goes through our Fix Score. Only the best 3 make it.</p></div>
+<form class="ask" id="askForm" novalidate>
+<div><label class="lbl" for="what">What's the issue?</label>
+<textarea class="in" id="what" maxlength="500" rows="2" placeholder="e.g. Water dripping from the ceiling"></textarea></div>
+<label class="btn ghost full snap" for="photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
+<div class="thumb hide" id="thumb"><img id="thumbImg" alt="Your photo"><span>Photo added</span><button type="button" id="rmPhoto">Remove</button></div>
+<div><label class="lbl" for="suburb">Your suburb</label>
+<select class="in" id="suburb"><option value="">Choose your suburb</option></select></div>
+<p class="err hide" id="askErr" role="alert"></p>
+<button class="btn y full" id="askBtn" type="submit">Get it fixed</button>
+<p class="note">Free. No sign-up.</p>
+</form>
+</div></div>
+
+<div class="pickjob"><div class="wrap">
+<label class="lbl" for="jobSearch" style="font-size:16px">Or pick the job</label>
+<input class="in" id="jobSearch" type="search" placeholder="Search, e.g. blocked drain" autocomplete="off">
+<div class="cats" id="cats"></div>
+<div class="jobs" id="jobs"><p class="note">Loading jobs…</p></div>
+</div></div>
+
+<div class="strip"><div class="wrap"><span>Nobody pays to rank higher.</span><a href="#how">How we find your top 3 →</a></div></div>
+</section>
+
+<!-- RESULTS -->
+<section id="v-fix" class="view hide">
+<style>
+.res-head{background:var(--blue);color:#fff;padding:22px 0 28px}
+.res-head .back{color:#fff}
+.res-head h1{font-size:clamp(36px,7vw,64px)}
+.res-head .for{margin-top:8px;color:#E4E7FF;font-size:17px}
+.what{margin-top:10px;font-size:17px;max-width:60ch}
+.first{margin-top:14px;background:#fff;color:#0E1660;border-radius:14px;padding:14px 16px;max-width:60ch}
+.first .k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1F2FC9}
+.first .t{font-size:22px;font-weight:800;margin-top:2px}
+.first .w{margin-top:4px;font-size:16px}
+.first .n{margin-top:10px;padding-top:10px;border-top:1px solid #E4E7FF;font-size:15px;color:#3A4270}
+.alt{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.alt span{font-weight:800;font-size:15px;margin-right:4px}
+.alt button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:15px}
+.safety{background:var(--yel);color:var(--navy);border-radius:16px;padding:14px 16px;font-weight:700;margin-top:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start;padding:24px 20px 56px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--soft);border-radius:22px;padding:20px}
+.price .k{font-size:13px;font-weight:800}
+.price .v{font-stretch:125%;font-weight:900;font-size:36px;line-height:1.05;margin-top:4px}
+.price .typ{font-weight:700;margin-top:4px}
+.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.bands div{border-radius:12px;padding:10px;background:#fff;font-size:13px}
+.bands div b{display:block;font-size:14px}
+.bands .fair{background:var(--yel)}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;font-size:14px}
+.lists ul{margin:4px 0 0;padding-left:18px}
+.est{font-size:13px;color:var(--muted);margin-top:12px}
+.tabs{display:flex;gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.picks{display:grid;gap:12px;margin-top:12px}
+.pick{border:2px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:10px}
+.pick .row{display:flex;gap:14px;align-items:flex-start}
+.pick .num{font-stretch:125%;font-weight:900;font-size:48px;line-height:.85;color:var(--blue)}
+.pick h3{font-size:22px;line-height:1.05;text-transform:none;letter-spacing:0}
+.pick .where{color:var(--muted);font-size:14px;margin-top:4px}
+.pick .head{font-weight:800}
+.pick ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.pick li::before{content:"✓ ";color:var(--blue);font-weight:900}
+.trust{background:var(--yel);border-radius:12px;padding:8px 12px;font-size:14px}
+.pick.unc{border-style:dashed}
+.pick.unc .num{color:var(--muted)}
+.caution{background:#FFF4E5;color:#7A3E00;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700}
+.unc-head{font-weight:800;margin-top:6px}
+.trust b{font-weight:900}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{min-height:48px;font-size:16px;flex:1 1 150px;white-space:nowrap}
+.empty{background:var(--soft);border-radius:20px;padding:20px}
+.foot{font-size:13px;color:var(--muted);margin-top:12px}
+</style>
+<div class="res-head"><div class="wrap">
+<a class="back" href="#home">← New search</a>
+<h1 id="rTitle"></h1>
+<p class="for" id="rFor"></p>
+<p class="what hide" id="rWhat"></p>
+<div class="first hide" id="rFirst"></div>
+<div class="alt hide" id="rAlt"></div>
+<div class="safety hide" id="rSafety" role="note"></div>
+</div></div>
+<div class="wrap grid2" style="padding-inline:20px">
+<div class="price" id="rPrice"></div>
+<div>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" data-m="value" aria-selected="true">Best value</button>
+<button role="tab" data-m="experience" aria-selected="false">Experience</button>
+<button role="tab" data-m="fastest" aria-selected="false">Fastest</button>
+</div>
+<div class="picks" id="picks" aria-live="polite"></div>
+<p class="foot" id="rFoot"></p>
+</div>
+</div>
+</section>
+
+<!-- HOW WE PICK -->
+<section id="v-how" class="view hide">
+<style>
+.story{display:grid;gap:14px;margin-top:24px}
+.beat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--soft);border-radius:22px;padding:20px}
+.beat b{font-stretch:125%;font-weight:900;font-size:44px;line-height:.85;color:var(--blue)}
+.beat h3{font-size:22px;line-height:1.05;text-transform:none;letter-spacing:0;font-weight:900}
+.beat p{margin-top:6px}
+.beat.last{background:var(--yel)}
+.beat.last b{color:var(--navy)}
+.funnel{background:var(--navy);color:#fff;border-radius:22px;padding:20px;margin-top:24px}
+.funnel .k{font-size:13px;font-weight:800;color:var(--yel)}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar em{display:block;font-style:normal;font-weight:800;margin-bottom:4px}
+.bar i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.12)}
+.bar span{display:block;height:100%;border-radius:7px;background:#6F7BFF}
+.bar.win span{background:var(--yel)}
+</style>
+<div class="wrap page" style="max-width:760px">
+<a class="back" href="#home">← Back</a>
+<h2 style="font-size:clamp(34px,6vw,52px)">How we find<br>your top 3</h2>
+<p style="font-size:18px;margin-top:12px">Asking around for a good tradie takes days. We do the asking for you, in seconds.</p>
+<div class="story">
+<div class="beat"><b>1</b><div><h3>We look at every local business</h3><p>Everyone near you who does this kind of job, not just the ones who pay for ads.</p></div></div>
+<div class="beat"><b>2</b><div><h3>We check them</h3><p>Is their licence current with NSW Fair Trading? Any serious record? Are they a real, registered business, based close to you? Most don't make it past here.</p></div></div>
+<div class="beat"><b>3</b><div><h3>We read what customers say</h3><p>Real reviews, how recent they are, and whether they've done jobs like yours before.</p></div></div>
+<div class="beat last"><b>4</b><div><h3>You get the top 3, and why</h3><p>Every pick shows the reasons we chose them. Nobody pays to rank higher.</p></div></div>
+</div>
+<div class="funnel">
+<p class="k">A real search: power keeps tripping, near Bondi</p>
+<div class="bars">
+<div class="bar"><em>34 local electricians</em><i><span style="width:100%"></span></i></div>
+<div class="bar"><em>17 passed our checks</em><i><span style="width:50%"></span></i></div>
+<div class="bar win"><em>3 recommended</em><i><span style="width:9%"></span></i></div>
+</div>
+<p style="margin-top:12px;font-size:14px;color:#C5CAF5">Numbers from December 2026.</p>
+</div>
+<p style="margin-top:24px"><b>Trusted badge.</b> Some tradies are also recommended by a partner, like a local buyers agency. We say who, and it never changes the order.</p>
+<p style="margin-top:12px"><b>Prices.</b> Our fair prices start from published Sydney prices and get sharper as real local quotes come in. Each one tells you which it is.</p>
+<a class="btn y" href="#home" style="margin-top:24px">Find my top 3</a>
+</div>
+</section>
+
+<!-- TRADIES -->
+<section id="v-tradies" class="view hide">
+<style>
+.t-head{background:var(--navy);color:#fff;padding:28px 0 32px}
+.t-head h2{font-size:clamp(38px,7vw,64px)}
+.t-head h2 em{font-style:normal;color:var(--yel)}
+.t-form{display:grid;gap:14px;padding:24px 20px 56px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.hp{position:absolute;left:-9999px}
+.done{background:var(--soft);border-radius:22px;padding:22px}
+</style>
+<div class="t-head"><div class="wrap">
+<a class="back" href="#home" style="color:#fff">← Back</a>
+<h2>Good at what<br>you do? <em>Get found.</em></h2>
+<p style="margin-top:12px;font-size:18px;max-width:46ch;color:#E4E7FF">Join Get Fixed free. We check your licence on the NSW register straight away. Your ranking comes from your record and reviews, never from paying.</p>
+</div></div>
+<form class="wrap t-form" id="tForm" novalidate>
+<div><label class="lbl" for="tName">Business name</label><input class="in" id="tName" autocomplete="organization" required></div>
+<div class="two">
+<div><label class="lbl" for="tContact">Your name</label><input class="in" id="tContact" autocomplete="name"></div>
+<div><label class="lbl" for="tPhone">Mobile</label><input class="in" id="tPhone" type="tel" autocomplete="tel" required></div>
+</div>
+<div><label class="lbl" for="tEmail">Email</label><input class="in" id="tEmail" type="email" autocomplete="email" required></div>
+<div><span class="lbl" id="tTradesL">Your trade (pick up to 3)</span><div class="chips" id="tTrades" role="group" aria-labelledby="tTradesL"></div></div>
+<div class="two">
+<div><label class="lbl" for="tLic">NSW licence number</label><input class="in" id="tLic" placeholder="e.g. 123456C" autocapitalize="characters"></div>
+<div><label class="lbl" for="tAbn">ABN</label><input class="in" id="tAbn" inputmode="numeric" placeholder="11 digits"></div>
+</div>
+<div><label class="lbl" for="tWeb">Website (optional)</label><input class="in" id="tWeb" type="url" placeholder="https://"></div>
+<div><label class="lbl" for="tSubs">Suburbs you cover</label><input class="in" id="tSubs" placeholder="e.g. Bondi, Randwick, Coogee"></div>
+<input class="hp" id="tHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="err hide" id="tErr" role="alert"></p>
+<button class="btn y full" id="tBtn" type="submit">Join Get Fixed</button>
+<p class="note">We'll text your mobile to confirm it's your business before your profile goes live.</p>
+<div class="done hide" id="tDone" role="status"></div>
+</form>
+</section>
+
+<!-- OUT OF AREA / WAITLIST -->
+<section id="v-soon" class="view hide">
+<div class="wrap page narrow">
+<a class="back" href="#home">← Back</a>
+<h2 style="font-size:clamp(36px,7vw,56px)">Not in your<br>area yet.</h2>
+<p style="font-size:18px;margin-top:12px">We're starting in Sydney's Eastern Suburbs. Leave your email and we'll tell you the day Get Fixed reaches you.</p>
+<p id="soonPrice" style="margin-top:12px"></p>
+<form id="wForm" novalidate style="display:grid;gap:12px;margin-top:18px">
+<div><label class="lbl" for="wEmail">Email</label><input class="in" id="wEmail" type="email" autocomplete="email"></div>
+<div><label class="lbl" for="wSub">Your suburb</label><input class="in" id="wSub" autocomplete="address-level2"></div>
+<p class="err hide" id="wErr" role="alert"></p>
+<button class="btn y full" id="wBtn" type="submit">Tell me when</button>
+<div class="done hide" id="wDone" role="status" style="background:var(--soft);border-radius:20px;padding:18px"><b>You're on the list.</b> We'll email you when Get Fixed reaches your area.</div>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+.site-foot{background:var(--navy);color:#C5CAF5;padding:28px 0;font-size:14px}
+.site-foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.site-foot b{color:#fff;font-stretch:125%;font-weight:900}
+.loading{position:fixed;inset:0;background:rgba(14,22,96,.86);color:#fff;display:flex;align-items:center;justify-content:center;z-index:50;font-stretch:125%;font-weight:900;font-size:28px;text-transform:uppercase;padding:20px;text-align:center}
+</style>
+<footer class="site-foot"><div class="wrap">
+<p><b>GET FIXED</b> · See it. Snap it. Get fixed.</p>
+<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
+</div></footer>
+<div class="loading hide" id="loading" role="status" aria-live="assertive">Checking…</div>
+
+<script>
+{
+const API = 'https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/';
+const TRADES = [["plumber","Plumber"],["electrician","Electrician"],["roofer","Roofer"],["waterproofer","Waterproofer"],["builder","Builder"],["carpenter","Carpenter"],["painter","Painter"],["tiler","Tiler"],["plasterer","Plasterer"],["glazier","Glazier"],["gasfitter","Gasfitter"],["handyman","Handyman"],["landscaper","Gardener or landscaper"],["arborist","Arborist"],["flooring","Floors"],["pest-controller","Pest control"],["aircon-tech","Air conditioning"],["locksmith","Locksmith"],["fencer","Fencer"],["kitchen-installer","Kitchens and joinery"],["stonemason","Stonemason"],["cleaner","Cleaner"],["rubbish-removal","Rubbish removal"],["removalist","Removalist"],["pool-tech","Pool care"],["blinds-installer","Blinds and curtains"],["av-installer","TV and sound"],["antenna-tech","Antennas"],["damp-specialist","Damp"],["mould-specialist","Mould"],["garage-door-tech","Garage doors"],["appliance-tech","Appliances"]];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => '$' + Number(n).toLocaleString('en-AU');
+const store = { get(k) { try { return localStorage.getItem('gf_' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('gf_' + k, v); } catch {} } };
+const state = { cat: null, photo: null, diag: null, job: null, mode: 'value', cache: {} };
+
+async function call(fn, body) {
+  const r = await fetch(API + fn, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error || j.ok === false) throw new Error(j.error || 'Something went wrong. Please try again.');
+  return j;
+}
+const loading = (on, text) => { $('loading').textContent = text || 'Checking…'; $('loading').classList.toggle('hide', !on); };
+
+// views
+const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon'];
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'home';
+  if ((v === 'fix' && !state.job) || (v === 'soon' && !state.job)) v = 'home';
+  VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
+  window.scrollTo(0, 0);
+}
+function go(v) { if (location.hash === '#' + v) show(v); else location.hash = v; }
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+// catalog
+async function loadCatalog() {
+  try {
+    state.cat = await call('gf-api', { action: 'catalog' });
+    const sel = $('suburb'), saved = store.get('suburb');
+    sel.innerHTML = '<option value="">Choose your suburb</option>' + state.cat.suburbs.map((s) => `<option${s === saved ? ' selected' : ''}>${esc(s)}</option>`).join('') + '<option value="other">Somewhere else</option>';
+    if (saved === 'other') sel.value = 'other';
+    renderCats(); renderJobs();
+  } catch (e) { $('jobs').innerHTML = '<p class="err">We couldn\'t load the job list. Please refresh.</p>'; }
+}
+let curCat = null;
+function renderCats() {
+  const cats = [...new Set(state.cat.problems.filter((p) => p.id !== 'not-sure').map((p) => p.category))];
+  $('cats').innerHTML = ['All', ...cats].map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${(c === 'All' && !curCat) || c === curCat}">${esc(c)}</button>`).join('');
+}
+function renderJobs() {
+  const q = $('jobSearch').value.trim().toLowerCase();
+  const list = state.cat.problems.filter((p) => p.id !== 'not-sure' && (!curCat || p.category === curCat) && (!q || (p.problem + ' ' + p.trade + ' ' + p.category).toLowerCase().includes(q)));
+  $('jobs').innerHTML = list.length ? list.map((p) => `<button type="button" class="job" data-id="${esc(p.id)}"><span>${esc(p.problem)}</span>${p.price ? `<small>${money(p.price.low)}–${money(p.price.high)}</small>` : ''}</button>`).join('') : '<p class="note">No jobs match. Try fewer words, or describe it above.</p>';
+}
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; curCat = b.dataset.c === 'All' ? null : b.dataset.c; renderCats(); renderJobs(); });
+$('jobSearch').addEventListener('input', renderJobs);
+$('jobs').addEventListener('click', (e) => { const b = e.target.closest('.job'); if (b) pickJob(b.dataset.id); });
+
+// photo: shrink on the phone before sending
+$('photo').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  try {
+    const bmp = await createImageBitmap(f);
+    const s = Math.min(1, 800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    state.photo = c.toDataURL('image/jpeg', 0.75);
+    $('thumbImg').src = state.photo; $('thumb').classList.remove('hide');
+  } catch { $('askErr').textContent = "We couldn't read that photo. Try another, or describe it."; $('askErr').classList.remove('hide'); }
+});
+$('rmPhoto').addEventListener('click', () => { state.photo = null; $('photo').value = ''; $('thumb').classList.add('hide'); });
+
+function suburbOk() {
+  const s = $('suburb').value;
+  if (!s) { $('askErr').textContent = 'Please choose your suburb.'; $('askErr').classList.remove('hide'); $('suburb').focus(); return false; }
+  store.set('suburb', s); return true;
+}
+
+// ask
+$('askForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('askErr').classList.add('hide');
+  const text = $('what').value.trim();
+  if (!text && !state.photo) { $('askErr').textContent = 'Add a photo or tell us what\'s wrong.'; $('askErr').classList.remove('hide'); return; }
+  if (state.photo && !text && state.cat && !state.cat.ai) { $('askErr').textContent = 'Add a few words about the problem so we can match it.'; $('askErr').classList.remove('hide'); $('what').focus(); return; }
+  if (!suburbOk()) return;
+  loading(true, state.photo ? 'Looking at your photo…' : 'Checking…');
+  try {
+    state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
+    loading(false);
+    if (!state.diag.match) { state.diag = null; $('askErr').textContent = 'We couldn\'t match that. Try different words, or pick the job below.'; $('askErr').classList.remove('hide'); $('jobSearch').scrollIntoView({ behavior: 'smooth' }); return; }
+    state.alts = state.diag.alternatives || [];
+    pickJob(state.diag.match.id, true);
+  } catch (err) { loading(false); $('askErr').textContent = err.message; $('askErr').classList.remove('hide'); }
+});
+
+// results
+async function pickJob(id, fromAsk) {
+  if (!fromAsk) state.fromList = true; else state.fromList = false;
+  if (!$('suburb').value) { go('home'); setTimeout(() => { suburbOk(); }, 50); return; }
+  store.set('suburb', $('suburb').value);
+  state.mode = 'value'; state.cache = {}; state.jobId = id;
+  loading(true, 'Finding your top 3…');
+  try {
+    const r = await fetchResults('value');
+    loading(false); state.job = r.job;
+    if (!r.in_area) { renderSoon(r); go('soon'); return; }
+    renderResults(r); go('fix');
+  } catch (err) { loading(false); alertIn(err.message); }
+}
+function alertIn(msg) { $('askErr').textContent = msg; $('askErr').classList.remove('hide'); go('home'); }
+async function fetchResults(mode) {
+  if (state.cache[mode]) return state.cache[mode];
+  const sub = $('suburb').value;
+  const f = state.diag && state.diag.match && state.diag.match.id === state.jobId ? state.diag.match.first : null;
+  const r = await call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
+  state.cache[mode] = r; return r;
+}
+function priceBlock(j) {
+  if (!j.price) return `<p class="k">Fair price</p><p style="margin-top:6px">We don't have a fair price for this job yet. Ask for an itemised quote.</p>`;
+  const p = j.price, real = p.basis !== 'estimate' && p.quotes > 0;
+  return `<p class="k">Fair price in the Eastern Suburbs</p><p class="v">${money(p.low)}–${money(p.high)}</p><p class="typ">Typical price about ${money(p.typical)}</p>
+  <div class="bands"><div><b>Under ${money(p.low)}</b>Check what's missing</div><div class="fair"><b>${money(p.low)}–${money(p.high)}</b>Where good quotes land</div><div><b>Over ${money(p.high)}</b>Ask what's extra</div></div>
+  <div class="lists">${j.includes?.length ? `<div><b>Usually includes</b><ul>${j.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${j.excludes?.length ? `<div><b>Usually extra</b><ul>${j.excludes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
+  <p class="est">${real ? `Based on ${p.quotes} local quotes.` : 'Estimate from published Sydney prices. It gets sharper as real quotes come in.'}</p>`;
+}
+function renderResults(r) {
+  const j = r.job, sub = $('suburb').value;
+  $('rTitle').textContent = j.problem;
+  $('rFor').textContent = j.first ? `${j.first.label} · top 3 near ${sub}` : `${j.trade} · near ${sub}`;
+  $('rFirst').classList.toggle('hide', !j.first);
+  $('rFirst').innerHTML = j.first ? `<p class="k">Call first for an opinion</p><p class="t">${esc(j.first.label)}</p>${j.first.why ? `<p class="w">${esc(j.first.why)}</p>` : ''}${j.then ? `<p class="n"><b>Then, if needed:</b> ${esc(j.then.label)}${j.then.why ? `. ${esc(j.then.why)}` : ''}</p>` : ''}` : '';
+  const m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null;
+  $('rWhat').classList.toggle('hide', !(m && (m.what_it_is || m.urgent)));
+  $('rWhat').textContent = m ? [m.what_it_is, m.urgent ? 'This may need attention today.' : ''].filter(Boolean).join(' ') : '';
+  const alts = state.fromList ? [] : (state.alts || []).filter((a) => a.id !== j.id).slice(0, 3);
+  $('rAlt').classList.toggle('hide', !alts.length);
+  $('rAlt').innerHTML = alts.length ? '<span>Not quite? It might be:</span>' + alts.map((a) => `<button type="button" data-id="${esc(a.id)}">${esc(a.problem)}${a.trade ? ` <small>· ${esc(a.trade)}</small>` : ''}</button>`).join('') : '';
+  $('rSafety').classList.toggle('hide', !j.safety); $('rSafety').textContent = j.safety ? 'Safety first: ' + j.safety : '';
+  $('rPrice').innerHTML = priceBlock(j);
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.m === state.mode)));
+  renderPicks(r);
+}
+function renderPicks(r) {
+  const fastNote = state.mode === 'fastest';
+  if (!r.picks.length) {
+    $('picks').innerHTML = `<div class="empty"><b>No tradies have passed our checks for this job near you yet.</b><p style="margin-top:8px">We only show tradies whose licence and business we can confirm. We're adding more every week. Know a good one? Send them to <a href="#tradies">Get Fixed for tradies</a>.</p></div>`;
+  } else {
+    $('picks').innerHTML = r.picks.map((p, i) => `${!p.confirmed && (i === 0 || r.picks[i - 1].confirmed) ? '<p class="unc-head">Highly rated, still being checked</p>' : ''}<article class="pick${p.confirmed ? '' : ' unc'}">
+      <div class="row"><span class="num">${p.rank}</span><div><h3>${esc(p.name)}</h3><p class="where">${esc(p.suburb || '')}${p.km != null ? ` · ${p.km} km from Bondi Junction` : ''}</p></div></div>
+      ${p.headline ? `<p class="head">${esc(p.headline)}</p>` : ''}
+      <ul>${p.why.filter((w) => !(p.headline && p.headline.includes('★') && w.includes('★'))).map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
+      ${p.licence ? `<p class="note">Licence ${esc(p.licence.number)} · ${esc(p.licence.cls)} · expires ${esc(new Date(p.licence.expires + 'T00:00:00').toLocaleDateString('en-AU', { month: 'short', year: 'numeric' }))}</p>` : ''}
+      ${p.caution ? `<p class="caution">${esc(p.caution)}</p>` : ''}
+      ${p.trusted ? `<p class="trust"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
+      <div class="acts">${p.phone ? `<a class="btn b" href="tel:${esc(p.phone.replace(/\s/g, ''))}" aria-label="Call ${esc(p.phone)}">Call ${esc(p.phone)}</a>` : ''}${p.website ? `<a class="btn ghost" href="${esc(p.website)}" rel="noopener nofollow" target="_blank">Website</a>` : ''}</div>
+    </article>`).join('');
+  }
+  $('rFoot').textContent = `${r.passed} of ${r.checked} local businesses passed our checks for this job.${r.unconfirmed ? ` ${r.unconfirmed} more ${r.unconfirmed === 1 ? 'is' : 'are'} highly rated but still being checked.` : ''}${fastNote ? ' Most tradies haven\'t told us how fast they can come yet.' : ''} Ratings from Google. Nobody pays to rank higher.`;
+}
+$('tabs').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.m === state.mode) return;
+  state.mode = b.dataset.m;
+  document.querySelectorAll('#tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  $('picks').innerHTML = '<p class="note">Loading…</p>';
+  try { renderPicks(await fetchResults(state.mode)); } catch (err) { $('picks').innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+});
+
+$('rAlt').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const cur = state.job ? { id: state.job.id, problem: state.job.problem } : null;
+  state.alts = [cur, ...(state.alts || [])].filter((a) => a && a.id !== b.dataset.id);
+  pickJob(b.dataset.id, true);
+});
+
+// out of area
+function renderSoon(r) {
+  const p = r.job.price;
+  $('soonPrice').innerHTML = p ? `In the Eastern Suburbs, <b>${esc(r.job.problem.toLowerCase())}</b> usually costs <b>${money(p.low)}–${money(p.high)}</b>.` : '';
+}
+$('wForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('wErr').classList.add('hide');
+  $('wBtn').disabled = true; $('wBtn').textContent = 'Saving…';
+  try { await call('join-waitlist', { email: $('wEmail').value.trim(), role: 'homeowner', suburb: $('wSub').value.trim(), source: 'out-of-area' }); $('wDone').classList.remove('hide'); $('wBtn').classList.add('hide'); }
+  catch (err) { $('wErr').textContent = err.message; $('wErr').classList.remove('hide'); }
+  finally { $('wBtn').disabled = false; $('wBtn').textContent = 'Tell me when'; }
+});
+
+// tradie sign-up
+const picked = new Set();
+$('tTrades').innerHTML = TRADES.map(([id, n]) => `<button type="button" data-id="${id}" aria-pressed="false">${esc(n)}</button>`).join('');
+$('tTrades').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (picked.has(b.dataset.id)) picked.delete(b.dataset.id); else if (picked.size < 3) picked.add(b.dataset.id);
+  b.setAttribute('aria-pressed', String(picked.has(b.dataset.id)));
+});
+$('tForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('tErr').classList.add('hide'); $('tDone').classList.add('hide');
+  if (!picked.size) { $('tErr').textContent = 'Please pick your trade.'; $('tErr').classList.remove('hide'); return; }
+  $('tBtn').disabled = true; $('tBtn').textContent = 'Checking your licence…';
+  try {
+    const r = await call('tradie-signup', {
+      business_name: $('tName').value, contact_name: $('tContact').value, phone: $('tPhone').value, email: $('tEmail').value,
+      trade_ids: [...picked], licence_number: $('tLic').value, abn: $('tAbn').value.replace(/\s/g, ''), website: $('tWeb').value,
+      suburbs: $('tSubs').value.split(',').map((s) => s.trim()).filter(Boolean), website_confirm: $('tHp').value,
+    });
+    const good = ['current', 'not_needed'].includes(r.licence);
+    $('tDone').innerHTML = `<b>${good ? 'Thanks, you\'re in the queue.' : 'Thanks, we\'ve got your details.'}</b><p style="margin-top:8px">${esc(r.message || '')}</p><p style="margin-top:8px">${esc(r.next || '')}</p>`;
+    $('tDone').classList.remove('hide'); $('tBtn').classList.add('hide');
+  } catch (err) { $('tErr').textContent = err.message; $('tErr').classList.remove('hide'); }
+  finally { $('tBtn').disabled = false; $('tBtn').textContent = 'Join Get Fixed'; }
+});
+
+show(location.hash.slice(1));
+loadCatalog();
+}
+</script>
+</body>
+</html>
