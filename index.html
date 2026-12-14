@@ -494,7 +494,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <footer class="site-foot"><div class="wrap">
 <p><b>GET FIXED</b> · See it. Snap it. Get fixed.</p>
-<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
+<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="/guides/">Price guides</a> · <a href="#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
 </div></footer>
 <div class="loading hide" id="loading" role="status" aria-live="assertive">Checking…</div>
 
@@ -566,6 +566,12 @@ async function loadCatalog() {
     const sel = $('suburb'), saved = store.get('suburb');
     sel.innerHTML = '<option value="">Choose your suburb</option>' + state.cat.suburbs.map((s) => `<option${s === saved ? ' selected' : ''}>${esc(s)}</option>`).join('') + '<option value="other">Somewhere else</option>';
     if (saved === 'other') sel.value = 'other';
+    // links from price guides: ?q=Blocked+drain&sub=Bondi fills the form, the user taps once
+    try { const q = new URLSearchParams(location.search), t = (q.get('q') || '').slice(0, 200), sb = q.get('sub');
+      if (t && !$('what').value) $('what').value = t;
+      if (sb && state.cat.suburbs.includes(sb)) sel.value = sb;
+      if (t && !location.hash) setTimeout(() => { $('what').scrollIntoView({ block: 'center' }); }, 50);
+    } catch {}
   } catch (e) { $('askErr').textContent = 'We couldn\'t connect. Please refresh the page.'; $('askErr').classList.remove('hide'); }
 }
 
