@@ -272,6 +272,14 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
 .b-typing span{margin-left:10px;font-size:15px;color:var(--muted)}
 .pcard .tip{margin-top:10px;font-size:15px;color:var(--muted)}
+.ct .call.up{margin:4px 14px 12px;border-radius:14px}
+.ct details.more{border-top:1px solid #ECEAE3}
+.ct details.more > summary{list-style:none;cursor:pointer;padding:14px;font-weight:800;color:var(--blue);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.ct details.more > summary::-webkit-details-marker{display:none}
+.ct details.more > summary::after{content:"▾";font-size:16px;transition:transform .2s}
+.ct details.more[open] > summary::after{transform:rotate(180deg)}
+.ct details.more > summary b{color:var(--navy)}
+.ct details.more .web{display:block;padding-bottom:14px}
 .newmsg{position:sticky;bottom:84px;align-self:center;margin:0 auto;z-index:6;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;box-shadow:0 6px 16px rgba(14,22,96,.3)}
 .composer{position:sticky;bottom:0;margin-top:auto;background:linear-gradient(rgba(242,239,232,0),#f2efe8 30%);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
 @media(min-width:980px){.composer{padding:12px 36px 20px}}
@@ -595,14 +603,18 @@ function card(p, i) {
     <p class="place">${nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${pt && p.score ? scoreBox(p, pt, bar) : ''}
-    ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
-    ${saidRow(p)}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
+    ${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}
+    <details class="more"${i === 0 ? ' open' : ''}><summary>See score and reviews</summary>
+    ${pt && p.score ? scoreBox(p, pt, bar) : ''}
+    ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
+    ${saidRow(p)}
     ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow">Visit their website</a>` : ''}
-    ${p.phone ? `<a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}`);
+    </details>`);
+  // Google's review summary costs a lookup, so only fetch it when someone opens the details
+  el.querySelector('details.more').addEventListener('toggle', (e) => { if (e.target.open) loadSummaries(e.target); });
   wireSaid(el);
   return el;
 }
@@ -675,8 +687,10 @@ function gsumInner(r, head) {
 function gsumHtml(r, n) { return gsumRows(r) ? `<div class="gsum">${gsumInner(r, `What all ${n} Google reviews say`)}</div>` : ''; }
 function loadSummaries(box) {
   box.querySelectorAll('.gsum[data-id]').forEach(async (el) => {
+    const d = el.closest('details'); if (d && !d.open) return;
+    el.removeAttribute('data-id'); el.dataset.loading = '1';
     try {
-      const r = await call('gf-api', { action: 'summary', tradie_id: el.dataset.id });
+      const r = await call('gf-api', { action: 'summary', tradie_id: el.dataset.tid });
       if (!r || !r.summary) { el.remove(); return; }
       if (!gsumRows(r)) { el.remove(); return; }
       el.innerHTML = gsumInner(r, el.querySelector('.sh').textContent);
