@@ -515,6 +515,7 @@ function typing() { const t = add(node('b-typing', '<i></i><i></i><i></i>')); re
 async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1600, 700 + html.replace(/<[^>]+>/g, '').length * 10)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
 async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
 function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
+const noLic = (j) => /^none/i.test((j && j.licence) || '');
 const tradePlural = (j) => j.first ? (/^[A-Z]{2}/.test(j.first.label) ? j.first.label : lower(j.first.label)) + 's' : 'tradies';
 function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
 function pickLine(p) {
@@ -587,7 +588,7 @@ function sidePanel(r) {
   ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
   <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
   ${(r.picks || []).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
-  <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our licence and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
+  <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our ${noLic(j) ? 'business' : 'licence'} and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 async function results(mode, deep) {
@@ -631,7 +632,7 @@ async function narrate(r, m, intro) {
     const d = await Promise.race([pending, sleep(30000).then(() => null)]);
     if (d && d.deep && d.picks && d.picks.length) { rr = d; state.last = d; }
   }
-  await showPicks(rr, `I went through ${rr.checked} local ${esc(tradePlural(j))} and checked their licences, records and reviews.`);
+  await showPicks(rr, `I went through ${rr.checked} local ${esc(tradePlural(j))} and checked ${noLic(j) ? 'their business, record and reviews (this job doesn\'t need a licence)' : 'their licences, records and reviews'}.`, noLic(j));
   r = rr;
   sidePanel(r);
 }
@@ -661,12 +662,12 @@ function loadSummaries(box) {
     } catch { el.remove(); }
   });
 }
-async function showPicks(r, lead) {
+async function showPicks(r, lead, nl) {
   if (!r.picks.length) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
   } else {
     const top = r.picks[0];
-    await say(r.passed ? `${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, their licence and record, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.` : `${lead} I haven't been able to confirm any of their businesses yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
+    await say(r.passed ? `${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, ${nl ? 'their business and record' : 'their licence and record'}, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.` : `${lead} I haven't been able to confirm any of their businesses yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
     if (top.confirmed && pickLine(top)) await say(`<b>1. ${esc(top.name)}</b> is my pick: ${esc(pickLine(top))}.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
