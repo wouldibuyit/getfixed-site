@@ -217,6 +217,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct q{display:block;margin:0 14px 10px;padding:10px 12px;background:#f6f4ee;border-radius:12px;font-size:15px;line-height:1.4;color:#3a3f57;quotes:none}
 .ct q small{display:block;margin-top:4px;font-size:12px;color:#8a8d99}
 .ct q small a{color:inherit}
+.ct .cau.nt{font-weight:600;color:#3B3B3B;background:#F1EEE6}
 .ct .cau{margin:0 14px 10px;font-size:14px;font-weight:700;color:#7A3E00;background:#FFF4E5;border-radius:10px;padding:8px 10px}
 .ct .tr{margin:0 14px 10px;font-size:13px;background:#FFF7D6;border-radius:10px;padding:8px 10px}
 .ct .web{display:block;text-align:center;font-size:14px;font-weight:700;padding:0 0 10px;color:var(--blue)}
@@ -500,6 +501,7 @@ function card(p, i) {
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
     ${p.review ? `<q>“${esc(p.review.text)}”<small>${p.review.author ? (p.review.uri ? `<a href="${esc(p.review.uri)}" target="_blank" rel="noopener nofollow">${esc(p.review.author)}</a>` : esc(p.review.author)) : 'A customer'} on Google${p.review.when ? `, ${esc(p.review.when)}` : ''}</small></q>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
+    ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow">Visit their website</a>` : ''}
     ${p.phone ? `<a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}`);
