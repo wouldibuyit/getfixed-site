@@ -71,7 +71,32 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .thumb img{width:56px;height:56px;object-fit:cover;border-radius:10px}
 .thumb button{margin-left:auto;background:none;border:0;font-weight:800;min-height:44px;padding:0 10px;text-decoration:underline}
 .note{font-size:13px;color:var(--muted)}
-.pickjob{padding:32px 0 40px}
+.vs{padding:40px 0 44px;background:#fff}
+.vs-h{font-size:clamp(30px,7vw,46px);line-height:1}
+.vs-sub{font-size:18px;color:var(--muted);margin-top:10px}
+.vs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+@media(min-width:860px){.vs-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.vs-col{border-radius:22px;padding:20px}
+.vs-tag{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.google{background:#F1F1F3;color:#5c5f6e}
+.google .vs-tag{color:#8a8c97}
+.tabs-ill{display:flex;margin:14px 0 6px;height:30px}
+.tabs-ill span{flex:1;margin-right:-10px;background:#fff;border:2px solid #cfd0d6;border-bottom:0;border-radius:10px 10px 0 0}
+.tabs-ill span:nth-child(odd){transform:translateY(4px)}
+.vs-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px;font-size:17px}
+.vs-list li{display:flex;gap:12px;align-items:center;text-decoration:line-through;text-decoration-color:rgba(179,38,30,.55);text-decoration-thickness:2px}
+.vs-list svg{flex:none;width:26px;height:26px;fill:none;stroke:#8a8c97;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vs-time{margin-top:16px;font-size:16px}
+.google .vs-time b{color:var(--red)}
+.gf{background:var(--blue);color:#fff}
+.gf .vs-tag{color:var(--yel)}
+.vs-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.vs-steps li{display:flex;gap:14px;align-items:center;background:#fff;color:var(--navy);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.35}
+.vs-steps b{display:block;font-size:19px;font-weight:800}
+.ill{flex:none;width:58px;height:58px;border-radius:14px;background:var(--yel);display:grid;place-items:center}
+.ill svg{width:36px;height:36px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ill .fill{fill:var(--blue);stroke:none}
+.gf .vs-time b{color:var(--yel);font-size:22px}
 .pickjob .wrap{max-width:1120px}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .cats button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:700;font-size:15px}
@@ -98,11 +123,31 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </form>
 </div></div>
 
-<div class="pickjob"><div class="wrap">
-<label class="lbl" for="jobSearch" style="font-size:16px">Or pick the job</label>
-<input class="in" id="jobSearch" type="search" placeholder="Search, e.g. blocked drain" autocomplete="off">
-<div class="cats" id="cats"></div>
-<div class="jobs" id="jobs"><p class="note">Loading jobs…</p></div>
+<div class="vs"><div class="wrap">
+<h2 class="vs-h">Skip the Google rabbit hole</h2>
+<p class="vs-sub">Finding a good tradie shouldn't take your whole evening.</p>
+<div class="vs-grid">
+<div class="vs-col google">
+<p class="vs-tag">Doing it yourself</p>
+<div class="tabs-ill" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<ol class="vs-list">
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search and guess what the problem is</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>Open 10 tradie websites</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>Read hundreds of reviews</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg>Still not sure what's a fair price</li>
+</ol>
+<p class="vs-time"><b>About 2 hours</b> and a lot of guessing</p>
+</div>
+<div class="vs-col gf">
+<p class="vs-tag">With Get Fixed</p>
+<ol class="vs-steps">
+<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><rect x="16" y="11" width="16" height="20" rx="2" class="fill"/><circle cx="24" cy="38" r="2"/></svg></span><div><b>Snap a photo</b>or say what's wrong</div></li>
+<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24L24 6h16v16L22 40z"/><circle cx="33" cy="15" r="3" class="fill"/></svg></span><div><b>See what it is and the fair price</b>so nobody overcharges you</div></li>
+<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6l6 10-4 4c2 5 6 9 12 12l4-4 10 6-3 8c-16 0-31-15-31-31z"/></svg></span><div><b>Call one of the best 3</b>we've already checked their licence and read their reviews</div></li>
+</ol>
+<p class="vs-time"><b>About 1 minute</b></p>
+</div>
+</div>
 </div></div>
 
 <div class="strip"><div class="wrap"><span>Nobody pays to rank higher.</span><a href="#how">How we find your top 3 →</a></div></div>
@@ -386,22 +431,8 @@ async function loadCatalog() {
     const sel = $('suburb'), saved = store.get('suburb');
     sel.innerHTML = '<option value="">Choose your suburb</option>' + state.cat.suburbs.map((s) => `<option${s === saved ? ' selected' : ''}>${esc(s)}</option>`).join('') + '<option value="other">Somewhere else</option>';
     if (saved === 'other') sel.value = 'other';
-    renderCats(); renderJobs();
-  } catch (e) { $('jobs').innerHTML = '<p class="err">We couldn\'t load the job list. Please refresh.</p>'; }
+  } catch (e) { $('askErr').textContent = 'We couldn\'t connect. Please refresh the page.'; $('askErr').classList.remove('hide'); }
 }
-let curCat = null;
-function renderCats() {
-  const cats = [...new Set(state.cat.problems.filter((p) => p.id !== 'not-sure').map((p) => p.category))];
-  $('cats').innerHTML = ['All', ...cats].map((c) => `<button type="button" data-c="${esc(c)}" aria-pressed="${(c === 'All' && !curCat) || c === curCat}">${esc(c)}</button>`).join('');
-}
-function renderJobs() {
-  const q = $('jobSearch').value.trim().toLowerCase();
-  const list = state.cat.problems.filter((p) => p.id !== 'not-sure' && (!curCat || p.category === curCat) && (!q || (p.problem + ' ' + p.trade + ' ' + p.category).toLowerCase().includes(q)));
-  $('jobs').innerHTML = list.length ? list.map((p) => `<button type="button" class="job" data-id="${esc(p.id)}"><span>${esc(p.problem)}</span>${p.price ? `<small>${money(p.price.low)}–${money(p.price.high)}</small>` : ''}</button>`).join('') : '<p class="note">No jobs match. Try fewer words, or describe it above.</p>';
-}
-$('cats').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; curCat = b.dataset.c === 'All' ? null : b.dataset.c; renderCats(); renderJobs(); });
-$('jobSearch').addEventListener('input', renderJobs);
-$('jobs').addEventListener('click', (e) => { const b = e.target.closest('.job'); if (b) pickJob(b.dataset.id); });
 
 // photo: shrink on the phone before sending
 $('photo').addEventListener('change', async (e) => {
@@ -434,7 +465,7 @@ $('askForm').addEventListener('submit', async (e) => {
   try {
     state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
     loading(false);
-    if (!state.diag.match) { state.diag = null; $('askErr').textContent = 'We couldn\'t match that. Try different words, or pick the job below.'; $('askErr').classList.remove('hide'); $('jobSearch').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (!state.diag.match) { state.diag = null; $('askErr').textContent = 'We couldn\'t match that. Try describing it in different words, or add a photo.'; $('askErr').classList.remove('hide'); return; }
     state.alts = state.diag.alternatives || [];
     pickJob(state.diag.match.id, true);
   } catch (err) { loading(false); $('askErr').textContent = err.message; $('askErr').classList.remove('hide'); }
