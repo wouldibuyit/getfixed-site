@@ -120,7 +120,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .first .k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1F2FC9}
 .first .t{font-size:22px;font-weight:800;margin-top:2px}
 .first .w{margin-top:4px;font-size:16px}
-.first .n{margin-top:10px;padding-top:10px;border-top:1px solid #E4E7FF;font-size:15px;color:#3A4270}
+.first .nx{margin-top:10px;padding-top:10px;border-top:1px solid #E4E7FF;font-size:15px;color:#3A4270}
 .alt{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .alt span{font-weight:800;font-size:15px;margin-right:4px}
 .alt button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:15px}
@@ -424,7 +424,7 @@ function renderResults(r) {
   $('rTitle').textContent = j.problem;
   $('rFor').textContent = j.first ? `${j.first.label} · top 3 near ${sub}` : `${j.trade} · near ${sub}`;
   $('rFirst').classList.toggle('hide', !j.first);
-  $('rFirst').innerHTML = j.first ? `<p class="k">Call first for an opinion</p><p class="t">${esc(j.first.label)}</p>${j.first.why ? `<p class="w">${esc(j.first.why)}</p>` : ''}${j.then ? `<p class="n"><b>Then, if needed:</b> ${esc(j.then.label)}${j.then.why ? `. ${esc(j.then.why)}` : ''}</p>` : ''}` : '';
+  $('rFirst').innerHTML = j.first ? `<p class="k">Call first for an opinion</p><p class="t">${esc(j.first.label)}</p>${j.first.why ? `<p class="w">${esc(j.first.why)}</p>` : ''}${j.then ? `<p class="nx"><b>Then, if needed:</b> ${esc(j.then.label)}${j.then.why ? `. ${esc(j.then.why)}` : ''}</p>` : ''}` : '';
   const m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null;
   $('rWhat').classList.toggle('hide', !(m && (m.what_it_is || m.urgent)));
   $('rWhat').textContent = m ? [m.what_it_is, m.urgent ? 'This may need attention today.' : ''].filter(Boolean).join(' ') : '';
