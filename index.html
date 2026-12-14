@@ -156,126 +156,87 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <!-- RESULTS -->
 <section id="v-fix" class="view hide">
 <style>
-#v-fix{background:var(--soft)}
-.rs{max-width:760px;margin:0 auto;padding:16px 20px 64px;display:grid;gap:18px}
-.sum{background:var(--blue);color:#fff}
-.sum .in2{max-width:760px;margin:0 auto;padding:18px 20px 22px}
-.sum .back{color:#fff}
-.sum h1{font-stretch:100%;text-transform:none;letter-spacing:-.01em;font-size:clamp(24px,5.5vw,30px);font-weight:800;line-height:1.15;margin-top:6px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
-.tile{display:flex;gap:12px;align-items:center;background:#fff;color:var(--navy);border-radius:16px;padding:12px 14px;text-decoration:none;min-height:64px}
-.tile .tn{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
-.tile small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
-.tile b{display:block;font-size:17px;font-weight:800;line-height:1.2}
-.sum .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;min-height:44px;text-decoration:none}
-.step{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 rgba(14,22,96,.06),0 8px 24px rgba(14,22,96,.08);scroll-margin-top:76px}
-.step-b{padding:20px}
-.step-h{display:flex;align-items:center;gap:12px;padding:14px 20px;color:#fff}
-.s1 .step-h,.t1 .tn{background:var(--navy)}
-.s2 .step-h{background:var(--yel);color:var(--navy)}.t2 .tn{background:#E0A800}
-.s3 .step-h,.t3 .tn{background:var(--blue)}
-.step-h .dot{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}
-.step-h h2{font-stretch:100%;text-transform:none;letter-spacing:0;font-size:19px;font-weight:800;color:inherit;line-height:1.2}
-.big{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
-.issue{display:flex;gap:14px;align-items:flex-start}
-.issue img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:14px}
-.plain{font-size:18px;line-height:1.5;margin-top:8px}
-.urgent{display:inline-block;margin-top:12px;background:#FDE7E5;color:var(--red);font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px}
-.safety{background:#FFF7D6;border-left:5px solid var(--yel);border-radius:10px;padding:12px 14px;font-weight:700;margin-top:14px;font-size:16px}
-.alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.alt p{font-size:15px;color:var(--muted);font-weight:700}
-.alt .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.alt button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;text-align:left}
-.cost{font-size:clamp(34px,8vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.cost small{font-size:.5em;font-weight:700;color:var(--muted);letter-spacing:0}
-.typ{font-size:17px;margin-top:6px}
-.meter{position:relative;height:14px;border-radius:999px;margin:18px 0 6px;background:linear-gradient(90deg,#F2C9C6 0 20%,#BFE6C8 20% 80%,#F2C9C6 80%)}
-.meter-l{display:grid;grid-template-columns:1fr 3fr 1fr;font-size:13px;font-weight:700;color:var(--muted);text-align:center}
-.meter-l span:nth-child(2){color:#1C6B33}
-.rules{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:17px}
-.rules li{display:flex;gap:10px;align-items:flex-start}
-.rules li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--blue)}
-details.inc{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
-details.inc summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
-details.inc .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px;margin-top:6px}
-details.inc ul{margin:4px 0 0;padding-left:18px}
-.est{font-size:14px;color:var(--muted);margin-top:12px}
-.callfirst{background:var(--soft);border-radius:16px;padding:16px}
-.callfirst .big{font-size:26px}
-.callfirst .then{margin-top:10px;font-size:15px;color:var(--muted)}
-.top3{margin-top:20px;font-size:20px;font-weight:800}
-.sort{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
-.sort span{font-size:14px;font-weight:700;color:var(--muted);margin-right:4px}
-.sort button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px}
-.sort button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.picks{display:grid;gap:14px;margin-top:14px}
-.pick{border:2px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
-.pick.best{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
-.badge{justify-self:start;background:var(--yel);color:var(--navy);font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px}
-.pick .row{display:flex;gap:12px;align-items:center}
-.pick .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--blue)}
-.pick h3{font-stretch:100%;font-size:20px;font-weight:800;line-height:1.15;text-transform:none;letter-spacing:0}
-.pick .where{color:var(--muted);font-size:15px;margin-top:2px}
-.why-h{font-size:14px;font-weight:800;color:var(--muted)}
-.pick ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:17px}
-.pick li{display:flex;gap:10px}
-.pick li::before{content:"✓";color:#1C6B33;font-weight:900}
-.pick.unc{border-style:dashed}
-.quote{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.5}
-.quote q{font-style:italic;quotes:"\201C" "\201D"}
-.quote .by{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-style:normal}
-.quote .by a{color:inherit}
-.caution{background:#FFF4E5;color:#7A3E00;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700}
-.trust{background:var(--yel);border-radius:12px;padding:8px 12px;font-size:14px}
-.trust b{font-weight:900}
-.acts{display:grid;gap:8px}
-.acts .btn{min-height:54px;font-size:18px}
-.acts .web{justify-self:center;font-weight:700;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
-.empty{background:var(--soft);border-radius:16px;padding:18px}
-.how{background:#fff;border-radius:16px;padding:16px;font-size:15px;line-height:1.55;color:var(--muted)}
-.how b{color:var(--navy)}
-.how b{font-weight:800}
+#v-fix{background:#f2efe8}
+@media(min-width:980px){#v-fix{background:#e9e5dc;padding:24px 20px 40px}}
+.cw{max-width:1180px;margin:0 auto}
+@media(min-width:980px){.cw{display:grid;grid-template-columns:minmax(0,1fr) 400px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(14,22,96,.15)}}
+.chatcol{background:#f2efe8;display:flex;flex-direction:column;min-height:calc(100vh - 60px)}
+@media(min-width:980px){.chatcol{min-height:760px}}
+.mhead{position:sticky;top:60px;z-index:5;background:rgba(250,248,243,.97);border-bottom:1px solid #e1ddd2;padding:10px 16px;display:flex;align-items:center;gap:12px}
+@media(min-width:980px){.mhead{position:static;padding:14px 24px}}
+.mav{flex:none;width:44px;height:44px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-weight:900;color:var(--navy);font-size:15px;border:2px solid var(--navy)}
+.mhead b{display:block;font-size:16px;line-height:1.2}.mhead small{color:#6b6f80;font-size:13px}
+.mhead .newjob{margin-left:auto;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.chat{padding:16px 12px 12px;display:flex;flex-direction:column;gap:7px;font-size:17px}
+@media(min-width:980px){.chat{padding:22px 36px 12px}}
+.b-me,.b-them{max-width:84%;padding:11px 15px;border-radius:20px;line-height:1.45;animation:pop .18s ease-out}
+@media(min-width:980px){.b-me,.b-them{max-width:70%}}
+.b-me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.b-them{align-self:flex-start;background:#fff;border-bottom-left-radius:6px;box-shadow:0 1px 0 #e1ddd2}
+.b-them.warn{background:#FDE7E5;color:#7a1712}
+.b-pic{align-self:flex-end;width:190px;max-height:240px;object-fit:cover;border-radius:18px;border-bottom-right-radius:6px}
+.b-gap{height:8px}
+.b-typing{align-self:flex-start;background:#fff;border-radius:20px;padding:13px 16px;display:flex;gap:5px}
+.b-typing i{width:8px;height:8px;border-radius:50%;background:#b9bcc7;animation:blink 1.2s infinite}
+.b-typing i:nth-child(2){animation-delay:.2s}.b-typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.35}40%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pcard{align-self:flex-start;width:86%;max-width:420px;background:#fff;border-radius:20px;border-bottom-left-radius:6px;padding:14px 16px;box-shadow:0 1px 0 #e1ddd2;animation:pop .18s ease-out}
+.pcard small{font-size:13px;color:#6b6f80;font-weight:700}
+.pcard .big{font-weight:900;font-size:38px;line-height:1.05;color:var(--navy);letter-spacing:-.02em;margin-top:2px}
+.pcard .rng{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.pcard .rng i:nth-child(1),.pcard .rng i:nth-child(3){flex:1;background:#f0c4c0}.pcard .rng i:nth-child(2){flex:3;background:#9fd9ae}
+.pcard .lg{display:flex;justify-content:space-between;font-size:12px;color:#6b6f80;font-weight:700}
+.cards{align-self:stretch;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.ct{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #e1ddd2;display:flex;flex-direction:column;animation:pop .18s ease-out}
+.ct.unc{border:2px dashed #e7c79c}
+.ct .chd{display:flex;gap:12px;align-items:center;padding:12px 14px 6px}
+.ct .ini{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-weight:900;font-size:15px}
+.ct .tg{display:inline-block;background:var(--yel);color:var(--navy);font-weight:900;font-size:11px;border-radius:6px;padding:2px 7px;margin-bottom:3px;letter-spacing:.03em}
+.ct.unc .tg{background:#FFF4E5;color:#7A3E00}
+.ct b.nm{display:block;font-size:17px;line-height:1.2}
+.ct .meta{font-size:14px;color:#6b6f80;margin-top:2px}
+.ct ul{list-style:none;margin:6px 14px 8px;padding:0;display:grid;gap:3px;font-size:15px;color:#2c3150}
+.ct li::before{content:"✓ ";color:#1c6b33;font-weight:900}
+.ct q{display:block;margin:0 14px 10px;padding:10px 12px;background:#f6f4ee;border-radius:12px;font-size:15px;line-height:1.4;color:#3a3f57;quotes:none}
+.ct q small{display:block;margin-top:4px;font-size:12px;color:#8a8d99}
+.ct q small a{color:inherit}
+.ct .cau{margin:0 14px 10px;font-size:14px;font-weight:700;color:#7A3E00;background:#FFF4E5;border-radius:10px;padding:8px 10px}
+.ct .tr{margin:0 14px 10px;font-size:13px;background:#FFF7D6;border-radius:10px;padding:8px 10px}
+.ct .web{display:block;text-align:center;font-size:14px;font-weight:700;padding:0 0 10px;color:var(--blue)}
+.ct .call{margin-top:auto;display:block;text-align:center;background:#1c6b33;color:#fff;font-weight:900;padding:14px;text-decoration:none;font-size:17px}
+.chips{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;max-width:100%}
+.chips button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:15px}
+.chips .lbl2{align-self:center;font-size:14px;color:#6b6f80;font-weight:700}
+.fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
+.composer{position:sticky;bottom:0;margin-top:auto;background:linear-gradient(rgba(242,239,232,0),#f2efe8 30%);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
+@media(min-width:980px){.composer{padding:12px 36px 20px}}
+.composer input{flex:1;min-height:50px;border-radius:999px;border:1px solid #d9d4c7;background:#fff;padding:0 18px;font-size:16px}
+.composer button{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;font-weight:900}
+.side{display:none}
+@media(min-width:980px){.side{display:block;padding:24px;border-left:1px solid #ece8de}.side-in{position:sticky;top:84px}}
+.side h2{font-stretch:100%;text-transform:none;letter-spacing:.1em;font-size:13px;font-weight:800;color:#6b6f80}
+.sa{border-radius:16px;padding:14px 16px;margin-top:12px}
+.sa small{display:block;font-size:13px;font-weight:700;opacity:.85}
+.sa b{display:block;font-size:22px;font-weight:900;line-height:1.15;margin-top:2px}
+.sa p{margin-top:4px;font-size:15px;line-height:1.4}
+.sa1{background:var(--navy);color:#fff}.sa2{background:var(--yel);color:var(--navy)}.sa2 b{font-size:32px}.sa3{background:var(--soft);color:var(--navy)}
+.srow{display:flex;gap:10px;align-items:center;border:2px solid #e4e6f5;border-radius:14px;padding:10px 12px;margin-top:8px}
+.srow:first-of-type{border-color:var(--blue)}
+.srow .sn{font-weight:900;color:var(--blue);width:16px}
+.srow b{display:block;font-size:15px;line-height:1.2}.srow span.m{font-size:13px;color:#6b6f80}
+.srow a{margin-left:auto;background:#1c6b33;color:#fff;border-radius:10px;padding:9px 12px;font-weight:900;font-size:13px;text-decoration:none}
+.side .fine2{font-size:13px;color:#8a8d99;margin-top:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.b-me,.b-them,.pcard,.ct{animation:none}}
 </style>
-<div class="sum"><div class="in2">
-<a class="back" href="#home">← Start a new search</a>
-<h1>Here's what we found</h1>
-<div class="tiles">
-<a class="tile t1" href="#s1"><span class="tn">1</span><span><small>The problem</small><b id="tProb"></b></span></a>
-<a class="tile t2" href="#s2"><span class="tn">2</span><span><small>Fair price</small><b id="tPrice"></b></span></a>
-<a class="tile t3" href="#s3"><span class="tn">3</span><span><small>Who to call</small><b id="tWho"></b></span></a>
+<div class="cw">
+<div class="chatcol">
+<div class="mhead"><div class="mav">GF</div><div><b>Your Get Fixed mate</b><small>Checks every local tradie for you</small></div><a class="newjob" href="#home">New job</a></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<form class="composer" id="askMore" autocomplete="off"><input id="askQ" maxlength="300" placeholder="Ask a follow-up, e.g. can I fix it myself?" aria-label="Ask a follow-up question"><button type="submit" aria-label="Send">↑</button></form>
 </div>
-</div></div>
-<div class="rs">
-
-<div class="step s1" id="s1">
-<div class="step-h"><span class="dot">1</span><h2>What we think it is</h2></div>
-<div class="step-b">
-<div class="issue"><img id="rPhoto" class="hide" alt="Your photo"><div><p class="big" id="rTitle"></p><p class="plain hide" id="rWhat"></p></div></div>
-<p class="urgent hide" id="rUrgent">Needs attention today</p>
-<p class="safety hide" id="rSafety" role="note"></p>
-<div class="alt hide" id="rAlt"></div>
-</div></div>
-
-<div class="step s2" id="s2">
-<div class="step-h"><span class="dot">2</span><h2>What it should cost</h2></div>
-<div class="step-b" id="rPrice"></div>
-</div>
-
-<div class="step s3" id="s3">
-<div class="step-h"><span class="dot">3</span><h2>Who to call</h2></div>
-<div class="step-b">
-<div class="callfirst" id="rFirst"></div>
-<p class="top3" id="rFor"></p>
-<div class="sort" role="tablist" id="tabs"><span>Sort by</span>
-<button role="tab" data-m="value" aria-selected="true">Best value</button>
-<button role="tab" data-m="experience" aria-selected="false">Most experienced</button>
-<button role="tab" data-m="fastest" aria-selected="false">Fastest</button>
-</div>
-<div class="picks" id="picks" aria-live="polite"></div>
-</div></div>
-
-<div class="how" id="rFoot"></div>
+<aside class="side" id="side"><div class="side-in" id="sideIn"></div></aside>
 </div>
 </section>
 
@@ -416,13 +377,12 @@ const loading = (on, text) => { $('loading').textContent = text || 'Checking…'
 const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon'];
 function show(v) {
   if (!VIEWS.includes(v)) v = 'home';
-  if ((v === 'fix' && !state.job) || (v === 'soon' && !state.job)) v = 'home';
+  if ((v === 'fix' && !state.chatOn) || (v === 'soon' && !state.job)) v = 'home';
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
   window.scrollTo(0, 0);
 }
 function go(v) { if (location.hash === '#' + v) show(v); else location.hash = v; }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
-document.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) return; e.preventDefault(); document.querySelector(t.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); });
 
 // catalog
 async function loadCatalog() {
@@ -454,89 +414,7 @@ function suburbOk() {
   store.set('suburb', s); return true;
 }
 
-// ask
-$('askForm').addEventListener('submit', async (e) => {
-  e.preventDefault(); $('askErr').classList.add('hide');
-  const text = $('what').value.trim();
-  if (!text && !state.photo) { $('askErr').textContent = 'Add a photo or tell us what\'s wrong.'; $('askErr').classList.remove('hide'); return; }
-  if (state.photo && !text && state.cat && !state.cat.ai) { $('askErr').textContent = 'Add a few words about the problem so we can match it.'; $('askErr').classList.remove('hide'); $('what').focus(); return; }
-  if (!suburbOk()) return;
-  loading(true, state.photo ? 'Looking at your photo…' : 'Checking…');
-  try {
-    state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
-    loading(false);
-    if (!state.diag.match) { state.diag = null; $('askErr').textContent = 'We couldn\'t match that. Try describing it in different words, or add a photo.'; $('askErr').classList.remove('hide'); return; }
-    state.alts = state.diag.alternatives || [];
-    pickJob(state.diag.match.id, true);
-  } catch (err) { loading(false); $('askErr').textContent = err.message; $('askErr').classList.remove('hide'); }
-});
-
-// results
-async function pickJob(id, fromAsk) {
-  if (!fromAsk) state.fromList = true; else state.fromList = false;
-  if (!$('suburb').value) { go('home'); setTimeout(() => { suburbOk(); }, 50); return; }
-  store.set('suburb', $('suburb').value);
-  state.mode = 'value'; state.cache = {}; state.jobId = id;
-  loading(true, 'Finding your top 3…');
-  try {
-    const r = await fetchResults('value');
-    loading(false); state.job = r.job;
-    if (!r.in_area) { renderSoon(r); go('soon'); return; }
-    renderResults(r); go('fix');
-  } catch (err) { loading(false); alertIn(err.message); }
-}
-function alertIn(msg) { $('askErr').textContent = msg; $('askErr').classList.remove('hide'); go('home'); }
-async function fetchResults(mode) {
-  if (state.cache[mode]) return state.cache[mode];
-  const sub = $('suburb').value;
-  const f = state.diag && state.diag.match && state.diag.match.id === state.jobId ? state.diag.match.first : null;
-  const r = await call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
-  state.cache[mode] = r; return r;
-}
-function priceBlock(j) {
-  if (!j.price) return `<p class="plain" style="margin-top:0">We don't have a fair price for this job yet. Ask each tradie for a written, itemised quote so you can compare them.</p>`;
-  const p = j.price, real = p.basis !== 'estimate' && p.quotes > 0;
-  return `<p class="cost">${money(p.low)} <small>to</small> ${money(p.high)}</p>
-  <p class="typ">Most people in the Eastern Suburbs pay about <b>${money(p.typical)}</b>.</p>
-  <div class="meter" aria-hidden="true"></div>
-  <div class="meter-l" aria-hidden="true"><span>Too cheap?</span><span>Fair price</span><span>Too high?</span></div>
-  <ul class="rules">
-    <li><span>Quoted more than <b>${money(p.high)}</b>? Ask what's included, and get a second quote.</span></li>
-    <li><span>Quoted less than <b>${money(p.low)}</b>? Check nothing has been left out.</span></li>
-  </ul>
-  ${j.includes?.length || j.excludes?.length ? `<details class="inc"><summary>What this price usually covers</summary><div class="lists">${j.includes?.length ? `<div><b>Usually included</b><ul>${j.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${j.excludes?.length ? `<div><b>Usually extra</b><ul>${j.excludes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div></details>` : ''}
-  <p class="est">${real ? `Based on ${p.quotes} real local quotes.` : 'Estimated from published Sydney prices. It gets more exact as real quotes come in.'}</p>`;
-}
 const lower = (s) => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
-const an = (w) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
-function renderResults(r) {
-  const j = r.job, sub = $('suburb').value;
-  const m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null;
-  // summary tiles
-  $('tProb').textContent = j.problem;
-  $('tPrice').textContent = j.price ? `${money(j.price.low)} to ${money(j.price.high)}` : 'Get an itemised quote';
-  $('tWho').textContent = 'Call ' + (j.first ? an(lower(j.first.label)) : an(lower(j.trade)));
-  // 1. what it is
-  $('rTitle').textContent = j.problem;
-  const showPhoto = !!(m && state.photo);
-  $('rPhoto').classList.toggle('hide', !showPhoto); if (showPhoto) $('rPhoto').src = state.photo;
-  $('rWhat').classList.toggle('hide', !(m && m.what_it_is)); $('rWhat').textContent = m && m.what_it_is ? m.what_it_is : '';
-  $('rUrgent').classList.toggle('hide', !(m && m.urgent));
-  $('rSafety').classList.toggle('hide', !j.safety); $('rSafety').textContent = j.safety ? 'Safety first: ' + j.safety + '.' : '';
-  const alts = state.fromList ? [] : (state.alts || []).filter((a) => a.id !== j.id).slice(0, 3);
-  $('rAlt').classList.toggle('hide', !alts.length);
-  $('rAlt').innerHTML = alts.length ? '<p>Not quite right? It could also be:</p><div class="chips">' + alts.map((a) => `<button type="button" data-id="${esc(a.id)}">${esc(a.problem)}</button>`).join('') + '</div>' : '';
-  // 2. cost
-  $('rPrice').innerHTML = priceBlock(j);
-  // 3. who to call
-  const f = j.first;
-  $('rFirst').innerHTML = f ? `<p class="big">Call ${esc(an(lower(f.label)))} first</p>${f.why ? `<p class="plain">${esc(f.why)}</p>` : ''}${j.then ? `<p class="then">If they find more work: you may also need ${esc(an(lower(j.then.label)))}.</p>` : ''}`
-    : `<p class="big">Call ${esc(an(lower(j.trade)))}</p>`;
-  $('rFor').textContent = `Our top 3 ${f ? lower(f.label) + 's' : 'tradies'} near ${sub}`;
-  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.m === state.mode)));
-  renderPicks(r);
-}
-// turn the engine's facts into plain reasons
 function reasons(p, mode) {
   const out = [], w = p.why || [], h = p.headline || '';
   if (p.licence) out.push('Licence checked with NSW Fair Trading');
@@ -551,38 +429,148 @@ function reasons(p, mode) {
   if (mode === 'fastest' && h && !/★/.test(h)) out.push(h);
   return out.slice(0, 4);
 }
-function renderPicks(r) {
-  const fastNote = state.mode === 'fastest';
-  if (!r.picks.length) {
-    $('picks').innerHTML = `<div class="empty"><b>No tradies have passed our checks for this job near you yet.</b><p style="margin-top:8px">We only recommend tradies whose licence and business we can confirm, and we add more every week. Know a good one? Send them to <a href="#tradies">Get Fixed for tradies</a>.</p></div>`;
-  } else {
-    $('picks').innerHTML = r.picks.map((p, i) => `<article class="pick${i === 0 && p.confirmed ? ' best' : ''}${p.confirmed ? '' : ' unc'}">
-      ${i === 0 && p.confirmed ? `<span class="badge">${state.mode === 'value' ? 'Best value' : state.mode === 'experience' ? 'Most experienced' : 'Fastest'}</span>` : ''}
-      ${!p.confirmed ? '<span class="badge" style="background:#FFF4E5;color:#7A3E00">Highly rated, still being checked</span>' : ''}
-      <div class="row"><span class="num">${p.rank}</span><div><h3>${esc(p.name)}</h3>${p.suburb ? `<p class="where">Based in ${esc(p.suburb)}</p>` : ''}</div></div>
-      <div><p class="why-h">Why we picked them</p><ul>${reasons(p, state.mode).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      ${p.review ? `<div class="quote"><p class="why-h" style="margin-bottom:4px">What a customer said</p><q>${esc(p.review.text)}</q><span class="by">${'★'.repeat(Math.round(p.review.rating || 5))} ${p.review.author ? (p.review.uri ? `<a href="${esc(p.review.uri)}" target="_blank" rel="noopener nofollow">${esc(p.review.author)}</a>` : esc(p.review.author)) : 'A customer'}${p.review.when ? `, ${esc(p.review.when)}` : ''} · Google review</span></div>` : ''}
-      ${p.caution ? `<p class="caution">${esc(p.caution)}</p>` : ''}
-      ${p.trusted ? `<p class="trust"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
-      <div class="acts">${p.phone ? `<a class="btn b" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}${p.website ? `<a class="web" href="${esc(p.website)}" rel="noopener nofollow" target="_blank">Visit their website</a>` : ''}</div>
-    </article>`).join('');
-  }
-  const trade = state.job && state.job.first ? lower(state.job.first.label) + 's' : 'local tradies';
-  $('rFoot').innerHTML = `<b>How we chose them.</b> We checked ${r.checked} ${esc(trade)} near you. ${r.passed} passed our licence, business and record checks. We ranked them on real reviews, experience, the jobs they do and fair pricing.${r.unconfirmed ? ` ${r.unconfirmed} highly rated ${r.unconfirmed === 1 ? 'business is' : 'businesses are'} still being checked.` : ''}${fastNote ? ' Most tradies haven\'t told us how fast they can come yet.' : ''} Ratings from Google. Nobody pays to rank higher.`;
+// chat
+const sleep = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+const chatEl = () => $('chat');
+function toBottom() { requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })); }
+function add(el) { chatEl().appendChild(el); toBottom(); return el; }
+function node(cls, html, tag = 'div') { const d = document.createElement(tag); d.className = cls; if (html != null) d.innerHTML = html; return d; }
+const me = (text) => add(node('b-me', esc(text)));
+function typing() { const t = add(node('b-typing', '<i></i><i></i><i></i>')); return () => t.remove(); }
+async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1100, 450 + html.replace(/<[^>]+>/g, '').length * 9)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
+async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
+function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
+const tradePlural = (j) => j.first ? lower(j.first.label) + 's' : 'tradies';
+function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
+function pickLine(p) {
+  const bits = [];
+  if (yearsOf(p)) bits.push(`licensed ${yearsOf(p)} years`); else if (p.licence) bits.push('licence checked');
+  if (p.reviews > 0) bits.push(`${Number(p.rating).toFixed(1)} stars from ${p.reviews} customers`);
+  if ((p.why || []).some((x) => /mention this kind of job/.test(x))) bits.push('customers mention this exact job');
+  else if (p.confirmed && (p.why || []).some((x) => /No serious record/.test(x))) bits.push('no serious complaints');
+  return bits.join(', ');
 }
-$('tabs').addEventListener('click', async (e) => {
-  const b = e.target.closest('button'); if (!b || b.dataset.m === state.mode) return;
-  state.mode = b.dataset.m;
-  document.querySelectorAll('#tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-  $('picks').innerHTML = '<p class="note">Loading…</p>';
-  try { renderPicks(await fetchResults(state.mode)); } catch (err) { $('picks').innerHTML = `<p class="err">${esc(err.message)}</p>`; }
-});
+const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+function card(p, i) {
+  const pick = i === 0 && p.confirmed;
+  const meta = [p.suburb, p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : null, yearsOf(p) ? `${yearsOf(p)} yrs` : null].filter(Boolean).join(' · ');
+  const why = reasons(p, state.mode).filter((x) => !/^Rated /.test(x)).slice(0, 3);
+  const el = node('ct' + (p.confirmed ? '' : ' unc'), `
+    <div class="chd"><div class="ini">${esc(initials(p.name))}</div><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
+    ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${p.review ? `<q>“${esc(p.review.text)}”<small>${p.review.author ? (p.review.uri ? `<a href="${esc(p.review.uri)}" target="_blank" rel="noopener nofollow">${esc(p.review.author)}</a>` : esc(p.review.author)) : 'A customer'} on Google${p.review.when ? `, ${esc(p.review.when)}` : ''}</small></q>` : ''}
+    ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
+    ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
+    ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow">Visit their website</a>` : ''}
+    ${p.phone ? `<a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}`);
+  return el;
+}
+function sidePanel(r) {
+  const j = r.job, m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null, sub = $('suburb').value;
+  $('sideIn').innerHTML = `<h2>YOUR ANSWER</h2>
+  <div class="sa sa1"><small>The problem</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
+  ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
+  <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
+  ${(r.picks || []).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
+  <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our licence and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+async function results(mode) {
+  const sub = $('suburb').value;
+  const f = state.diag && state.diag.match && state.diag.match.id === state.jobId ? state.diag.match.first : null;
+  return call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
+}
+async function narrate(r, m, intro) {
+  const j = r.job, sub = $('suburb').value;
+  state.job = j; state.last = r;
+  if (intro) await say(intro);
+  if (m) {
+    await say(`Had a look. Here's what I reckon it is: <b>${esc(j.problem)}</b>.`);
+    if (m.what_it_is) await say(esc(m.what_it_is));
+  } else if (!intro) {
+    await say(`Righto: <b>${esc(j.problem)}</b>.`);
+  }
+  if (m && m.urgent) await say('This one needs attention today.', 'warn');
+  if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
+  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), 'Not it? Could be:');
+  if (!r.in_area) {
+    await say(`I only cover Sydney's Eastern Suburbs for now, so I can't check tradies near you yet.${j.price ? ` In the Eastern Suburbs this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
+    chips([['Tell me when you cover my area', () => { renderSoon(r); go('soon'); }], ['Start a new job', () => go('home')]]);
+    return;
+  }
+  if (j.price) {
+    const pc = node('pcard', `<small>Should cost you</small><div class="big">${money(j.price.low)}–${money(j.price.high)}</div><div>Most people in ${esc(sub)} pay about <b>${money(j.price.typical)}</b>.</div><div class="rng"><i></i><i></i><i></i></div><div class="lg"><span>too cheap?</span><span>fair</span><span>too high?</span></div>`);
+    await show2(pc);
+    await say(`If someone quotes you over ${money(j.price.high)}, ask what's included or get a second quote. Under ${money(j.price.low)}? Check nothing's been left out.`);
+  } else {
+    await say("I don't have a fair price for this one yet, so ask each tradie for a written, itemised quote.");
+  }
+  const who = j.first ? j.first.label : j.trade;
+  await say(`You want ${an('<b>' + esc(lower(who)) + '</b>')}.${j.first && j.first.why ? ' ' + esc(j.first.why) : ''}${j.then ? ` If they find more work, you might also need ${esc(an(lower(j.then.label)))}.` : ''}`);
+  await showPicks(r, `I went through ${r.checked} local ${esc(tradePlural(j))} and checked their licences, records and reviews.`);
+  sidePanel(r);
+}
+function an(w) { const plain = w.replace(/<[^>]+>/g, ''); return (/^[aeiou]/i.test(plain) ? 'an ' : 'a ') + w; }
+async function showPicks(r, lead) {
+  if (!r.picks.length) {
+    await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
+  } else {
+    const top = r.picks[0];
+    await say(`${lead} These are the ones I'd call.${top.confirmed && pickLine(top) ? ` My pick is <b>${esc(top.name)}</b>: ${esc(pickLine(top))}.` : ''}`);
+    const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
+    await show2(c);
+    if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
+  }
+  add(node('fine', 'Nobody pays to be recommended. Ratings from Google.'));
+  chips([['Who has the most experience?', () => sortBy('experience')], ['Who can come fastest?', () => sortBy('fastest')], ['Can I fix it myself?', (t) => ask(t)], ['Start a new job', () => go('home')]]);
+}
+async function sortBy(mode) {
+  me(mode === 'experience' ? 'Who has the most experience?' : 'Who can come fastest?');
+  state.mode = mode; const stop = typing();
+  try { const r = await results(mode); stop(); state.last = r; await showPicks(r, mode === 'experience' ? 'Sorted by experience.' : "Sorted by who usually comes quickest. Most tradies haven't told me their wait times yet, so treat this as a guide."); }
+  catch (err) { stop(); await say(esc(err.message), 'warn'); }
+}
+async function switchJob(a) {
+  me(`It's more like: ${a.problem}`);
+  state.alts = [{ id: state.jobId, problem: state.job ? state.job.problem : '' }, ...(state.alts || [])].filter((x) => x.id && x.id !== a.id);
+  state.jobId = a.id; state.mode = 'value'; state.fromList = true;
+  const stop = typing();
+  try { const r = await results('value'); stop(); await narrate(r, null, `No worries. For <b>${esc(lower(a.problem))}</b>:`); }
+  catch (err) { stop(); await say(esc(err.message), 'warn'); }
+}
+async function ask(q) {
+  q = String(q || '').trim(); if (!q) return;
+  me(q); const stop = typing();
+  try {
+    const r = await call('gf-api', { action: 'ask', question: q, problem_id: state.jobId, tradies: (state.last && state.last.picks || []).map((p) => p.name) });
+    stop(); await say(esc(r.answer));
+  } catch (err) { stop(); await say(esc(err.message), 'warn'); }
+}
+$('askMore').addEventListener('submit', (e) => { e.preventDefault(); const q = $('askQ').value; $('askQ').value = ''; if (!state.jobId) { go('home'); return; } ask(q); });
 
-$('rAlt').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  const cur = state.job ? { id: state.job.id, problem: state.job.problem } : null;
-  state.alts = [cur, ...(state.alts || [])].filter((a) => a && a.id !== b.dataset.id);
-  pickJob(b.dataset.id, true);
+// start the chat from the home form
+$('askForm').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('askErr').classList.add('hide');
+  const text = $('what').value.trim();
+  if (!text && !state.photo) { $('askErr').textContent = 'Add a photo or tell us what\'s wrong.'; $('askErr').classList.remove('hide'); return; }
+  if (state.photo && !text && state.cat && !state.cat.ai) { $('askErr').textContent = 'Add a few words about the problem so we can match it.'; $('askErr').classList.remove('hide'); $('what').focus(); return; }
+  if (!suburbOk()) return;
+  state.chatOn = true; state.mode = 'value'; state.fromList = false; state.diag = null; state.jobId = null; state.last = null;
+  chatEl().innerHTML = ''; $('sideIn').innerHTML = '';
+  go('fix');
+  add(node('fine', 'Today ' + new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })));
+  if (state.photo) { const img = document.createElement('img'); img.className = 'b-pic'; img.alt = 'Your photo'; img.src = state.photo; add(img); }
+  const sub = $('suburb').value;
+  me([text || 'Here\'s a photo.', sub === 'other' ? '' : sub].filter(Boolean).join(' · '));
+  const stop = typing();
+  try {
+    state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
+    if (!state.diag.match) { stop(); await say("Hmm, I couldn't work out what that is. Could you describe it in a few more words, or add a clearer photo?"); chips([['Start again', () => go('home')]]); return; }
+    state.alts = state.diag.alternatives || [];
+    state.jobId = state.diag.match.id;
+    const r = await results('value');
+    stop(); await narrate(r, state.diag.match);
+  } catch (err) { stop(); await say(esc(err.message), 'warn'); chips([['Start again', () => go('home')]]); }
 });
 
 // out of area
