@@ -354,6 +354,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <p><b>Why.</b> To work out what's wrong, find the right local tradies, email you your results, and check in once after the job to ask how it went.</p>
 <p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it.</p>
 <p><b>Your ratings.</b> If you rate a tradie, the rating counts towards their Fix Score. We don't show your name or email.</p>
+<p><b>Usage.</b> We count anonymous things like searches and which tradies get called, so we can improve Get Fixed and show tradies we send them work. No names or emails are attached.</p>
 <p><b>Who sees it.</b> We use trusted services to run Get Fixed (hosting, email and AI). We never sell your details or give them to tradies.</p>
 <p><b>Stopping emails.</b> Every email has an unsubscribe link. One tap and we won't email you again.</p>
 <p><b>Your details.</b> To see or delete what we hold about you, email <a href="mailto:hello@getfixed.com.au">hello@getfixed.com.au</a>.</p>
@@ -515,6 +516,29 @@ async function call(fn, body) {
 }
 const loading = (on, text) => { $('loading').textContent = text || 'Checking…'; $('loading').classList.toggle('hide', !on); };
 
+// anonymous tracking: a random id per browser, events batched and sent in the background
+const SID = (() => { let v = store.get('sid'); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); store.set('sid', v); } return v; })();
+const tq = []; let tt = null;
+function flushT() {
+  if (!tq.length) return;
+  const body = JSON.stringify({ sid: SID, events: tq.splice(0, 25) }), url = API + 'gf-track';
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch {}
+  fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+}
+function track(ev, o = {}) {
+  const sub = $('suburb') && $('suburb').value;
+  tq.push({ ev, problem_id: o.problem_id ?? state.jobId ?? null, suburb: o.suburb ?? (sub && sub !== 'other' ? sub : null), tradie_id: o.tradie_id || null, rank: Number.isInteger(o.rank) ? o.rank : null, props: o.props || {} });
+  clearTimeout(tt); tt = setTimeout(flushT, o.now ? 0 : 800);
+}
+addEventListener('pagehide', flushT);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushT(); });
+// any tap on a tradie's Call or website link, wherever it is on the page
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-tid]'); if (!a) return;
+  track(a.dataset.ev || 'call_tap', { tradie_id: a.dataset.tid, rank: a.dataset.rank ? +a.dataset.rank : null, props: { where: a.dataset.where || '' }, now: true });
+  flushT();
+}, true);
+
 // views
 const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon', 'privacy', 'rate'];
 function show(v) {
@@ -522,6 +546,7 @@ function show(v) {
   else if (v === 'rate') v = 'home';
   if (!VIEWS.includes(v)) v = 'home';
   if (v === 'rate' && typeof renderRate === 'function') renderRate();
+  if (typeof track === 'function') track('page_view', { props: { view: v } });
   if ((v === 'fix' && !state.chatOn) || (v === 'soon' && !state.job)) v = 'home';
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
   if (v === 'home' && typeof renderLast === 'function') renderLast();
@@ -542,7 +567,7 @@ async function loadCatalog() {
 
 // remember the last job on this phone (no login): their top 3 and the numbers to call
 function saveLast(j, sub, r) {
-  const picks = (r.picks || []).filter((p) => !p.newcomer && p.confirmed).slice(0, 3).map((p) => ({ name: p.name, phone: p.phone, rating: p.rating, reviews: p.reviews }));
+  const picks = (r.picks || []).filter((p) => !p.newcomer && p.confirmed).slice(0, 3).map((p) => ({ id: p.id, name: p.name, phone: p.phone, rating: p.rating, reviews: p.reviews }));
   if (!picks.length) return;
   store.set('last', JSON.stringify({ at: Date.now(), id: j.id, problem: j.problem, suburb: sub, picks }));
 }
@@ -553,13 +578,14 @@ function renderLast() {
   if (!L || Date.now() - L.at > 60 * 864e5) { box.classList.add('hide'); return; }
   box.innerHTML = `<div class="lh"><small>Your last job · ${ago(L.at)}</small><button type="button" class="lx" aria-label="Forget this job">✕</button></div>
     <b class="lp">${esc(L.problem)} · ${esc(L.suburb)}</b>
-    ${L.picks.map((p, i) => `<div class="lr"><span class="ln">${i + 1}</span><span class="lt">${esc(p.name)}${p.reviews ? `<small>${Number(p.rating).toFixed(1)} ★ (${p.reviews})</small>` : ''}</span>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
+    ${L.picks.map((p, i) => `<div class="lr"><span class="ln">${i + 1}</span><span class="lt">${esc(p.name)}${p.reviews ? `<small>${Number(p.rating).toFixed(1)} ★ (${p.reviews})</small>` : ''}</span>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${i + 1}" data-where="last_job">Call</a>` : ''}</div>`).join('')}
     <button type="button" class="lo">See full results</button>`;
   box.classList.remove('hide');
   box.querySelector('.lx').onclick = () => { store.set('last', ''); box.classList.add('hide'); };
   box.querySelector('.lo').onclick = () => reopenLast(L);
 }
 async function reopenLast(L) {
+  track('last_job_open', { problem_id: L.id });
   if ([...$('suburb').options].some((o) => o.value === L.suburb || o.text === L.suburb)) $('suburb').value = L.suburb;
   state.chatOn = true; state.mode = 'value'; state.fromList = true; state.diag = null; state.jobId = L.id; state.last = null; state.alts = [];
   chatEl().innerHTML = ''; $('sideIn').innerHTML = ''; $('newMsg').classList.add('hide');
@@ -580,7 +606,7 @@ async function renderRate() {
   if (info.done) return thanks("We've already got your answer for this job.");
   const send = async (body) => call('gf-api', { action: 'rate', token: tok, ...body });
   if (pick === 'someone_else' || pick === 'not_yet') {
-    try { await send({ outcome: pick }); thanks(pick === 'not_yet' ? "Good luck with it. Your top 3 are still in your email when you're ready." : "Thanks for letting us know. It helps us pick better."); }
+    try { await send({ outcome: pick }); track('rate_outcome', { props: { outcome: pick } }); thanks(pick === 'not_yet' ? "Good luck with it. Your top 3 are still in your email when you're ready." : "Thanks for letting us know. It helps us pick better."); }
     catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
     return;
   }
@@ -603,7 +629,7 @@ async function renderRate() {
   $('rateGo').onclick = async () => {
     if (!ans.stars) { $('rateErr').textContent = 'Tap a star rating first.'; $('rateErr').classList.remove('hide'); return; }
     $('rateGo').disabled = true; $('rateGo').textContent = 'Sending…';
-    try { await send({ outcome: 'used', tradie_id: t.id, ...ans, comment: $('rateNote').value }); thanks(`Your rating of ${esc(t.name)} will help the next person pick well.`); }
+    try { await send({ outcome: 'used', tradie_id: t.id, ...ans, comment: $('rateNote').value }); track('rating_sent', { tradie_id: t.id, props: { stars: ans.stars } }); thanks(`Your rating of ${esc(t.name)} will help the next person pick well.`); }
     catch (e) { $('rateGo').disabled = false; $('rateGo').textContent = 'Send my rating'; $('rateErr').textContent = e.message; $('rateErr').classList.remove('hide'); }
   };
 }
@@ -615,7 +641,7 @@ $('photo').addEventListener('change', async (e) => {
     const s = Math.min(1, 800 / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    state.photo = c.toDataURL('image/jpeg', 0.75);
+    state.photo = c.toDataURL('image/jpeg', 0.75); track('photo_added');
     $('thumbImg').src = state.photo; $('thumb').classList.remove('hide'); $('shot').classList.add('hide');
   } catch { $('askErr').textContent = "We couldn't read that photo. Try another, or describe it."; $('askErr').classList.remove('hide'); }
 });
@@ -732,15 +758,15 @@ function card(p, i) {
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
-    ${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call ${esc(p.phone)}</a>` : ''}
+    ${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-where="${nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}
     <details class="more"${i === 0 ? ' open' : ''}><summary>See score and reviews</summary>
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
     ${saidRow(p)}
-    ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow">Visit their website</a>` : ''}
+    ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-ev="website_tap" data-where="card">Visit their website</a>` : ''}
     </details>`);
   // Google's review summary costs a lookup, so only fetch it when someone opens the details
-  el.querySelector('details.more').addEventListener('toggle', (e) => { if (e.target.open) loadSummaries(e.target); });
+  el.querySelector('details.more').addEventListener('toggle', (e) => { if (e.target.open) { loadSummaries(e.target); track('details_open', { tradie_id: p.id || null, rank: nb ? 0 : i + 1 }); } });
   wireSaid(el);
   return el;
 }
@@ -750,7 +776,7 @@ function sidePanel(r) {
   <div class="sa sa1"><small>The problem</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
   ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
   <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
-  ${(r.picks || []).filter((p) => !p.newcomer).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">Call</a>` : ''}</div>`).join('')}
+  ${(r.picks || []).filter((p) => !p.newcomer).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${i + 1}" data-where="side">Call</a>` : ''}</div>`).join('')}
   <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our ${noLic(j) ? 'business' : 'licence'} and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -772,6 +798,7 @@ async function narrate(r, m, intro) {
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
   if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), 'Not it? Could be:');
   if (!r.in_area) {
+    track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney's Eastern Suburbs for now, so I can't check tradies near you yet.${j.price ? ` In the Eastern Suburbs this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
     chips([['Tell me when you cover my area', () => { renderSoon(r); go('soon'); }], ['Start a new job', () => go('home')]]);
     return;
@@ -842,7 +869,7 @@ function sendBox(picks) {
       const sub = $('suburb').value;
       const r = await call('gf-api', { action: 'send', email, problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, tradie_ids: picks.map((p) => p.id) });
       if (r.error) throw new Error(r.error);
-      store.set('email', email);
+      store.set('email', email); track('email_sent', { props: { sent: !!r.sent } });
       f.querySelector('.sbr').classList.add('hide');
       msg.innerHTML = r.sent ? `<b>Sent to ${esc(email)}.</b> Check your inbox.` : `<b>Got it.</b> Your top 3 will land in ${esc(email)} shortly.`;
       msg.classList.remove('hide');
@@ -851,6 +878,8 @@ function sendBox(picks) {
   return f;
 }
 async function showPicks(r, lead, nl) {
+  track('results_shown', { props: { checked: r.checked || 0, passed: r.passed || 0, deep: !!r.deep, mode: r.mode || state.mode || 'value', count: (r.picks || []).length } });
+  (r.picks || []).forEach((p, i) => { if (p.id) track('pick_shown', { tradie_id: p.id, rank: p.newcomer ? 0 : i + 1, props: { score: p.score || 0, confirmed: !!p.confirmed, newcomer: !!p.newcomer, mode: r.mode || state.mode || 'value' } }); });
   const nbp = (r.picks || []).find((p) => p.newcomer);
   r = { ...r, picks: (r.picks || []).filter((p) => !p.newcomer) };
   if (!r.picks.length) {
@@ -872,13 +901,13 @@ async function showPicks(r, lead, nl) {
   chips([['Who has the most experience?', () => sortBy('experience')], ['Who can come fastest?', () => sortBy('fastest')], ['Can I fix it myself?', (t) => ask(t)], ['Start a new job', () => go('home')]]);
 }
 async function sortBy(mode) {
-  me(mode === 'experience' ? 'Who has the most experience?' : 'Who can come fastest?');
+  me(mode === 'experience' ? 'Who has the most experience?' : 'Who can come fastest?'); track('sort', { props: { mode } });
   state.mode = mode; const stop = typing();
   try { const r = await results(mode); stop(); state.last = r; await showPicks(r, mode === 'experience' ? 'Sorted by experience.' : "Sorted by who usually comes quickest. Most tradies haven't told me their wait times yet, so treat this as a guide."); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
 }
 async function switchJob(a) {
-  me(`It's more like: ${a.problem}`);
+  me(`It's more like: ${a.problem}`); track('switch_job', { problem_id: a.id, props: { from: state.jobId || '' } });
   state.alts = [{ id: state.jobId, problem: state.job ? state.job.problem : '' }, ...(state.alts || [])].filter((x) => x.id && x.id !== a.id);
   state.jobId = a.id; state.mode = 'value'; state.fromList = true;
   const stop = typing();
@@ -887,7 +916,7 @@ async function switchJob(a) {
 }
 async function ask(q) {
   q = String(q || '').trim(); if (!q) return;
-  me(q); const stop = typing();
+  me(q); track('ask', { props: { chars: q.length } }); const stop = typing();
   try {
     const r = await call('gf-api', { action: 'ask', question: q, problem_id: state.jobId, tradies: (state.last && state.last.picks || []).map((p) => p.name) });
     stop(); await say(esc(r.answer));
@@ -903,6 +932,7 @@ $('askForm').addEventListener('submit', async (e) => {
   if (!text && !state.photo) { $('askErr').textContent = 'Add a photo or tell us what\'s wrong.'; $('askErr').classList.remove('hide'); return; }
   if (state.photo && !text && state.cat && !state.cat.ai) { $('askErr').textContent = 'Add a few words about the problem so we can match it.'; $('askErr').classList.remove('hide'); $('what').focus(); return; }
   if (!suburbOk()) return;
+  track('search', { problem_id: null, props: { photo: !!state.photo, chars: text.length } });
   state.chatOn = true; state.mode = 'value'; state.fromList = false; state.diag = null; state.jobId = null; state.last = null;
   chatEl().innerHTML = ''; $('sideIn').innerHTML = ''; follow = true; unseen = 0; $('newMsg').classList.add('hide');
   go('fix');
@@ -913,6 +943,7 @@ $('askForm').addEventListener('submit', async (e) => {
   const stop = typing();
   try {
     state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
+    track('diagnosed', { problem_id: state.diag.match ? state.diag.match.id : null, props: { method: state.diag.method || '', confidence: state.diag.match ? state.diag.match.confidence : 'none', photo: !!state.photo } });
     if (!state.diag.match) { stop(); await say("Hmm, I couldn't work out what that is. Could you describe it in a few more words, or add a clearer photo?"); chips([['Start again', () => go('home')]]); return; }
     state.alts = state.diag.alternatives || [];
     state.jobId = state.diag.match.id;
