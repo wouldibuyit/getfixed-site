@@ -520,7 +520,7 @@ async function say(html, cls = '') { const stop = typing(); await sleep(Math.min
 async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
 function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
 const noLic = (j) => /^none/i.test((j && j.licence) || '');
-const tradePlural = (j) => j.first ? (/^[A-Z]{2}/.test(j.first.label) ? j.first.label : lower(j.first.label)) + 's' : 'tradies';
+const tradePlural = (j) => { if (!j.first) return 'tradies'; let w = j.first.label.split(/ or /)[0].trim(); if (!/(er|or|ist|ian|man)$/i.test(w)) w = w.split(/ and /)[0].trim(); const t = /^[A-Z]{2}/.test(w) ? w : lower(w); return /s$/.test(t) ? t : t.replace(/y$/, 'ie') + 's'; };
 function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
 function pickLine(p) {
   const bits = [];
@@ -633,11 +633,11 @@ async function narrate(r, m, intro) {
     const pending = state.deepP; state.deepP = null;
     let done = false; pending.then(() => { done = true; });
     await sleep(50);
-    if (!done) await say(`Now I'm reading every Google review for the top ${Math.min(5, r.passed || 5)}, to check what people say about price and any repeat complaints…`);
+    if (!done) await say(`Reading every Google review for the top ${Math.min(5, r.passed || 5)}…`);
     const d = await Promise.race([pending, sleep(30000).then(() => null)]);
     if (d && d.deep && d.picks && d.picks.length) { rr = d; state.last = d; }
   }
-  await showPicks(rr, `I went through ${rr.checked} local ${esc(tradePlural(j))} and checked ${noLic(j) ? 'their business, record and reviews (this job doesn\'t need a licence)' : 'their licences, records and reviews'}.`, noLic(j));
+  await showPicks(rr, `I checked ${rr.checked} local ${esc(tradePlural(j))}.`, noLic(j));
   r = rr;
   sidePanel(r);
 }
@@ -674,7 +674,7 @@ async function showPicks(r, lead, nl) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
   } else {
     const top = r.picks[0];
-    await say(r.passed ? `${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, ${nl ? 'their business and record' : 'their licence and record'}, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.` : `${lead} I haven't been able to confirm any of their businesses yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
+    await say(r.passed ? `${lead} ${r.passed} passed. Here are the best ${r.picks.length}.` : `${lead} I couldn't confirm any of them yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
     if (top.confirmed && pickLine(top)) await say(`<b>1. ${esc(top.name)}</b> is my pick: ${esc(pickLine(top))}.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
