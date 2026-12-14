@@ -191,7 +191,18 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 @media(min-width:720px){.cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .ct{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #e1ddd2;display:flex;flex-direction:column;animation:pop .18s ease-out}
 .ct.unc{border:2px dashed #e7c79c}
-.ct .chd{display:flex;gap:12px;align-items:center;padding:12px 14px 6px}
+.ct{position:relative}
+.rank{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px}
+.ct:not(.first) .rank{background:#fff;color:var(--blue);border:3px solid var(--blue)}
+.ct.first{border:3px solid var(--blue)}
+.ct .place{font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--blue);padding:12px 14px 0}
+.score{margin:0 14px 10px;background:#f6f7fd;border-radius:12px;padding:10px 12px}
+.score .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:15px}
+.score .tot b{font-size:22px;color:var(--navy)}
+.sc-row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:13px;color:#4a5190;margin-top:6px}
+.sc-t{display:block;height:8px;border-radius:6px;background:#e1e4f6;overflow:hidden}
+.sc-f{display:block;height:100%;background:var(--blue);border-radius:6px}
+.ct .chd{display:flex;gap:12px;align-items:center;padding:6px 64px 6px 14px}
 .ct .ini{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-weight:900;font-size:15px}
 .ct .tg{display:inline-block;background:var(--yel);color:var(--navy);font-weight:900;font-size:11px;border-radius:6px;padding:2px 7px;margin-bottom:3px;letter-spacing:.03em}
 .ct.unc .tg{background:#FFF4E5;color:#7A3E00}
@@ -210,6 +221,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .chips button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:15px}
 .chips .lbl2{align-self:center;font-size:14px;color:#6b6f80;font-weight:700}
 .fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
+.newmsg{position:sticky;bottom:84px;align-self:center;margin:0 auto;z-index:6;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;box-shadow:0 6px 16px rgba(14,22,96,.3)}
 .composer{position:sticky;bottom:0;margin-top:auto;background:linear-gradient(rgba(242,239,232,0),#f2efe8 30%);padding:12px 12px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
 @media(min-width:980px){.composer{padding:12px 36px 20px}}
 .composer input{flex:1;min-height:50px;border-radius:999px;border:1px solid #d9d4c7;background:#fff;padding:0 18px;font-size:16px}
@@ -234,6 +246,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <div class="chatcol">
 <div class="mhead"><div class="mav">GF</div><div><b>Your Get Fixed mate</b><small>Checks every local tradie for you</small></div><a class="newjob" href="#home">New job</a></div>
 <div class="chat" id="chat" aria-live="polite"></div>
+<button type="button" class="newmsg hide" id="newMsg">↓ New message</button>
 <form class="composer" id="askMore" autocomplete="off"><input id="askQ" maxlength="300" placeholder="Ask a follow-up, e.g. can I fix it myself?" aria-label="Ask a follow-up question"><button type="submit" aria-label="Send">↑</button></form>
 </div>
 <aside class="side" id="side"><div class="side-in" id="sideIn"></div></aside>
@@ -432,12 +445,22 @@ function reasons(p, mode) {
 // chat
 const sleep = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
 const chatEl = () => $('chat');
-function toBottom() { requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })); }
-function add(el) { chatEl().appendChild(el); toBottom(); return el; }
+let follow = true, unseen = 0;
+const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 140;
+window.addEventListener('scroll', () => { if (atBottom()) { follow = true; unseen = 0; $('newMsg').classList.add('hide'); } else if (!state.autoScrolling) follow = false; }, { passive: true });
+function bringIntoView(el) {
+  if (!follow) { unseen++; $('newMsg').textContent = `↓ ${unseen} new message${unseen > 1 ? 's' : ''}`; $('newMsg').classList.remove('hide'); return; }
+  // show the top of each new message, never skip past text the reader hasn't seen
+  state.autoScrolling = true;
+  const r = el.getBoundingClientRect(), room = window.innerHeight - 90;
+  if (r.bottom > room) window.scrollBy({ top: Math.min(r.bottom - room, r.top - 130), behavior: 'smooth' });
+  setTimeout(() => { state.autoScrolling = false; }, 500);
+}
+function add(el) { chatEl().appendChild(el); requestAnimationFrame(() => bringIntoView(el)); return el; }
 function node(cls, html, tag = 'div') { const d = document.createElement(tag); d.className = cls; if (html != null) d.innerHTML = html; return d; }
 const me = (text) => add(node('b-me', esc(text)));
 function typing() { const t = add(node('b-typing', '<i></i><i></i><i></i>')); return () => t.remove(); }
-async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1100, 450 + html.replace(/<[^>]+>/g, '').length * 9)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
+async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1600, 700 + html.replace(/<[^>]+>/g, '').length * 10)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
 async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
 function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
 const tradePlural = (j) => j.first ? lower(j.first.label) + 's' : 'tradies';
@@ -455,9 +478,14 @@ function card(p, i) {
   const pick = i === 0 && p.confirmed;
   const meta = [p.suburb, p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : null, yearsOf(p) ? `${yearsOf(p)} yrs` : null].filter(Boolean).join(' · ');
   const why = reasons(p, state.mode).filter((x) => !/^Rated /.test(x)).slice(0, 3);
-  const el = node('ct' + (p.confirmed ? '' : ' unc'), `
-    <div class="chd"><div class="ini">${esc(initials(p.name))}</div><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
+  const PLACE = ['1ST CHOICE', '2ND CHOICE', '3RD CHOICE', '4TH CHOICE', '5TH CHOICE'];
+  const pt = p.parts, bar = (label, v, max) => `<div class="sc-row"><span>${label}</span><span class="sc-t"><span class="sc-f" style="width:${Math.max(4, Math.round((v / max) * 100))}%"></span></span></div>`;
+  const el = node('ct' + (i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
+    <span class="rank" aria-label="Number ${i + 1}">${i + 1}</span>
+    <p class="place">${PLACE[i] || ''}</p>
+    <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${pt && p.score ? `<div class="score"><div class="tot"><span>Fix Score</span><b>${p.score}/100</b></div>${bar('Customer reviews', pt.reviews, 30)}${bar('Licence and record', pt.trust, 25)}${bar('Does this job, nearby', pt.fit, 25)}${bar('Fair pricing', pt.price, 20)}</div>` : ''}
     ${p.review ? `<q>“${esc(p.review.text)}”<small>${p.review.author ? (p.review.uri ? `<a href="${esc(p.review.uri)}" target="_blank" rel="noopener nofollow">${esc(p.review.author)}</a>` : esc(p.review.author)) : 'A customer'} on Google${p.review.when ? `, ${esc(p.review.when)}` : ''}</small></q>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
@@ -516,7 +544,8 @@ async function showPicks(r, lead) {
     await say(`${lead} None have passed my checks near you yet, so I won't recommend anyone. I'm adding more every week.`);
   } else {
     const top = r.picks[0];
-    await say(`${lead} These are the ones I'd call.${top.confirmed && pickLine(top) ? ` My pick is <b>${esc(top.name)}</b>: ${esc(pickLine(top))}.` : ''}`);
+    await say(`${lead} ${r.passed} passed. I scored those out of 100 on four things: what customers say, their licence and record, whether they do this kind of job nearby, and fair pricing. Here are the top ${r.picks.length}, <b>number 1 first</b>.`);
+    if (top.confirmed && pickLine(top)) await say(`<b>1. ${esc(top.name)}</b> is my pick: ${esc(pickLine(top))}.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
     await show2(c);
     if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
@@ -546,6 +575,7 @@ async function ask(q) {
     stop(); await say(esc(r.answer));
   } catch (err) { stop(); await say(esc(err.message), 'warn'); }
 }
+$('newMsg').addEventListener('click', () => { follow = true; unseen = 0; $('newMsg').classList.add('hide'); window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
 $('askMore').addEventListener('submit', (e) => { e.preventDefault(); const q = $('askQ').value; $('askQ').value = ''; if (!state.jobId) { go('home'); return; } ask(q); });
 
 // start the chat from the home form
@@ -556,7 +586,7 @@ $('askForm').addEventListener('submit', async (e) => {
   if (state.photo && !text && state.cat && !state.cat.ai) { $('askErr').textContent = 'Add a few words about the problem so we can match it.'; $('askErr').classList.remove('hide'); $('what').focus(); return; }
   if (!suburbOk()) return;
   state.chatOn = true; state.mode = 'value'; state.fromList = false; state.diag = null; state.jobId = null; state.last = null;
-  chatEl().innerHTML = ''; $('sideIn').innerHTML = '';
+  chatEl().innerHTML = ''; $('sideIn').innerHTML = ''; follow = true; unseen = 0; $('newMsg').classList.add('hide');
   go('fix');
   add(node('fine', 'Today ' + new Date().toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })));
   if (state.photo) { const img = document.createElement('img'); img.className = 'b-pic'; img.alt = 'Your photo'; img.src = state.photo; add(img); }
