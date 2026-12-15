@@ -61,13 +61,13 @@ jobs:
                       if job.get('resolution'): params['resolution']=job['resolution']
                       if job.get('negative'): params['negativePrompt']=job['negative']
                       tries=[job.get('model','veo-3.1-fast-generate-preview')]+[m for m in ('veo-3.1-fast-generate-preview','veo-3.1-fast-generate-001','veo-3.1-lite-generate-preview','veo-3.0-fast-generate-001','veo-3.1-generate-preview') if m!=job.get('model')]
-            op=None
-            for mdl in tries:
-                try: op=call(f"models/{mdl}:predictLongRunning",{'instances':[inst],'parameters':params}); job['model']=mdl; print('using',mdl); break
-                except SystemExit as e:
-                    print('model failed',mdl,str(e)[:200])
-                    if not str(e).startswith('404'): raise
-            if op is None: raise SystemExit('no Veo model available to this key')
+                      op=None
+                      for mdl in tries:
+                          try: op=call(f"models/{mdl}:predictLongRunning",{'instances':[inst],'parameters':params}); job['model']=mdl; print('using',mdl); break
+                          except SystemExit as e:
+                              print('model failed',mdl,str(e)[:200])
+                              if not str(e).startswith('404'): raise
+                      if op is None: raise SystemExit('no Veo model available to this key')
                       t0=time.time()
                       while not op.get('done'):
                           if time.time()-t0>1500: raise SystemExit('veo timeout '+job['id'])
