@@ -1,0 +1,79 @@
+name: Veo video and images (Gemini)
+on:
+  push:
+    paths: ['_studio/veo/requests/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: veo
+jobs:
+  veo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make missing images and clips
+        env:
+          GKEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, time, base64, urllib.request, urllib.error
+          key=os.environ.get('GKEY')
+          if not key: raise SystemExit('GEMINI_API_KEY secret is missing')
+          API='https://generativelanguage.googleapis.com/v1beta/'
+          H={'x-goog-api-key':key,'Content-Type':'application/json'}
+          def call(url,body=None,method=None):
+              req=urllib.request.Request(url if url.startswith('http') else API+url,data=None if body is None else json.dumps(body).encode(),headers=H,method=method)
+              try: return json.load(urllib.request.urlopen(req,timeout=300))
+              except urllib.error.HTTPError as e: raise SystemExit(f'{e.code} {url}: {e.read().decode()[:800]}')
+          os.makedirs('_studio/veo/out',exist_ok=True)
+          try:
+              names=[m['name'] for m in call('models?pageSize=1000').get('models',[]) if any(w in m['name'] for w in ('veo','image','imagen'))]
+              open('_studio/veo/out/models.txt','w').write('\n'.join(names)+'\n')
+          except SystemExit as e: print('model list failed',e)
+          for req in sorted(glob.glob('_studio/veo/requests/*.json')):
+              r=json.load(open(req)); name=os.path.basename(req)[:-5]; d=f'_studio/veo/out/{name}'; os.makedirs(d,exist_ok=True)
+              log=[]
+              for job in r['jobs']:
+                  out=f"{d}/{job['id']}"
+                  if job['type']=='image':
+                      if os.path.exists(out+'.png'): continue
+                      parts=[{'text':job['prompt']}]
+                      for ref in job.get('refs',[]):
+                          parts.append({'inline_data':{'mime_type':'image/png','data':base64.b64encode(open(ref,'rb').read()).decode()}})
+                      res=call(f"models/{job.get('model','gemini-2.5-flash-image')}:generateContent",{'contents':[{'parts':parts}],'generationConfig':{'responseModalities':['IMAGE','TEXT'],'imageConfig':{'aspectRatio':job.get('aspect','9:16')}}})
+                      got=False
+                      for p in res['candidates'][0]['content']['parts']:
+                          data=p.get('inlineData') or p.get('inline_data')
+                          if data: open(out+'.png','wb').write(base64.b64decode(data['data'])); got=True; break
+                      log.append({'id':job['id'],'ok':got}); print('image',job['id'],got)
+                  elif job['type']=='video':
+                      if os.path.exists(out+'.mp4'): continue
+                      inst={'prompt':job['prompt']}
+                      if job.get('image'):
+                          inst['image']={'bytesBase64Encoded':base64.b64encode(open(job['image'],'rb').read()).decode(),'mimeType':'image/png'}
+                      params={'aspectRatio':job.get('aspect','9:16'),'durationSeconds':job.get('seconds',8)}
+                      if job.get('resolution'): params['resolution']=job['resolution']
+                      if job.get('negative'): params['negativePrompt']=job['negative']
+                      op=call(f"models/{job.get('model','veo-3.1-fast-generate-preview')}:predictLongRunning",{'instances':[inst],'parameters':params})
+                      t0=time.time()
+                      while not op.get('done'):
+                          if time.time()-t0>1500: raise SystemExit('veo timeout '+job['id'])
+                          time.sleep(15); op=call(op['name'])
+                      if 'error' in op: raise SystemExit('veo error '+json.dumps(op['error'])[:800])
+                      resp=op.get('response',{})
+                      samples=(resp.get('generateVideoResponse') or resp).get('generatedSamples') or resp.get('generatedVideos') or []
+                      if not samples: raise SystemExit('no video (maybe filtered): '+json.dumps(resp)[:800])
+                      uri=samples[0]['video']['uri']
+                      data=urllib.request.urlopen(urllib.request.Request(uri,headers={'x-goog-api-key':key}),timeout=300).read()
+                      open(out+'.mp4','wb').write(data); log.append({'id':job['id'],'ok':True,'secs':params['durationSeconds'],'model':job.get('model','veo-3.1-fast-generate-preview')}); print('video',job['id'],len(data))
+              if log:
+                  old=json.load(open(f'{d}/log.json')) if os.path.exists(f'{d}/log.json') else []
+                  json.dump(old+log,open(f'{d}/log.json','w'),indent=1)
+          PY
+      - name: Save outputs
+        if: always()
+        run: |
+          git config user.name "Get Fixed veo bot"; git config user.email "noreply@getfixed.com.au"
+          git add _studio/veo/out
+          git diff --cached --quiet || (git commit -m "Veo outputs" && git pull --rebase -q && git push)
