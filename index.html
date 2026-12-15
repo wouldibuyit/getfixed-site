@@ -766,7 +766,6 @@ function card(p, i) {
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
-    ${p.note ? `<p class="cau nt">ⓘ ${esc(p.note)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     ${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-where="${nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}
     <details class="more"${i === 0 ? ' open' : ''}><summary>See score and reviews</summary>
