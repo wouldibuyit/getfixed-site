@@ -285,6 +285,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .chips .lbl2{flex-basis:100%;font-size:14px;color:#6b6f80;font-weight:700;margin:2px 0 0}
 .fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
 .b-typing span{margin-left:10px;font-size:15px;color:var(--muted)}
+.rerank{grid-column:1/-1;display:flex;align-items:center;gap:5px;background:#EEF0FD;color:#0E1660;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.45;margin-bottom:10px}.rerank i{width:7px;height:7px;border-radius:50%;background:#1F2FC9;animation:blink 1.2s infinite}.rerank i:nth-child(2){animation-delay:.2s}.rerank i:nth-child(3){animation-delay:.4s}.rerank span{margin-left:8px}.rerank.done{display:block}
 .pcard .tip{margin-top:10px;font-size:15px;color:var(--muted)}
 .ct .call.up{margin:4px 14px 12px;border-radius:14px}
 .ct details.more{border-top:1px solid #ECEAE3}
@@ -847,20 +848,38 @@ async function narrate(r, m, intro) {
   }
   const who = j.first ? j.first.label : j.trade;
   state.callWho = j.first ? '' : `You want ${an('<b>' + esc(lower(who)) + '</b>')}.`;
-  let rr = r;
-  if (state.deepP && r.picks.length > 1) {
-    const pending = state.deepP; state.deepP = null;
-    let done = false; pending.then(() => { done = true; });
-    await sleep(50);
-    const stopT = done ? () => {} : typing(`Reading every Google review for the top ${Math.min(5, r.passed || 5)}…`);
-    const d = await Promise.race([pending, sleep(7000).then(() => null)]);
-    stopT();
-    if (d && d.deep && d.picks && d.picks.length) { rr = d; state.last = d; }
-  }
-  saveLast(j, sub, rr);
-  await showPicks(rr, `${state.callWho ? state.callWho + " " : ""}I checked ${rr.checked} local ${esc(tradePlural(j))}.`, noLic(j));
-  r = rr;
+  // show the top 3 straight away; the full review check (price and repeat complaints) re-ranks them when it lands
+  const pending = state.deepP && r.picks.length > 1 ? state.deepP : null; state.deepP = null;
+  saveLast(j, sub, r);
+  const cardsEl = await showPicks(r, `${state.callWho ? state.callWho + " " : ""}I checked ${r.checked} local ${esc(tradePlural(j))}.`, noLic(j));
   sidePanel(r);
+  if (pending && cardsEl) {
+    const jobAt = state.jobId, note = node('rerank', '<i></i><i></i><i></i><span>Reading every Google review for price and complaints…</span>');
+    cardsEl.prepend(note);
+    const d = await Promise.race([pending, sleep(45000).then(() => null)]);
+    if (!cardsEl.isConnected || state.jobId !== jobAt || state.mode !== 'value') { note.remove(); return; }
+    if (!d || !d.deep || !(d.picks || []).length) { note.remove(); return; }
+    applyRerank(cardsEl, note, r, d, j, sub);
+  }
+}
+const PRICE_WORD = { 'great value': 'reviews say great value', fair: 'reviews say fairly priced', mixed: 'reviews are mixed on price', pricey: 'reviews say pricier than most' };
+function applyRerank(cardsEl, note, r, d, j, sub) {
+  const before = (r.picks || []).filter((p) => !p.newcomer).map((p) => p.id);
+  const after = (d.picks || []).filter((p) => !p.newcomer);
+  const moved = after.map((p) => p.id).join() !== before.join();
+  state.last = d; saveLast(j, sub, d);
+  cardsEl.innerHTML = '';
+  after.forEach((p, i) => cardsEl.appendChild(card(p, i)));
+  loadSummaries(cardsEl);
+  const bits = after.map((p) => p.gsum && PRICE_WORD[p.gsum.price_verdict] ? `<b>${esc(p.name)}</b>: ${PRICE_WORD[p.gsum.price_verdict]}` : '').filter(Boolean);
+  const out = before.filter((id) => !after.some((p) => p.id === id)).map((id) => (r.picks.find((p) => p.id === id) || {}).name).filter(Boolean);
+  const msg = (moved ? 'Updated after reading every Google review for price and repeat complaints.' : 'Checked every Google review for price and repeat complaints. The order stands.')
+    + (bits.length ? '<br>' + bits.join('<br>') : '') + (out.length ? `<br>${out.map(esc).join(', ')} dropped out of the top 3.` : '');
+  cardsEl.prepend(node('rerank done', msg));
+  const sb = cardsEl.parentElement && [...cardsEl.parentElement.querySelectorAll('.sendbox')].pop();
+  if (sb) sb.replaceWith(sendBox(after.filter((p) => p.confirmed && p.id).slice(0, 3)));
+  sidePanel(d);
+  track('reranked', { props: { moved, verdicts: bits.length } });
 }
 function an(w) { const plain = w.replace(/<[^>]+>/g, ''); return (/^[aeiou]/i.test(plain) ? 'an ' : 'a ') + w; }
 // What all of a tradie's Google reviews say, read by Gemini from Google Maps. Loads after the cards so nothing waits on it.
@@ -924,7 +943,7 @@ async function showPicks(r, lead, nl) {
     const top = r.picks[0];
     await say(r.passed ? `${lead} ${r.passed} passed. Here are the best ${r.picks.length}.` : `${lead} I couldn't confirm any of them yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
-    await show2(c);
+    await show2(c); state.cardsEl = c;
     loadSummaries(c);
     if (nbp) {
       await say(`<b>Also worth a look:</b> a newer local business. Fewer reviews so far, but they passed every check, and everyone starts somewhere.`);
@@ -935,6 +954,7 @@ async function showPicks(r, lead, nl) {
   if (r.picks.length) add(sendBox(r.picks.filter((p) => p.confirmed && p.id).slice(0, 3)));
   add(node('fine', 'Nobody pays to be recommended. Ratings from Google.'));
   chips([['Who has the most experience?', () => sortBy('experience')], ['Who can come fastest?', () => sortBy('fastest')], ['Can I fix it myself?', (t) => ask(t)], ['Start a new job', () => go('home')]]);
+  return r.picks.length ? state.cardsEl : null;
 }
 async function sortBy(mode) {
   me(mode === 'experience' ? 'Who has the most experience?' : 'Who can come fastest?'); track('sort', { props: { mode } });
