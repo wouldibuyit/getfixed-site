@@ -1,0 +1,33 @@
+{
+ "jobs": [
+  {
+   "id": "grout_sheet",
+   "type": "image",
+   "prompt": "Character design for a 3D animated comedy: 'Grout', a smug little mould character who lives in the grout lines of a shower. A soft fuzzy blob of dark green-black mould with tiny spores floating around him, heavy-lidded half-closed eyes, one raised eyebrow, a cocky lopsided smirk, small stubby arms, lounging with confidence. Full body, front three-quarter view, on a clean pale mint background. Premium 3D animated feature-film style, soft fuzzy velvet texture, soft studio lighting, appealing and funny rather than gross, 4k detail. No text, no logos."
+  },
+  {
+   "id": "conf_frame",
+   "type": "image",
+   "refs": ["_studio/veo/out/confessions-01-grout/grout_sheet.png"],
+   "prompt": "The same smug fuzzy mould character Grout from the reference, sitting in the corner of a steamy white-tiled shower at bath height, lounging on a grout line like a reality TV contestant in a confession interview, looking straight at the camera with a cocky smirk. Water droplets on the tiles, light steam, warm moody confession-booth lighting with a soft spotlight on him and a dark bokeh background. Vertical 9:16 framing, character centred in the lower half, medium close-up. Premium 3D animated feature-film style, 4k detail. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-01-grout/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview. The smug mould character looks straight into the camera, leans in and speaks in a smug, drawling Australian accent, lip-synced: \"They think the black stuff is just a bit of dirt.\" He pauses, raises one eyebrow, and says: \"Babe. I've had three generations in here.\" Tiny spores puff around him as he chuckles. Static camera with a very slow push-in, soft shower drips and steam ambience, no music.",
+   "negative": "text, subtitles, logos, watermark, extra characters, distorted face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-01-grout/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview, same shot. The smug mould character waves a hand dismissively and speaks in a smug, drawling Australian accent, lip-synced: \"They scrub me with bleach. I go pale for a week. Cute.\" Then he glances nervously to the side, his smirk drops, and he whispers: \"Only thing that scares me? A fan that actually works... and new silicone.\" He shudders. Static camera, soft shower drips and steam ambience, no music.",
+   "negative": "text, subtitles, logos, watermark, extra characters, distorted face"
+  }
+ ]
+}
