@@ -18,3 +18,9 @@ Series: Fix it in 30 seconds, Don't DIY this, What is it?, Fair Price Friday, Sy
    {"voice":"IKne3meq5aSn9XLyUdCD","lines":{"X1":"...","X2":"..."}}  (voice = Charlie, Australian)
 2. Commit and push. The GitHub workflow `voice.yml` makes `_studio/voice/out/wN-X/X1.mp3` etc. and pushes them back (about a minute). `git pull` to get them.
 3. Render with `render(fit(scenes, durations), out, voice={scene_index: mp3_path})` (see example_voiced.py): scenes stretch to fit each line and the music ducks under the voice.
+
+## Drip, the Get Fixed mascot (house style from 15 Dec 2026)
+`drip.py` draws Drip, an original cartoon water drop who hosts the reels: moods talk/happy/angry/shock, waving arm,
+blinking, squash and stretch, and a mouth that lip-syncs to the voiceover (ENV from the voice clips; set OFF per scene).
+Scenes should be illustrated and moving (sinks, quotes, flying cash, price tags, confetti, phones), not text on flat colour.
+Use expressive voice settings (stability 0.3, style 0.7). Improve Drip and the scenes a little every week.
