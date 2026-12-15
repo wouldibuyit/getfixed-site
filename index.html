@@ -282,7 +282,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .call{margin-top:auto;display:block;text-align:center;background:#1c6b33;color:#fff;font-weight:900;padding:14px;text-decoration:none;font-size:17px}
 .chips{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;max-width:100%}
 .chips button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:15px}
-.chips .lbl2{align-self:center;font-size:14px;color:#6b6f80;font-weight:700}
+.chips .lbl2{flex-basis:100%;font-size:14px;color:#6b6f80;font-weight:700;margin:2px 0 0}
 .fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
 .b-typing span{margin-left:10px;font-size:15px;color:var(--muted)}
 .pcard .tip{margin-top:10px;font-size:15px;color:var(--muted)}
@@ -729,8 +729,8 @@ function add(el) { chatEl().appendChild(el); requestAnimationFrame(() => bringIn
 function node(cls, html, tag = 'div') { const d = document.createElement(tag); d.className = cls; if (html != null) d.innerHTML = html; return d; }
 const me = (text) => { const el = add(node('b-me', esc(text))); state.anchor = el; state.pillTo = null; follow = true; $('newMsg').classList.add('hide'); return el; };
 function typing(label) { const t = add(node('b-typing', '<i></i><i></i><i></i>' + (label ? `<span>${label}</span>` : ''))); return () => t.remove(); }
-async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(1600, 700 + html.replace(/<[^>]+>/g, '').length * 10)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
-async function show2(el) { const stop = typing(); await sleep(600); stop(); return add(el); }
+async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(750, 250 + html.replace(/<[^>]+>/g, '').length * 4)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
+async function show2(el) { const stop = typing(); await sleep(250); stop(); return add(el); }
 function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
 const noLic = (j) => /^none/i.test((j && j.licence) || '');
 const tradePlural = (j) => { if (!j.first) return 'tradies'; let w = j.first.label.split(/ or /)[0].trim(); if (!/(er|or|ist|ian|man)$/i.test(w)) w = w.split(/ and /)[0].trim(); const t = /^[A-Z]{2}/.test(w) ? w : lower(w); return /s$/.test(t) ? t : t.replace(/y$/, 'ie') + 's'; };
@@ -828,7 +828,11 @@ async function narrate(r, m, intro) {
   }
   if (m && m.urgent) await say('This one needs attention today.', 'warn');
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
-  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), 'Not it? Could be:');
+  if (j.first) {
+    const nx = j.then ? `<br><br><b>Then, if needed: ${esc(an(lower(j.then.label)))}.</b> ${j.then.why ? esc(j.then.why) : ''}` : '';
+    await say(`Based on this, your first call is <b>${esc(an(lower(j.first.label)))}</b>.${j.first.why ? ' ' + esc(j.first.why) : ''}${nx}`);
+  }
+  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), 'Not quite right? It could also be:');
   if (!r.in_area) {
     track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney's Eastern Suburbs for now, so I can't check tradies near you yet.${j.price ? ` In the Eastern Suburbs this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
@@ -842,19 +846,19 @@ async function narrate(r, m, intro) {
     await say("I don't have a fair price for this one yet, so ask each tradie for a written, itemised quote.");
   }
   const who = j.first ? j.first.label : j.trade;
-  state.callWho = `You want ${an('<b>' + esc(lower(who)) + '</b>')}.`;
+  state.callWho = j.first ? '' : `You want ${an('<b>' + esc(lower(who)) + '</b>')}.`;
   let rr = r;
   if (state.deepP && r.picks.length > 1) {
     const pending = state.deepP; state.deepP = null;
     let done = false; pending.then(() => { done = true; });
     await sleep(50);
     const stopT = done ? () => {} : typing(`Reading every Google review for the top ${Math.min(5, r.passed || 5)}…`);
-    const d = await Promise.race([pending, sleep(30000).then(() => null)]);
+    const d = await Promise.race([pending, sleep(7000).then(() => null)]);
     stopT();
     if (d && d.deep && d.picks && d.picks.length) { rr = d; state.last = d; }
   }
   saveLast(j, sub, rr);
-  await showPicks(rr, `${state.callWho} I checked ${rr.checked} local ${esc(tradePlural(j))}.`, noLic(j));
+  await showPicks(rr, `${state.callWho ? state.callWho + " " : ""}I checked ${rr.checked} local ${esc(tradePlural(j))}.`, noLic(j));
   r = rr;
   sidePanel(r);
 }
