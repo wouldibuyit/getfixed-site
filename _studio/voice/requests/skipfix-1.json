@@ -1,0 +1,15 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "S1": "Skip it, or fix it? Your gutters are full of leaves.",
+  "S2": "Skip it, and when a big storm hits, water can back up into your roof.",
+  "S3": "A roof leak and a stained ceiling can cost well over a thousand dollars. Cleaning the gutters? Around two hundred and eighty.",
+  "S4": "Fix it before storm season. Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "M1": "Hello? Is there a lawn in here somewhere?",
+  "M2": "Watch this. Oh, that's satisfying.",
+  "M3": "A lawn mow in Sydney costs sixty to a hundred and seventy dollars. Most, about ninety-five.",
+  "M4": "Find a checked local gardener on Get Fixed!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "L1": "Legal, or not, in New South Wales? Let's play!",
+  "L2": "Swapping the gas bottle on your barbie? Legal!",
+  "L3": "Fixing a gas leak yourself? Illegal. Any gas work needs a licensed gasfitter.",
+  "L4": "Replacing a worn tap washer? Legal. Go for it.",
+  "L5": "Moving a power point? Illegal. That's a job for a licensed sparky.",
+  "L6": "How many did you get right? Comment your score!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}
