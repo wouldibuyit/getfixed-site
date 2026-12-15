@@ -1,0 +1,16 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "D1": "Ugh! Help! The drain is blocked again!",
+  "D2": "And the plumber wants eighteen hundred dollars?! No way!",
+  "D3": "Relax. In Sydney, a blocked drain is usually two hundred to seven fifty. Most jobs, about three-fifty.",
+  "D4": "Next time, just snap it on Get Fixed. Fair price, plus the best three local plumbers.",
+  "D5": "Find it. Snap it. Get fixed!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}
