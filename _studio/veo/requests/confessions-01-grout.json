@@ -8,7 +8,9 @@
   {
    "id": "conf_frame",
    "type": "image",
-   "refs": ["_studio/veo/out/confessions-01-grout/grout_sheet.png"],
+   "refs": [
+    "_studio/veo/out/confessions-01-grout/grout_sheet.png"
+   ],
    "prompt": "The same smug fuzzy mould character Grout from the reference, sitting in the corner of a steamy white-tiled shower at bath height, lounging on a grout line like a reality TV contestant in a confession interview, looking straight at the camera with a cocky smirk. Water droplets on the tiles, light steam, warm moody confession-booth lighting with a soft spotlight on him and a dark bokeh background. Vertical 9:16 framing, character centred in the lower half, medium close-up. Premium 3D animated feature-film style, 4k detail. No text, no logos."
   },
   {
@@ -28,6 +30,16 @@
    "resolution": "720p",
    "prompt": "3D animated reality-TV confession interview, same shot. The smug mould character waves a hand dismissively and speaks in a smug, drawling Australian accent, lip-synced: \"They scrub me with bleach. I go pale for a week. Cute.\" Then he glances nervously to the side, his smirk drops, and he whispers: \"Only thing that scares me? A fan that actually works... and new silicone.\" He shudders. Static camera, soft shower drips and steam ambience, no music.",
    "negative": "text, subtitles, logos, watermark, extra characters, distorted face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/confessions-01-grout/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/confessions-01-grout/clip_b.mp4"
   }
  ]
 }

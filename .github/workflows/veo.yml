@@ -53,6 +53,11 @@ jobs:
                           data=p.get('inlineData') or p.get('inline_data')
                           if data: open(out+'.png','wb').write(base64.b64decode(data['data'])); got=True; break
                       log.append({'id':job['id'],'ok':got}); print('image',job['id'],got)
+                  elif job['type']=='transcribe':
+                      if os.path.exists(out+'.json'): continue
+                      b=base64.b64encode(open(job['media'],'rb').read()).decode()
+                      rr=call(f"models/{job.get('model','gemini-3.5-flash')}:generateContent",{'contents':[{'parts':[{'inline_data':{'mime_type':'video/mp4','data':b}},{'text':'Transcribe every spoken word in this clip. Reply with JSON only: a list of objects {"start": seconds, "end": seconds, "text": "..."}, one per short phrase of 2 to 6 words, timed to when the words are actually heard.'}]}],'generationConfig':{'responseMimeType':'application/json'}})
+                      txt=rr['candidates'][0]['content']['parts'][0]['text']; open(out+'.json','w').write(txt); log.append({'id':job['id'],'ok':True}); print('transcribe',job['id'],txt[:300])
                   elif job['type']=='video':
                       if os.path.exists(out+'.mp4'): continue
                       inst={'prompt':job['prompt']}
