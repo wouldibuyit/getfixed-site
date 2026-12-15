@@ -27,8 +27,9 @@ jobs:
               try: return json.load(urllib.request.urlopen(req,timeout=900))
               except urllib.error.HTTPError as e: raise SystemExit(f'{e.code} {url}: {e.read().decode()[:800]}')
           os.makedirs('_studio/veo/out',exist_ok=True)
+          names=[]
           try:
-              names=[]; tok=''
+              tok=''
               while True:
                   r=call('models?pageSize=100'+('&pageToken='+tok if tok else ''))
                   names+=[m['name']+' '+','.join(m.get('supportedGenerationMethods',[])) for m in r.get('models',[])]
@@ -60,6 +61,7 @@ jobs:
                       params={'aspectRatio':job.get('aspect','9:16'),'durationSeconds':job.get('seconds',8)}
                       if job.get('resolution'): params['resolution']=job['resolution']
                       if job.get('negative'): params['negativePrompt']=job['negative']
+                      if names and not any('veo' in n for n in names) and not job.get('model','').startswith('gemini-omni'): job['model']='gemini-omni-1.2-flash'; print('no Veo on this key, using Omni')
                       if job.get('model','').startswith('gemini-omni'):
                           ins=[]
                           if job.get('image'): ins.append({'type':'image','data':base64.b64encode(open(job['image'],'rb').read()).decode(),'mime_type':'image/png'})
