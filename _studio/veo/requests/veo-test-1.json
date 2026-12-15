@@ -1,0 +1,30 @@
+{
+ "jobs": [
+  {
+   "id": "drip_sheet",
+   "type": "image",
+   "refs": [
+    "_studio/veo/ref/drip_2d.png"
+   ],
+   "prompt": "Turn this 2D mascot into a high-end 3D animated character called Drip: a friendly water-droplet character with big expressive eyes, small dark eyebrows, a cheeky smile, and short navy arms with white round gloves, same proportions as the reference. Full body, front three-quarter view, waving, centred on a clean soft gradient background in royal blue #1F2FC9 to navy #0E1660. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light, soft studio lighting, shallow depth of field, rich colour, 4k detail. No text, no logos."
+  },
+  {
+   "id": "scene_sink",
+   "type": "image",
+   "refs": [
+    "_studio/veo/ref/drip_2d.png"
+   ],
+   "prompt": "The same 3D water-droplet character Drip (big eyes, navy arms, white round gloves) popping up out of a blocked kitchen sink full of murky brown water and bubbles, looking annoyed, in a bright modern Sydney kitchen with white subway tiles and a window showing sunshine. Vertical 9:16 framing, character in the lower middle. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light, soft studio lighting, shallow depth of field, rich colour, 4k detail. No text, no logos."
+  },
+  {
+   "id": "clip1",
+   "type": "video",
+   "image": "_studio/veo/out/veo-test-1/scene_sink.png",
+   "seconds": 8,
+   "resolution": "720p",
+   "model": "veo-3.1-fast-generate-preview",
+   "prompt": "3D animated short, feature-film quality. The cute water-droplet character pops up out of the blocked sink with a splash, murky water bubbling, he looks at the camera, throws his gloved hands up in frustration and sighs dramatically. Slow camera push-in, warm kitchen light, playful cartoon sound effects: bubbling water, a comedic splash. No dialogue, no text on screen.",
+   "negative": "text, subtitles, logos, watermark, distorted face, extra limbs"
+  }
+ ]
+}
