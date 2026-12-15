@@ -24,7 +24,7 @@ jobs:
           H={'x-goog-api-key':key,'Content-Type':'application/json'}
           def call(url,body=None,method=None):
               req=urllib.request.Request(url if url.startswith('http') else API+url,data=None if body is None else json.dumps(body).encode(),headers=H,method=method)
-              try: return json.load(urllib.request.urlopen(req,timeout=300))
+              try: return json.load(urllib.request.urlopen(req,timeout=900))
               except urllib.error.HTTPError as e: raise SystemExit(f'{e.code} {url}: {e.read().decode()[:800]}')
           os.makedirs('_studio/veo/out',exist_ok=True)
           try:
@@ -60,6 +60,31 @@ jobs:
                       params={'aspectRatio':job.get('aspect','9:16'),'durationSeconds':job.get('seconds',8)}
                       if job.get('resolution'): params['resolution']=job['resolution']
                       if job.get('negative'): params['negativePrompt']=job['negative']
+                      if job.get('model','').startswith('gemini-omni'):
+                          ins=[]
+                          if job.get('image'): ins.append({'type':'image','data':base64.b64encode(open(job['image'],'rb').read()).decode(),'mime_type':'image/png'})
+                          ins.append({'type':'text','text':job['prompt']+(' Avoid: '+job['negative'] if job.get('negative') else '')})
+                          body={'model':job['model'],'input':ins,'response_format':{'type':'video','aspect_ratio':job.get('aspect','9:16'),'resolution':job.get('resolution','720p')}}
+                          if job.get('image'): body['generation_config']={'video_config':{'task':'image_to_video'}}
+                          it=call('interactions',body); t0=time.time()
+                          while it.get('status') not in (None,'completed') and it.get('status') not in ('failed','cancelled'):
+                              if time.time()-t0>1500: raise SystemExit('omni timeout')
+                              time.sleep(15); it=call('interactions/'+it['id'])
+                          if it.get('status') in ('failed','cancelled'): raise SystemExit('omni '+json.dumps(it)[:800])
+                          def find(o):
+                              if isinstance(o,dict):
+                                  if o.get('type')=='video' and (o.get('data') or o.get('uri')): return o
+                                  for v in o.values():
+                                      f=find(v)
+                                      if f: return f
+                              if isinstance(o,list):
+                                  for v in o:
+                                      f=find(v)
+                                      if f: return f
+                          v=find(it)
+                          if not v: raise SystemExit('no video in reply: '+json.dumps(it)[:800])
+                          data=base64.b64decode(v['data']) if v.get('data') else urllib.request.urlopen(urllib.request.Request(v['uri'],headers={'x-goog-api-key':key}),timeout=300).read()
+                          open(out+'.mp4','wb').write(data); log.append({'id':job['id'],'ok':True,'model':job['model']}); print('video',job['id'],len(data)); continue
                       tries=[job.get('model','veo-3.1-fast-generate-preview')]+[m for m in ('veo-3.1-fast-generate-preview','veo-3.1-fast-generate-001','veo-3.1-lite-generate-preview','veo-3.0-fast-generate-001','veo-3.1-generate-preview') if m!=job.get('model')]
                       op=None
                       for mdl in tries:

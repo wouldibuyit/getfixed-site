@@ -20,9 +20,8 @@
    "id": "clip1",
    "type": "video",
    "image": "_studio/veo/out/veo-test-1/scene_sink.png",
-   "seconds": 8,
    "resolution": "720p",
-   "model": "veo-3.1-fast-generate-preview",
+   "model": "gemini-omni-1.2-flash",
    "prompt": "3D animated short, feature-film quality. The cute water-droplet character pops up out of the blocked sink with a splash, murky water bubbling, he looks at the camera, throws his gloved hands up in frustration and sighs dramatically. Slow camera push-in, warm kitchen light, playful cartoon sound effects: bubbling water, a comedic splash. No dialogue, no text on screen.",
    "negative": "text, subtitles, logos, watermark, distorted face, extra limbs"
   }
