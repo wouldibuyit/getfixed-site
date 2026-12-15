@@ -64,7 +64,7 @@ def endcard(c,t,line1="FIND IT. SNAP IT.",line2="GET FIXED.",sub="getfixed.com.a
     if t>0.7:
         c.set_source_rgb(*YEL); rr(c,W/2-330,1120,660,120,60); c.fill(); text(c,sub,W/2,1200,58,NAVY)
     if t>0.9: text(c,"Free. No sign-up.",W/2,1330,46,SOFT,"Archivo Medium")
-def render(scenes,out,wipes=True):
+def render(scenes,out,wipes=True,voice=None):
     """scenes: list of (duration, fn, bgcolour). fn(c,t) draws the whole frame."""
     starts=[]; T=0
     for d,f,bg in scenes: starts.append(T); T+=d
@@ -73,7 +73,7 @@ def render(scenes,out,wipes=True):
     n=int(round(T*FPS))
     for i in range(n): p.stdin.write(bytes(frame(scenes,starts,i/FPS,wipes).get_data()))
     p.stdin.close(); p.wait(); assert p.returncode==0
-    snd=out.replace('.mp4','.wav'); sound(T,starts,snd)
+    snd=out.replace('.mp4','.wav'); sound(T,starts,snd,voice)
     fin=out.replace('.mp4','.tmp.mp4')
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",tmp,"-i",snd,"-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","160k","-shortest",fin],check=True)
     os.replace(fin,out); os.remove(tmp); os.remove(snd); return T
@@ -92,7 +92,13 @@ def still(scenes,t,path):
     starts=[]; T=0
     for d,f,bg in scenes: starts.append(T); T+=d
     frame(scenes,starts,t).write_to_png(path)
-def sound(D,starts,path):
+def load_audio(p,SR=44100):
+    r=subprocess.run(["ffmpeg","-loglevel","error","-i",p,"-f","s16le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True)
+    return np.frombuffer(r.stdout,dtype=np.int16).astype(np.float64)/32768
+def fit(scenes,vdurs,pad=0.7):
+    # stretch each scene so its voice line fits
+    return [(max(d,(vdurs.get(i,0)+pad) if vdurs.get(i) else d),f,bg) for i,(d,f,bg) in enumerate(scenes)]
+def sound(D,starts,path,voice=None):
     SR=44100; n=int(SR*D)+1; out=np.zeros(n); rng=np.random.default_rng(3)
     def add(sig,at,v):
         i=int(at*SR); j=min(n,i+len(sig)); 
@@ -107,4 +113,12 @@ def sound(D,starts,path):
     e,t=env(0.9,0.004,4)
     for j,f in enumerate((523.25,659.25,783.99)): add((np.sin(2*np.pi*f*t)+0.4*np.sin(4*np.pi*f*t))*e,starts[-1]+0.3+j*0.18,0.22)
     out[-int(0.3*SR):]*=np.linspace(1,0,int(0.3*SR)); out=out/np.max(np.abs(out))*0.85
+    if voice:
+        vt=np.zeros(n)
+        for i,p in voice.items():
+            v=load_audio(p); a=int((starts[i]+0.15)*SR); b=min(n,a+len(v)); vt[a:b]+=v[:b-a]
+        vt=vt/(np.max(np.abs(vt))+1e-9)*0.95
+        env=np.convolve((np.abs(vt)>0.02).astype(float),np.ones(int(0.25*SR))/(0.25*SR),'same')
+        duck=1-0.7*np.clip(env*3,0,1)
+        out=out*0.55*duck+vt; out=out/np.max(np.abs(out))*0.95
     w=wave.open(path,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes()); w.close()
