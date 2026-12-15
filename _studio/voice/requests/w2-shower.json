@@ -1,0 +1,16 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "F1": "Weak shower? Fix it in sixty seconds, for about two dollars.",
+  "F2": "Fill a sandwich bag with white vinegar.",
+  "F3": "Tie it around the shower head, and leave it for an hour.",
+  "F4": "Take it off, run hot water, and boom. Pressure's back.",
+  "F5": "Still weak? Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

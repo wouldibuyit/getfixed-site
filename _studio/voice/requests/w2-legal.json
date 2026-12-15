@@ -1,0 +1,16 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "L1": "Legal, dodgy, or deadly? Let's rate some DIY hacks.",
+  "L2": "Baking soda and vinegar for a slow drain? Safe. Give it a go.",
+  "L3": "Mixing bleach with drain cleaner? Dangerous. It can make toxic gas. Never mix them.",
+  "L4": "Swapping your own light switch? Illegal in New South Wales. Fines up to twenty-two thousand dollars.",
+  "L5": "Not sure? Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

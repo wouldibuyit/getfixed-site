@@ -1,0 +1,13 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "T2": "Mate! A dripping tap can waste up to two thousand litres a month!",
+  "T4": "Relax, Terry. Fair price in Sydney is one-fifty to three-fifty. Snap it on Get Fixed!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

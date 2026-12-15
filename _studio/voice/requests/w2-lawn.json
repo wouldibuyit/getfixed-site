@@ -1,0 +1,15 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "M1": "Warning. This is extremely satisfying.",
+  "M2": "From jungle...",
+  "M3": "...to stripes.",
+  "M4": "A one-off mow in Sydney: about sixty to one-seventy dollars. Find a checked local on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

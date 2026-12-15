@@ -1,0 +1,15 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "S1": "Skip it, or fix it? Let's talk gutters.",
+  "S2": "Skip it, and the next big storm sends water into your roof. Roof leak: up to twelve-fifty. Ceiling stain: up to nine hundred.",
+  "S3": "Fix it now: gutter clean in Sydney, one-eighty to four-fifty.",
+  "S4": "Easy choice. Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

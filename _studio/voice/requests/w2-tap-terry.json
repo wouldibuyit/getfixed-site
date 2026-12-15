@@ -1,0 +1,13 @@
+{
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "lines": {
+  "T1": "Oi. I've been dripping for weeks, and nobody cares.",
+  "T3": "Two thousand?! Somebody get me a plumber!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}
