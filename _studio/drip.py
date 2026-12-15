@@ -1,9 +1,9 @@
 import sys, math, random, subprocess, os, numpy as np
 from engine import *
 LBLUE=(0.42,0.62,1.0); GREY=(0.86,0.88,0.93); DGREY=(0.55,0.58,0.68); BROWN=(0.45,0.33,0.18); MONEY=(0.35,0.72,0.35)
-ENV=None; FPS_=30; OFF=0.0
+ENV=None; FPS_=30; OFF=0.0; MUTE=False
 def mouth_at(T):
-    if ENV is None: return 0.0
+    if ENV is None or MUTE: return 0.0
     i=int((T+OFF)*FPS_); return float(ENV[i]) if 0<=i<len(ENV) else 0.0
 def drip(c,x,y,s,T,mood="talk",look=(0,0),wave=0.0,squash=0.0):
     """Original mascot: a water droplet. x,y = bottom centre."""
