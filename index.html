@@ -28,6 +28,7 @@ button{cursor:pointer}
 .lbl{display:block;font-size:13px;font-weight:800;margin:0 0 6px}
 .in{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);padding:0 16px;font-size:17px}
 textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
+.say{position:relative}.say .in{padding-right:64px}.mic{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:0;background:#1F2FC9;color:#fff;display:grid;place-items:center;cursor:pointer}.mic.hide{display:none}.mic.on{background:#D62828;animation:micpulse 1.2s infinite}@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(214,40,40,.5)}100%{box-shadow:0 0 0 14px rgba(214,40,40,0)}}.micnote{font-size:14px;color:#4A5190;margin:6px 2px 0}.micnote.hide{display:none}
 .err{color:var(--red);font-weight:700;font-size:15px}
 .hide{display:none!important}
 .view{min-height:70vh}
@@ -147,7 +148,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <label class="shot" id="shot"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Snap a photo</b><small>We'll work out what it is</small><input id="photo" type="file" accept="image/*"></label>
 <div class="thumb hide" id="thumb"><img id="thumbImg" alt="Your photo"><span>Photo added</span><button type="button" id="rmPhoto">Remove</button></div>
 <p class="or">or</p>
-<textarea class="in" id="what" maxlength="500" rows="2" placeholder="Type it, e.g. tap won't stop dripping" aria-label="Or type what needs fixing"></textarea>
+<div class="say"><textarea class="in" id="what" maxlength="500" rows="2" placeholder="Type it or tap the mic, e.g. leaking tap" aria-label="Or type or say what needs fixing"></textarea><button type="button" class="mic hide" id="mic" aria-label="Say what needs fixing" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><p class="micnote hide" id="micNote" role="status"></p>
 <div><label class="lbl" for="suburb">Your suburb</label>
 <select class="in" id="suburb"><option value="">Choose your suburb</option></select></div>
 <p class="err hide" id="askErr" role="alert"></p>
@@ -353,6 +354,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <p><b>What we collect.</b> The problem you describe, any photo you add, your suburb, and your email if you ask us to send your top 3.</p>
 <p><b>Why.</b> To work out what's wrong, find the right local tradies, email you your results, and check in once after the job to ask how it went.</p>
 <p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it.</p>
+<p><b>Voice.</b> If you tap the mic, your phone or browser's own speech service (Apple or Google) turns what you say into text. We only get the text, never the recording.</p>
 <p><b>Your ratings.</b> If you rate a tradie, the rating counts towards their Fix Score. We don't show your name or email.</p>
 <p><b>Usage.</b> We count anonymous things like searches and which tradies get called, so we can improve Get Fixed and show tradies we send them work. No names or emails are attached.</p>
 <p><b>Who sees it.</b> We use trusted services to run Get Fixed (hosting, email and AI). We never sell your details or give them to tradies.</p>
@@ -643,6 +645,27 @@ async function renderRate() {
     catch (e) { $('rateGo').disabled = false; $('rateGo').textContent = 'Send my rating'; $('rateErr').textContent = e.message; $('rateErr').classList.remove('hide'); }
   };
 }
+// voice: tap the mic and say it; the phone's own speech service turns it into words in the box
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $('mic'), box = $('what'), note = $('micNote');
+  if (!SR || !btn) return; // not supported here (e.g. some in-app browsers): the box still works by typing
+  btn.classList.remove('hide');
+  let rec = null, base = '';
+  const show = (t) => { note.textContent = t; note.classList.toggle('hide', !t); };
+  const stop = () => { btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); rec = null; };
+  btn.addEventListener('click', () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = 'en-AU'; rec.interimResults = true; rec.continuous = false;
+    base = box.value.trim(); base = base ? base + ' ' : '';
+    rec.onresult = (e) => { let t = ''; for (const r of e.results) t += r[0].transcript; box.value = (base + t).slice(0, 500); };
+    rec.onerror = (e) => { show(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Allow the microphone to talk, or just type it.' : e.error === 'no-speech' ? "Didn't catch that. Tap the mic and try again." : "Voice isn't working here. Just type it."); stop(); };
+    rec.onend = () => { if (rec && !note.textContent.startsWith('Allow') && !note.textContent.startsWith("Didn't") && !note.textContent.startsWith('Voice')) show(''); stop(); };
+    show('Listening… tap the mic again when you\'re done.');
+    btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+    try { rec.start(); track('voice_used'); } catch { show("Voice isn't working here. Just type it."); stop(); }
+  });
+})();
 // photo: shrink on the phone before sending
 $('photo').addEventListener('change', async (e) => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
