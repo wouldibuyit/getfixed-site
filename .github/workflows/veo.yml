@@ -31,7 +31,7 @@ jobs:
               names=[]; tok=''
               while True:
                   r=call('models?pageSize=100'+('&pageToken='+tok if tok else ''))
-                  names+=[m['name'] for m in r.get('models',[]) if any(w in m['name'] for w in ('veo','image','imagen'))]
+                  names+=[m['name']+' '+','.join(m.get('supportedGenerationMethods',[])) for m in r.get('models',[])]
                   tok=r.get('nextPageToken')
                   if not tok: break
               open('_studio/veo/out/models.txt','w').write('\n'.join(names)+'\n')
