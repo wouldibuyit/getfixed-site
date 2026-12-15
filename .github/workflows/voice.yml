@@ -1,0 +1,39 @@
+name: ElevenLabs voiceovers
+on:
+  push:
+    paths: ['_studio/voice/requests/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make missing voice clips
+        env:
+          XI_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, urllib.request
+          key=os.environ.get('XI_KEY')
+          if not key: raise SystemExit('ELEVENLABS_API_KEY secret is missing')
+          made=0
+          for req in sorted(glob.glob('_studio/voice/requests/*.json')):
+              r=json.load(open(req)); name=os.path.basename(req)[:-5]
+              voice=r.get('voice','IKne3meq5aSn9XLyUdCD'); model=r.get('model','eleven_multilingual_v2')
+              os.makedirs(f'_studio/voice/out/{name}',exist_ok=True)
+              for lid,text in r['lines'].items():
+                  out=f'_studio/voice/out/{name}/{lid}.mp3'
+                  if os.path.exists(out): continue
+                  body=json.dumps({'text':text,'model_id':model,'voice_settings':r.get('settings',{'stability':0.45,'similarity_boost':0.8,'style':0.35,'use_speaker_boost':True})}).encode()
+                  q=urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128',data=body,headers={'xi-api-key':key,'Content-Type':'application/json','Accept':'audio/mpeg'})
+                  open(out,'wb').write(urllib.request.urlopen(q,timeout=120).read()); made+=1; print('made',out)
+          print('clips made:',made)
+          PY
+      - name: Save clips
+        run: |
+          git config user.name "Get Fixed voice bot"; git config user.email "noreply@getfixed.com.au"
+          git add _studio/voice/out
+          git diff --cached --quiet || (git commit -m "Voice clips" && git push)
