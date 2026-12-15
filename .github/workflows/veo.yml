@@ -28,7 +28,12 @@ jobs:
               except urllib.error.HTTPError as e: raise SystemExit(f'{e.code} {url}: {e.read().decode()[:800]}')
           os.makedirs('_studio/veo/out',exist_ok=True)
           try:
-              names=[m['name'] for m in call('models?pageSize=1000').get('models',[]) if any(w in m['name'] for w in ('veo','image','imagen'))]
+              names=[]; tok=''
+              while True:
+                  r=call('models?pageSize=100'+('&pageToken='+tok if tok else ''))
+                  names+=[m['name'] for m in r.get('models',[]) if any(w in m['name'] for w in ('veo','image','imagen'))]
+                  tok=r.get('nextPageToken')
+                  if not tok: break
               open('_studio/veo/out/models.txt','w').write('\n'.join(names)+'\n')
           except SystemExit as e: print('model list failed',e)
           for req in sorted(glob.glob('_studio/veo/requests/*.json')):
@@ -55,7 +60,14 @@ jobs:
                       params={'aspectRatio':job.get('aspect','9:16'),'durationSeconds':job.get('seconds',8)}
                       if job.get('resolution'): params['resolution']=job['resolution']
                       if job.get('negative'): params['negativePrompt']=job['negative']
-                      op=call(f"models/{job.get('model','veo-3.1-fast-generate-preview')}:predictLongRunning",{'instances':[inst],'parameters':params})
+                      tries=[job.get('model','veo-3.1-fast-generate-preview')]+[m for m in ('veo-3.1-fast-generate-preview','veo-3.1-fast-generate-001','veo-3.1-lite-generate-preview','veo-3.0-fast-generate-001','veo-3.1-generate-preview') if m!=job.get('model')]
+            op=None
+            for mdl in tries:
+                try: op=call(f"models/{mdl}:predictLongRunning",{'instances':[inst],'parameters':params}); job['model']=mdl; print('using',mdl); break
+                except SystemExit as e:
+                    print('model failed',mdl,str(e)[:200])
+                    if not str(e).startswith('404'): raise
+            if op is None: raise SystemExit('no Veo model available to this key')
                       t0=time.time()
                       while not op.get('done'):
                           if time.time()-t0>1500: raise SystemExit('veo timeout '+job['id'])
