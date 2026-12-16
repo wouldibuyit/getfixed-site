@@ -67,7 +67,7 @@ for c,cut,lab in CUTS:
     out=f'seg_{c}.mp4'
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-t',str(cut),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
     segs.append(out)
-subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t','3.5','-i','end.png','-f','lavfi','-t','3.5','-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t',os.environ.get('END_S','2.8'),'-i','end.png','-f','lavfi','-t',os.environ.get('END_S','2.8'),'-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
 segs.append('seg_end.mp4')
 open('list.txt','w').write(''.join(f"file '{s}'\n" for s in segs))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','list.txt','-c','copy',OUT],check=True)
