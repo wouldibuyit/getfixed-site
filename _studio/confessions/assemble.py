@@ -13,6 +13,7 @@ D=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','veo','out',EP))+'
 FD=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','fonts'))+'/'
 F=lambda w,s: ImageFont.truetype(FD+f'Archivo-{w}.ttf',s)
 W,H=720,1280
+SERIES=os.environ.get('SERIES','EASTERN SUBURBS SHARE HOUSE')
 YEL=(255,210,63); NAVY=(14,22,96); BLUE=(31,47,201)
 def ts(v):
     v=str(v); p=v.split(':')
@@ -31,7 +32,8 @@ def cap(text,path):
 def lower(path,label=None):
     label=label or LABEL
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
-    d.rectangle((0,120,470,176),fill=YEL); d.text((24,148),'HOUSE CONFESSIONS',font=F(900,32),fill=NAVY,anchor='lm')
+    sw=int(d.textlength(SERIES,font=F(900,30)))+48
+    d.rectangle((0,120,sw,176),fill=YEL); d.text((24,148),SERIES,font=F(900,30),fill=NAVY,anchor='lm')
     lw=int(d.textlength(label,font=F(700,24)))+48; d.rectangle((0,176,max(400,lw),220),fill=(0,0,0,200)); d.text((24,198),label,font=F(700,24),fill='white',anchor='lm')
     im.save(path)
 def end(path):
@@ -40,7 +42,7 @@ def end(path):
     d.rectangle((W/2-230,480,W/2+230,580),fill=YEL)
     d.text((W/2,530),'GET FIXED',font=F(900,64),fill=NAVY,anchor='mm')
     d.text((W/2,630),'getfixed.com.au',font=F(700,36),fill='white',anchor='mm')
-    d.text((W/2,980),'NEXT WEEK IN THE HOUSE',font=F(900,30),fill=YEL,anchor='mm')
+    d.text((W/2,980),'NEXT WEEK IN THE SHARE HOUSE',font=F(900,30),fill=YEL,anchor='mm')
     sz=48
     while d.textlength(NEXT,font=F(900,sz))>660: sz-=4
     d.text((W/2,1040),NEXT,font=F(900,sz),fill='white',anchor='mm')
