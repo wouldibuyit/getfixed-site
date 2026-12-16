@@ -49,7 +49,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#home">GET <span>FIXED</span></a>
-<nav><a class="opt" href="#how">How we pick</a><a href="#tradies">For tradies</a></nav>
+<nav><a class="opt" href="#how">How we pick</a><a href="/for-tradies/">For tradies</a></nav>
 </div></header>
 
 <main>
@@ -296,6 +296,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct details.more > summary b{color:var(--navy)}
 .ct details.more .web{display:block;padding-bottom:14px}
 .sendbox{align-self:stretch;background:#fff;border-radius:18px;padding:16px;display:grid;gap:8px;border:2px solid var(--yel)}
+.sbshare{background:none;border:0;color:var(--blue,#1F2FC9);font:inherit;font-weight:800;font-size:15px;text-decoration:underline;padding:4px 0;cursor:pointer;justify-self:start}
 .sendbox .sbh{font-weight:900;font-size:18px;color:var(--navy)}
 .sendbox .sbs,.sendbox .sbf{font-size:14px;color:var(--muted);line-height:1.4}
 .sendbox .sbr{display:flex;gap:8px}
@@ -497,7 +498,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <footer class="site-foot"><div class="wrap">
 <p><b>GET FIXED</b> · See it. Snap it. Get fixed.</p>
-<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="#how">How we pick</a> · <a href="#tradies">For tradies</a> · <a href="/guides/">Price guides</a> · <a href="#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
+<p>Licence data from NSW Fair Trading. Ratings from Google. <a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/guides/">Price guides</a> · <a href="#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p>
 </div></footer>
 <div class="loading hide" id="loading" role="status" aria-live="assertive">Checking…</div>
 
@@ -914,7 +915,16 @@ function sendBox(picks) {
   if (!picks.length) return node('hide', '');
   const f = node('sendbox', `<p class="sbh">Email me my top 3</p><p class="sbs">Names and numbers in your inbox, so you can call them later.</p>
     <div class="sbr"><input type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" value="${esc(store.get('email') || '')}"><button type="submit">Send</button></div>
-    <p class="sbf">We'll check in once after the job to ask how it went. No spam, unsubscribe any time. <a href="#privacy">Privacy</a></p><p class="sbm hide" role="status"></p>`, 'form');
+    <p class="sbf">We'll check in once after the job to ask how it went. No spam, unsubscribe any time. <a href="#privacy">Privacy</a></p><p class="sbm hide" role="status"></p><button type="button" class="sbshare">Or send to my phone</button>`, 'form');
+  const sh = f.querySelector('.sbshare');
+  sh.addEventListener('click', async () => {
+    const sub = $('suburb').value, job = (state.job && state.job.problem) || 'my job';
+    const text = `My top 3 for ${job}${sub && sub !== 'other' ? ' in ' + sub : ''} (Get Fixed):\n` + picks.map((p, i) => `${i + 1}. ${p.name}${p.phone ? ' ' + p.phone : ''}`).join('\n');
+    const url = location.origin + '/?q=' + encodeURIComponent(job) + (sub && sub !== 'other' ? '&sub=' + encodeURIComponent(sub) : '') + '&s=share';
+    track('share_top3');
+    try { if (navigator.share) { await navigator.share({ title: 'My top 3', text, url }); return; } } catch { return; }
+    try { await navigator.clipboard.writeText(text + '\n' + url); sh.textContent = 'Copied. Paste it into a text to yourself.'; } catch { location.href = 'sms:?&body=' + encodeURIComponent(text + '\n' + url); }
+  });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inp = f.querySelector('input'), btn = f.querySelector('button'), msg = f.querySelector('.sbm'), email = inp.value.trim();

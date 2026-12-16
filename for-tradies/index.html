@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For tradies: see your Get Fixed score | Get Fixed</title><meta name="description" content="Free for tradies: look up your Get Fixed score, see exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta name="theme-color" content="#1F2FC9">
+<link rel="canonical" href="https://getfixed.com.au/for-tradies/">
+<meta property="og:title" content="For tradies: see your Get Fixed score"><meta property="og:description" content="Free for tradies: look up your Get Fixed score, see exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,700;100,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css"><style>
+.bars{display:grid;gap:10px;margin:14px 0}.bar b{display:flex;justify-content:space-between;font-size:15px}.bar i{display:block;height:10px;border-radius:6px;background:#E3E6F7;margin-top:5px;overflow:hidden}.bar i em{display:block;height:100%;background:#1F2FC9;border-radius:6px}
+.wt{display:grid;grid-template-columns:1fr auto;gap:6px 14px;background:#fff;border-radius:16px;padding:16px;margin:12px 0}.wt div:nth-child(even){font-weight:900;color:#1F2FC9;text-align:right}
+.in{width:100%;font:inherit;font-size:17px;border:2px solid #DDE1F5;border-radius:12px;padding:13px;background:#fff;color:#0E1660}
+.res a{display:block;background:#fff;border-radius:14px;padding:14px 16px;margin:8px 0;text-decoration:none;color:#0E1660}.res a span{display:block;font-size:14px;color:#4A5190}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0}.card h3{margin:0 0 4px;font-size:20px}.card .tot{font-size:40px;font-weight:900;color:#1F2FC9}.card .sub{color:#4A5190;font-size:14px}
+.no{background:#FFF1E0;border-radius:12px;padding:12px;margin:10px 0}.ok{background:#E6F4EA;border-radius:12px;padding:12px;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:900;font-size:17px;background:#1C6B33;color:#fff;margin-top:10px;cursor:pointer}
+textarea.in{min-height:110px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, see exactly how your score is worked out, and what would raise it. Nobody pays to rank higher.</p></div></section>
+<main class="wrap">
+<h2>1. Find your business</h2>
+<input class="in" id="q" placeholder="Type your business name, e.g. Mint Plumbing" autocomplete="off" aria-label="Business name">
+<div class="res" id="res"></div>
+<div id="score"></div>
+<p class="fine">Not listed? We're in Sydney's Eastern Suburbs first. <a href="mailto:hello@getfixed.com.au">Email us</a> and we'll check your business.</p>
+<p class="fine"><a href="/how-we-rank/">How we rank</a> · <a href="/share/">Top 3 share kit</a></p>
+</main>
+<script>
+const API='https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/gf-score';
+const $=id=>document.getElementById(id), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const call=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+let t=null;
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const q=$('q').value.trim();if(q.length<3){$('res').innerHTML='';return}
+ const r=await call({action:'search',q}).catch(()=>({results:[]}));
+ $('res').innerHTML=(r.results||[]).map(x=>`<a href="#" data-id="${E(x.id)}"><b>${E(x.name)}</b><span>${E(x.suburb||'')}</span></a>`).join('')||'<p class="fine">No match yet. Try a shorter part of the name.</p>';
+ $('res').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id)});},350)});
+const bar=(l,v,max)=>`<div class="bar"><b><span>${l}</span><span>${Number(v||0).toFixed(0)} / ${max}</span></b><i><em style="width:${Math.max(2,Math.min(100,v/max*100))}%"></em></i></div>`;
+async function show(id){$('res').innerHTML='';$('score').innerHTML='<p class="fine">Working out your score…</p>';
+ const s=await call({action:'score',id}).catch(()=>null);
+ if(!s||!s.trades){$('score').innerHTML='<p class="fine">Something went wrong. Please try again.</p>';return}
+ let h=`<h2>2. ${E(s.name)}</h2>`;
+ if(!s.trades.length) h+='<p>We could not score this business for any trade yet. Tell us what you do below.</p>';
+ for(const x of s.trades){
+  h+=`<div class="card"><h3>${E(x.trade)}</h3><div class="sub">Example job: ${E(x.example_job)}, near ${E(x.suburb)}</div><div class="tot">${Number(x.total).toFixed(0)}<span style="font-size:18px">/100</span></div>`;
+  h+= x.shown ? `<div class="ok">You're shown. Rank <b>${x.rank}</b> of ${x.out_of} checked businesses for this job near ${E(x.suburb)}.${x.rank<=3?' That puts you in the top 3. 🎉':''}</div>` : `<div class="no">Not shown right now: <b>${E(x.reason_not_shown)}</b>.</div>`;
+  h+='<div class="bars">'+bar('Customer reviews',x.parts.reviews,30)+bar('Licence and record',x.parts.licence_and_record,25)+bar('Local fit',x.parts.local_fit,25)+bar('Fair price',x.parts.fair_price,20)+'</div>';
+  h+=`<div class="sub">${x.rating?Number(x.rating).toFixed(1)+'★ from '+x.reviews+' Google reviews · ':''}${x.years?Number(x.years).toFixed(0)+' years trading':''}</div>`;
+  h+='<h3 style="margin-top:14px;font-size:17px">What would raise it</h3><ul>'+x.tips.map(y=>`<li>${E(y)}</li>`).join('')+'</ul></div>';}
+ h+=`<h2>3. Something wrong?</h2><p>Wrong licence, wrong trade, an old record that's been cleared? Tell us and we'll fix it or explain why within 5 working days.</p>
+ <input class="in" id="fn" placeholder="Your name" aria-label="Your name"><input class="in" id="fc" placeholder="Email or mobile" style="margin-top:8px" aria-label="Email or mobile"><textarea class="in" id="fm" placeholder="What should we fix?" style="margin-top:8px" aria-label="What should we fix"></textarea>
+ <button class="btn" id="fs">Send</button><p class="fine" id="fo"></p>`;
+ $('score').innerHTML=h;
+ $('fs').onclick=async()=>{$('fs').disabled=true;const r=await call({action:'flag',id,name:$('fn').value,contact:$('fc').value,message:$('fm').value}).catch(()=>({error:'Could not send. Please try again.'}));
+  $('fo').textContent=r.ok?'Thanks. We\'ll get back to you within 5 working days.':(r.error||'Could not send.');if(!r.ok)$('fs').disabled=false;};}
+</script><footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p>Nobody pays to rank higher.</p><p><a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p></div></footer></body></html>
