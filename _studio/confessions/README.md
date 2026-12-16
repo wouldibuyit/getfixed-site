@@ -15,6 +15,26 @@ Entertainment first. The video is a story, not an ad. Get Fixed only appears on 
 "Need it fixed? GET FIXED getfixed.com.au". Once the audience is hooked (Jayden's call, based on the numbers),
 we can lean into selling a little more, e.g. a housemate getting "evicted" by a tradie found on Get Fixed.
 
+## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
+
+Dopamine peaks when the outcome is a 50/50: people keep watching while they don't know what happens next.
+Each episode is one full loop, and the loops cascade across episodes so people follow the account.
+
+1. **Stakes (first 2 s):** someone to root for + something at risk + a ticking clock, and make it personally relevant to
+   a Sydney renter or homeowner (the bond inspection is Saturday, the party starts in an hour, it's 40° tonight).
+2. **The big question (first 3 s, on screen):** one 50/50 question the viewer can't answer yet, shown as
+   "TONIGHT'S BIG QUESTION" (`QUESTION="Can Barry survive a 40° night?"` in assemble.py). Don't answer it until the end.
+3. **The head fake (middle):** set up what they expect (A), then show B. The ally turns on them, the villain is the hero,
+   the "fix" makes it worse, the scary knock is the thing that saves them. Contrast is what makes it hard to stop.
+4. **The re-hook (last 3 s):** answer this episode's question, then open the next one straight away (the cliffhanger,
+   then the "NEXT TIME ON" card). Every 8 to 10 s inside the episode, open a small new loop too (a jab that needs a reply).
+
+Season loop: the running mystery (something in the walls) never resolves until the reunion.
+Audience loop: end the caption with a real 50/50 ("Team Barry or Team Grant?") and let the winning side's comments
+steer the next episode, then say so on screen ("You voted Team Grant…"). People follow to see if their side wins.
+
+Captions: karaoke style, one word highlighted in a yellow pill as it's said (built into assemble.py).
+
 ## The housewives toolkit (use 2 or 3 every episode)
 
 - **Tagline:** the star's one-liner in the opening, glam pose, said straight to camera

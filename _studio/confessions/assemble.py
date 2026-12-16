@@ -23,16 +23,40 @@ YEL=(255,210,63); NAVY=(14,22,96); BLUE=(31,47,201)
 def ts(v):
     v=str(v); p=v.split(':')
     return float(p[0])*60+float(p[1]) if len(p)>1 else float(p[0])
-def cap(text,path):
+def cap(text,path,hi=None):
+    # karaoke captions: the word being said sits in a yellow pill (like the big storytelling accounts)
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=F(900,46)
-    words=text.upper().split(); lines=[];ln=''
+    words=text.upper().split(); lines=[];ln=[]
+    for k,w in enumerate(words):
+        t=' '.join(x for _,x in ln+[(k,w)])
+        if d.textlength(t,font=f)<=600 or not ln: ln.append((k,w))
+        else: lines.append(ln); ln=[(k,w)]
+    lines.append(ln); y=860; sp=d.textlength(' ',font=f)
+    for l in lines:
+        tw=sum(d.textlength(w,font=f) for _,w in l)+sp*(len(l)-1); x=W/2-tw/2
+        for k,w in l:
+            ww=d.textlength(w,font=f)
+            if k==hi:
+                d.rounded_rectangle((x-10,y-4,x+ww+10,y+54),radius=12,fill=YEL)
+                d.text((x,y),w,font=f,fill=NAVY)
+            else:
+                d.text((x,y),w,font=f,fill='white',stroke_width=6,stroke_fill='black')
+            x+=ww+sp
+        y+=62
+    im.save(path)
+def question(text,path):
+    # step 2 of the loop: the big question, on screen in the first seconds
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    d.rounded_rectangle((W/2-170,262,W/2+170,300),radius=8,fill=(0,0,0,210))
+    d.text((W/2,281),"TONIGHT'S BIG QUESTION",font=F(900,22),fill=YEL,anchor='mm')
+    f=F(900,52); words=text.upper().split(); lines=[];ln=''
     for w in words:
         t=(ln+' '+w).strip()
-        if d.textlength(t,font=f)<=600: ln=t
+        if d.textlength(t,font=f)<=640: ln=t
         else: lines.append(ln); ln=w
-    lines.append(ln); y=860
+    lines.append(ln); y=316
     for l in lines:
-        d.text((W/2,y),l,font=f,fill='white',anchor='ma',stroke_width=6,stroke_fill='black'); y+=56
+        d.text((W/2,y),l,font=f,fill='white',anchor='ma',stroke_width=7,stroke_fill='black'); y+=60
     im.save(path)
 def lower(path,label=None):
     label=label or LABEL
@@ -51,16 +75,21 @@ segs=[]
 for c,cut,lab,st in CUTS:
     words=json.load(open(D+c+'_words.json')); ov=[]
     for i,w in enumerate(words):
-        p=f'{c}_{i}.png'; cap(w['text'],p)
-        s=ts(w['start']); e=ts(w['end'])
-        if i+1<len(words): e=max(e,ts(words[i+1]['start']))
-        else: e=min(e+0.6,cut)
-        ov.append((p,s,e))
-    if c==CUTS[0][0]: ov.insert(0,('lower.png',0,3.2))
-    elif lab: lower(f'lower_{c}.png',lab); ov.insert(0,(f'lower_{c}.png',0,2.6))
+        s=ts(w['start']); e_said=ts(w['end'])
+        if i+1<len(words): e=max(e_said,ts(words[i+1]['start']))
+        else: e=min(e_said+0.6,cut)
+        ws=w['text'].split(); tot=sum(len(x)+1 for x in ws); t0=s
+        for k,x in enumerate(ws):
+            t1=t0+(e_said-s)*(len(x)+1)/tot
+            if k==len(ws)-1: t1=e
+            p=f'{c}_{i}_{k}.png'; cap(w['text'],p,k); ov.append((p,t0,t1)); t0=t1
+    if c==CUTS[0][0]:
+        ov.insert(0,('lower.png',st,st+3.2))
+        if os.environ.get('QUESTION'): question(os.environ['QUESTION'],'question.png'); ov.insert(1,('question.png',st,st+3.4))
+    elif lab: lower(f'lower_{c}.png',lab); ov.insert(0,(f'lower_{c}.png',st,st+2.6))
     inputs=['-i',D+c+'.mp4']; fc=''; last='[0:v]'
     for k,(p,s,e) in enumerate(ov):
-        inputs+=['-i',p]; nxt=f'[v{k}]'; fc+=f"{last}[{k+1}:v]overlay=0:0:enable='between(t,{s:.2f},{e-0.05:.2f})'{nxt};"; last=nxt
+        inputs+=['-i',p]; nxt=f'[v{k}]'; fc+=f"{last}[{k+1}:v]overlay=0:0:enable='between(t,{s:.2f},{e-0.02:.2f})'{nxt};"; last=nxt
     fc=fc.rstrip(';')
     out=f'seg_{c}.mp4'
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-ss',str(st),'-t',str(cut-st),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
