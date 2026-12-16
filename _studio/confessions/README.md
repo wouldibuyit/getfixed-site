@@ -15,6 +15,19 @@ Entertainment first. The video is a story, not an ad. Get Fixed only appears on 
 "Need it fixed? GET FIXED getfixed.com.au". Once the audience is hooked (Jayden's call, based on the numbers),
 we can lean into selling a little more, e.g. a housemate getting "evicted" by a tradie found on Get Fixed.
 
+## The stranger test (rule zero; Jayden 17 Dec 2026)
+
+Someone who has NEVER seen the show, scrolling with the sound off, must get it and laugh within 3 seconds, or the
+episode is a waste of time. Before building, check the script against this:
+- **They get what this is:** the 2 s neon opener says "if your house could talk…" while the star is already
+  yelling underneath, so they know these are talking house things before the first cut.
+- **The first line is a joke, not set-up,** and the first shot is a visual gag (Barry sparking, Pauline green and
+  sipping a cocktail, Harriet's hair everywhere). If the opening line isn't funny on its own, rewrite it.
+- **One thing on screen at a time.** No stacked labels. Only: the picture, the karaoke caption, and one small name tag.
+- **It stands alone.** No "previously on", no in-jokes you need ep 1 for. Running storylines are a bonus for followers.
+- **It flows.** Each cut answers the last line (whip transition, so the camera swings from one housewife to the next).
+- **The funniest line comes first or last,** never buried in the middle.
+
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
 
 Dopamine peaks when the outcome is a 50/50: people keep watching while they don't know what happens next.
@@ -22,8 +35,9 @@ Each episode is one full loop, and the loops cascade across episodes so people f
 
 1. **Stakes (first 2 s):** someone to root for + something at risk + a ticking clock, and make it personally relevant to
    a Sydney renter or homeowner (the bond inspection is Saturday, the party starts in an hour, it's 40° tonight).
-2. **The big question (first 3 s, on screen):** one 50/50 question the viewer can't answer yet, shown as
-   "TONIGHT'S BIG QUESTION" (`QUESTION="Can Barry survive a 40° night?"` in assemble.py). Don't answer it until the end.
+2. **The big question (first 3 s):** one 50/50 question the viewer can't answer yet, SPOKEN in the opening line
+   ("Who turned on the aircon, the oven AND the kettle?!") rather than written on screen (too much copy, Jayden 17 Dec).
+   Don't answer it until the end.
 3. **The head fake (middle):** set up what they expect (A), then show B. The ally turns on them, the villain is the hero,
    the "fix" makes it worse, the scary knock is the thing that saves them. Contrast is what makes it hard to stop.
 4. **The re-hook (last 3 s):** answer this episode's question, then open the next one straight away (the cliffhanger,
@@ -70,8 +84,11 @@ a bleeped word, a fake-sweet "I love her, but…".
 ## Format (30 seconds MAX, end card included; Jayden 16 Dec 2026: 40 s is too long)
 
 1. **Clip A, cold open (about 7 s):** the fight is already on. Shock-hook line in the first second, ends by
-   dragging in another housewife by name. Strip for 3 s: "THE REAL HOUSE BREAKS OF SYDNEY" + "<NAME THE THING>, <age>".
-2. **Title sequence (3 s, Jayden 16 Dec 2026):** right after the cold open, like the TV show, while the question
+   dragging in another housewife by name. One small name tag, top-left, for 2.4 s ("BARRY · THE SWITCHBOARD"). No series strip, no question box on screen.
+2. **Opener (2 s, replaces the mid-episode title sequence, Jayden 17 Dec 2026):** the episode STARTS with the neon
+   sign lighting up and "if your house could talk…" under it, with the star's first shouted words already playing
+   (`intro.py --open open.mp4 "if your house could talk…"`, then `OPEN=<abs path>` for assemble.py). Then the first
+   scene, no break in the story. (Old 3 s mid-episode version, kept for reference:) **Title sequence:** right after the cold open, like the TV show, while the question
    hangs. Made by `intro.py` with this episode's housewives (star first). The show logo is **Bondi Neon** (Jayden's pick,
    16 Dec 2026): a neon sign on a dark brick wall, pink script "The Real" / "of Sydney", teal "HOUSE BREAKS"; the tubes
    buzz on one by one, then the A in BREAKS sputters, sparks and dies (the house break). Cast portraits pop in with
@@ -81,7 +98,8 @@ a bleeped word, a fake-sweet "I love her, but…".
    the house. The real fact usually lands here, as a burn. Name strip via `@LABEL`.
 4. **Clip C, the blow-up (about 8 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
    door, headlights, a new housewife arriving, a whisper from inside the walls).
-5. **End card (2.4 s, `endcard.py`):** top half on the neon brick wall: "NEXT WEEK ON" + the neon logo + the next
+5. **End card (2.2 s, `endcard.py`), kept simple (Jayden 17 Dec 2026):** "Next time: <Name>…" in pink neon script,
+   then "Need it fixed?", the GET FIXED wordmark, getfixed.com.au. Nothing else. (Old version, retired:) top half on the neon brick wall: "NEXT WEEK ON" + the neon logo + the next
    housewife's portrait (set NEXT_IMG to her sheet; a "?" mystery portrait if she isn't designed yet) and name. Bottom half
    in Get Fixed branding: Drip waving, "Need it fixed?", the real GET FIXED wordmark (site font), "Find it. Snap it. Get fixed.",
    getfixed.com.au. Nothing in the bottom 200 px (app buttons cover it).

@@ -10,7 +10,9 @@ def parse(a):
     c,rest=a.split('=',1); rng,_,lab=rest.partition('@')
     st,_,cut=rng.rpartition('-'); return (c,float(cut),lab,float(st or 0))
 CUTS=[parse(a) for a in sys.argv[5:]] or [('clip_a',8.0,'',0.0),('clip_b',9.6,'',0.0)]
-INTRO=os.environ.get('INTRO')  # path to the title-sequence mp4 (intro.py); goes right after the cold open
+INTRO=os.environ.get('INTRO')
+OPEN=os.environ.get('OPEN'); OPEN_S=2.0  # 2 s neon opener (intro.py --open) at the very start, with clip A's first words under it
+T=0.3  # transition length  # path to the title-sequence mp4 (intro.py); goes right after the cold open
 os.makedirs('/tmp/hc_'+EP, exist_ok=True); os.chdir('/tmp/hc_'+EP)
 from PIL import Image, ImageDraw, ImageFont
 
@@ -59,11 +61,13 @@ def question(text,path):
         d.text((W/2,y),l,font=f,fill='white',anchor='ma',stroke_width=7,stroke_fill='black'); y+=60
     im.save(path)
 def lower(path,label=None):
-    label=label or LABEL
-    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
-    sw=int(d.textlength(SERIES,font=F(900,30)))+48
-    d.rectangle((0,120,sw,176),fill=YEL); d.text((24,148),SERIES,font=F(900,30),fill=NAVY,anchor='lm')
-    lw=int(d.textlength(label,font=F(700,24)))+48; d.rectangle((0,176,max(400,lw),220),fill=(0,0,0,200)); d.text((24,198),label,font=F(700,24),fill='white',anchor='lm')
+    # one small tag, top-left: "BARRY · THE SWITCHBOARD" (from "BARRY THE SWITCHBOARD, 58")
+    label=(label or LABEL).split(',')[0]; name,_,role=label.partition(' THE ')
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f1=F(900,30); f2=F(700,24)
+    w1=d.textlength(name,font=f1); w2=d.textlength('THE '+role,font=f2) if role else 0
+    d.rounded_rectangle((32,150,32+w1+(w2+22 if role else 0)+36,204),radius=27,fill=(0,0,0,190))
+    d.text((50,177),name,font=f1,fill=YEL,anchor='lm')
+    if role: d.text((50+w1+16,178),'THE '+role,font=f2,fill='white',anchor='lm')
     im.save(path)
 def end(path):
     # Get Fixed-branded end card (real site wordmark), see endcard.py. NEXT_IMG = next character's sheet, if made.
@@ -84,7 +88,8 @@ for c,cut,lab,st in CUTS:
             if k==len(ws)-1: t1=e
             p=f'{c}_{i}_{k}.png'; cap(w['text'],p,k); ov.append((p,t0,t1)); t0=t1
     if c==CUTS[0][0]:
-        ov.insert(0,('lower.png',st,st+3.2))
+        if OPEN: st=st+OPEN_S  # the opener carries this clip's first seconds of audio
+        ov.insert(0,('lower.png',st,st+2.4))
         if os.environ.get('QUESTION'): question(os.environ['QUESTION'],'question.png'); ov.insert(1,('question.png',st,st+3.4))
     elif lab: lower(f'lower_{c}.png',lab); ov.insert(0,(f'lower_{c}.png',st,st+2.6))
     inputs=['-i',D+c+'.mp4']; fc=''; last='[0:v]'
@@ -95,8 +100,27 @@ for c,cut,lab,st in CUTS:
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-ss',str(st),'-t',str(cut-st),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
     segs.append(out)
     if INTRO and c==CUTS[0][0]: segs.append(os.path.abspath(INTRO))
+if OPEN:
+    c0,_,_,st0=CUTS[0]
+    subprocess.run(['ffmpeg','-v','error','-y','-i',os.path.abspath(OPEN),'-i',D+c0+'.mp4','-filter_complex',
+        f'[1:a]atrim=start={st0}:end={st0+OPEN_S},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[o];[o][v1]amix=inputs=2:normalize=0[a]',
+        '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2','-t',str(OPEN_S),'seg_open.mp4'],check=True)
+    segs.insert(0,'seg_open.mp4')
 subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t',os.environ.get('END_S','2.8'),'-i','end.png','-f','lavfi','-t',os.environ.get('END_S','2.8'),'-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
 segs.append('seg_end.mp4')
-open('list.txt','w').write(''.join(f"file '{s}'\n" for s in segs))
-subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','list.txt','-c','copy',OUT],check=True)
+def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
+# smooth joins: whip-slide between scenes (with a whoosh), quick fade into the first scene and the end card
+n=len(segs); ds=[dur(x) for x in segs]
+kinds=['fade' if (k==0 and OPEN) or k==n-2 else ('slideleft' if k%2==0 else 'slideright') for k in range(n-1)]
+inp=[]; [inp.extend(['-i',x]) for x in segs]
+fc=''; lv='[0:v]'; la='[0:a]'; off=0; whoosh=[]
+for k in range(1,n):
+    off+=ds[k-1]-T
+    fc+=f"{lv}[{k}:v]xfade=transition={kinds[k-1]}:duration={T}:offset={off:.3f}[v{k}];{la}[{k}:a]acrossfade=d={T}[a{k}];"
+    lv=f'[v{k}]'; la=f'[a{k}]'
+    if kinds[k-1].startswith('slide'): whoosh.append(off)
+for m,o in enumerate(whoosh):
+    fc+=f"anoisesrc=d=0.4:c=pink:a=0.5,highpass=f=500,lowpass=f=5000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.22,volume=0.5,aformat=channel_layouts=stereo,adelay={int((o-0.05)*1000)}|{int((o-0.05)*1000)}[w{m}];"
+if whoosh: fc+=la+''.join(f'[w{m}]' for m in range(len(whoosh)))+f'amix=inputs={len(whoosh)+1}:normalize=0[aout];'; la='[aout]'
+subprocess.run(['ffmpeg','-v','error','-y',*inp,'-filter_complex',fc.rstrip(';'),'-map',lv,'-map',la,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',OUT],check=True)
 print('ok')
