@@ -1,0 +1,45 @@
+{
+ "jobs": [
+  {
+   "id": "switchboard_sheet",
+   "type": "image",
+   "prompt": "Character design for a 3D animated comedy: 'Switchboard', a stressed, overworked old household switchboard box from a 1970s Australian house. A chunky cream-painted metal cabinet with a hinged door that forms his face: big bulging anxious eyes, bushy worried eyebrows, a wide expressive mouth that can talk, beads of sweat running down his front. Under his chin a row of old white ceramic fuse holders like a crooked shirt collar, a bundle of tangled wires sticking out of his top like messy hair, tiny blue sparks crackling off him. Short stubby arms. Full body, front three-quarter view, on a clean pale blue background. Premium 3D animated feature-film style, appealing and funny, soft studio lighting, 4k detail. No text, no labels, no logos."
+  },
+  {
+   "id": "conf_frame",
+   "type": "image",
+   "refs": [
+    "_studio/veo/out/confessions-02-switchboard/switchboard_sheet.png"
+   ],
+   "prompt": "The same stressed switchboard character from the reference, mounted on a hallway wall of an old Australian house, framed like a reality TV contestant in a confession interview, looking straight at the camera, sweating, mouth slightly open as if about to talk. Warm moody confession-booth lighting with a soft spotlight on him, dark bokeh background, a few tiny sparks in the air. Vertical 9:16 framing, character centred in the lower half, medium close-up with his face clearly visible. Premium 3D animated feature-film style, 4k detail. No text, no labels, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-02-switchboard/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview. The stressed switchboard character stares into the camera and talks fast in a frazzled, breathless Australian male voice, lip-synced: \"I'm running this whole house on fuse wire and vibes.\" He wipes sweat off his face with a tiny arm, a little spark pops, and he says: \"Safety switch? Never met her.\" Static camera with a very slow push-in, faint electrical buzz ambience, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, distorted face, real people"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-02-switchboard/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview, same shot. The stressed switchboard character leans in and talks fast in a frazzled, breathless Australian male voice, lip-synced: \"My fuses stop fires. They don't stop shocks. That's her job.\" Then his eyes go wide, he glances nervously to the side and whispers: \"My worst nightmare? A licensed sparky... putting safety switches on every circuit.\" He gulps and a bead of sweat drops. Static camera, faint electrical buzz ambience, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, distorted face, real people"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/confessions-02-switchboard/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/confessions-02-switchboard/clip_b.mp4"
+  }
+ ]
+}
