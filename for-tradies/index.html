@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For tradies: see your Get Fixed score | Get Fixed</title><meta name="description" content="Free for tradies: look up your Get Fixed score, see exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta name="theme-color" content="#1F2FC9">
+<title>For tradies: see your Get Fixed score | Get Fixed</title><meta name="description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta name="theme-color" content="#1F2FC9">
 <link rel="canonical" href="https://getfixed.com.au/for-tradies/">
-<meta property="og:title" content="For tradies: see your Get Fixed score"><meta property="og:description" content="Free for tradies: look up your Get Fixed score, see exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta property="og:type" content="article">
+<meta property="og:title" content="For tradies: see your Get Fixed score"><meta property="og:description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,700;100,800;125,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css"><style>
@@ -14,29 +14,38 @@
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:900;font-size:17px;background:#1C6B33;color:#fff;margin-top:10px;cursor:pointer}
 textarea.in{min-height:110px}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, see exactly how your score is worked out, and what would raise it. Nobody pays to rank higher.</p></div></section>
-<main class="wrap">
+<header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, sign up free, and see exactly how your score is worked out and what would raise it. Nobody pays to rank higher.</p></div></section>
+<main class="wrap" id="app">
 <h2>1. Find your business</h2>
 <input class="in" id="q" placeholder="Type your business name, e.g. Mint Plumbing" autocomplete="off" aria-label="Business name">
 <div class="res" id="res"></div>
-<div id="score"></div>
+<div id="step2"></div>
 <p class="fine">Not listed? We're in Sydney's Eastern Suburbs first. <a href="mailto:hello@getfixed.com.au">Email us</a> and we'll check your business.</p>
-<p class="fine"><a href="/how-we-rank/">How we rank</a> · <a href="/share/">Top 3 share kit</a></p>
 </main>
+<div class="wrap"><div id="score"></div><p class="fine"><a href="/how-we-rank/">How we rank</a> · <a href="/share/">Top 3 share kit</a></p></div>
 <script>
 const API='https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/gf-score';
 const $=id=>document.getElementById(id), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const call=b=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const K=new URLSearchParams(location.search).get('k');
 let t=null;
-$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const q=$('q').value.trim();if(q.length<3){$('res').innerHTML='';return}
+$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const q=$('q').value.trim();$('step2').innerHTML='';if(q.length<3){$('res').innerHTML='';return}
  const r=await call({action:'search',q}).catch(()=>({results:[]}));
- $('res').innerHTML=(r.results||[]).map(x=>`<a href="#" data-id="${E(x.id)}"><b>${E(x.name)}</b><span>${E(x.suburb||'')}</span></a>`).join('')||'<p class="fine">No match yet. Try a shorter part of the name.</p>';
- $('res').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.id)});},350)});
+ $('res').innerHTML=(r.results||[]).map(x=>`<a href="#" data-id="${E(x.id)}" data-n="${E(x.name)}"><b>${E(x.name)}</b><span>${E(x.suburb||'')}</span></a>`).join('')||'<p class="fine">No match yet. Try a shorter part of the name.</p>';
+ $('res').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();signup(a.dataset.id,a.dataset.n)});},350)});
+function signup(id,name){$('res').innerHTML='';$('q').value=name;
+ $('step2').innerHTML=`<h2>2. Sign up free</h2><p>We'll email you a private link to <b>${E(name)}</b>'s score. Use your business email if you can.</p>
+ <input class="in" id="sn" placeholder="Your name" autocomplete="name" aria-label="Your name"><input class="in" id="se" type="email" inputmode="email" autocomplete="email" placeholder="you@yourbusiness.com.au" style="margin-top:8px" aria-label="Your email">
+ <button class="btn" id="sb">Email me my score</button><p class="fine" id="so">Free, always. No spam.</p>`;
+ $('sb').onclick=async()=>{$('sb').disabled=true;$('so').textContent='Sending…';
+  const r=await call({action:'signup',id,name:$('sn').value,email:$('se').value}).catch(()=>({error:'Could not send. Please try again.'}));
+  if(r.ok){$('step2').innerHTML=`<h2>3. Check your email</h2><div class="ok">We've sent a link to <b>${E($('se')?$('se').value:'your inbox')}</b>. Tap it to see your score. (Check spam if it's not there in a minute.)</div>`}
+  else{$('so').textContent=r.error||'Could not send.';$('sb').disabled=false}};}
 const bar=(l,v,max)=>`<div class="bar"><b><span>${l}</span><span>${Number(v||0).toFixed(0)} / ${max}</span></b><i><em style="width:${Math.max(2,Math.min(100,v/max*100))}%"></em></i></div>`;
-async function show(id){$('res').innerHTML='';$('score').innerHTML='<p class="fine">Working out your score…</p>';
- const s=await call({action:'score',id}).catch(()=>null);
- if(!s||!s.trades){$('score').innerHTML='<p class="fine">Something went wrong. Please try again.</p>';return}
- let h=`<h2>2. ${E(s.name)}</h2>`;
+async function show(){$('app').style.display='none';$('score').innerHTML='<p class="fine">Working out your score…</p>';
+ const s=await call({action:'score',k:K}).catch(()=>null);
+ if(!s||s.error||!s.trades){$('app').style.display='';$('score').innerHTML=`<div class="no">${E((s&&s.error)||'Something went wrong. Please try again.')}</div>`;return}
+ let h=`<h2>${E(s.name)}</h2><p class="fine">Signed in as ${E(s.you)}${s.verified?' · verified ✓':''}</p>`;
  if(!s.trades.length) h+='<p>We could not score this business for any trade yet. Tell us what you do below.</p>';
  for(const x of s.trades){
   h+=`<div class="card"><h3>${E(x.trade)}</h3><div class="sub">Example job: ${E(x.example_job)}, near ${E(x.suburb)}</div><div class="tot">${Number(x.total).toFixed(0)}<span style="font-size:18px">/100</span></div>`;
@@ -44,10 +53,11 @@ async function show(id){$('res').innerHTML='';$('score').innerHTML='<p class="fi
   h+='<div class="bars">'+bar('Customer reviews',x.parts.reviews,30)+bar('Licence and record',x.parts.licence_and_record,25)+bar('Local fit',x.parts.local_fit,25)+bar('Fair price',x.parts.fair_price,20)+'</div>';
   h+=`<div class="sub">${x.rating?Number(x.rating).toFixed(1)+'★ from '+x.reviews+' Google reviews · ':''}${x.years?Number(x.years).toFixed(0)+' years trading':''}</div>`;
   h+='<h3 style="margin-top:14px;font-size:17px">What would raise it</h3><ul>'+x.tips.map(y=>`<li>${E(y)}</li>`).join('')+'</ul></div>';}
- h+=`<h2>3. Something wrong?</h2><p>Wrong licence, wrong trade, an old record that's been cleared? Tell us and we'll fix it or explain why within 5 working days.</p>
- <input class="in" id="fn" placeholder="Your name" aria-label="Your name"><input class="in" id="fc" placeholder="Email or mobile" style="margin-top:8px" aria-label="Email or mobile"><textarea class="in" id="fm" placeholder="What should we fix?" style="margin-top:8px" aria-label="What should we fix"></textarea>
+ h+=`<h2>Ask for a change</h2><p>Wrong licence, wrong trade, wrong suburbs, an old record that's been cleared, or your standard prices? Tell us and we'll fix it or explain why within 5 working days.</p>
+ <textarea class="in" id="fm" placeholder="What should we change?" aria-label="What should we change"></textarea>
  <button class="btn" id="fs">Send</button><p class="fine" id="fo"></p>`;
  $('score').innerHTML=h;
- $('fs').onclick=async()=>{$('fs').disabled=true;const r=await call({action:'flag',id,name:$('fn').value,contact:$('fc').value,message:$('fm').value}).catch(()=>({error:'Could not send. Please try again.'}));
-  $('fo').textContent=r.ok?'Thanks. We\'ll get back to you within 5 working days.':(r.error||'Could not send.');if(!r.ok)$('fs').disabled=false;};}
+ $('fs').onclick=async()=>{$('fs').disabled=true;const r=await call({action:'flag',k:K,message:$('fm').value}).catch(()=>({error:'Could not send. Please try again.'}));
+  $('fo').textContent=r.ok?"Thanks. We'll get back to you within 5 working days.":(r.error||'Could not send.');if(!r.ok)$('fs').disabled=false;};}
+if(K) show();
 </script><footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p>Nobody pays to rank higher.</p><p><a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p></div></footer></body></html>
