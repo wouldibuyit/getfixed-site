@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       names: { description: "JSON list of business names to match", required: false, default: "[]" }
+      abns: { description: "JSON list of ABNs to look up", required: false, default: "[]" }
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -12,3 +13,5 @@ jobs:
       - run: python3 _studio/abn/extract.py
       - run: python3 _studio/abn/match.py
         env: { TRADIE_NAMES: "${{ inputs.names }}" }
+      - run: python3 _studio/abn/verify.py
+        env: { ABN_LIST: "${{ inputs.abns }}" }
