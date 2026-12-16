@@ -68,6 +68,14 @@ a bleeped word, a fake-sweet "I love her, but…".
 6. Captions burned in, timed from each clip's transcript. Trim dead air at the start and end of each clip
    (`clip=start-end`) and check the total is 30 s or less (ffprobe) before posting.
 
+## Schedule (Jayden, 16 Dec 2026)
+
+Three episodes a week: **Sunday, Tuesday and Thursday at 7pm Sydney time**, from Tue 29 Dec 2026 (ep 1 Sun 20 Dec and
+ep 2 Sun 27 Dec stay where they are). The "Get Fixed weekly reels" task fills the days in between (Mon, Wed, Fri, Sat)
+with other posts. The series task runs Sun, Tue and Fri and builds one episode each time for the next free slot,
+about a week ahead so Jayden has time to approve. Budget for the series: US$10 a week (about US$2.25 an episode).
+End cards say "NEXT TIME ON" (the next episode is 2 or 3 days away).
+
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
 Running mystery: something is living in the walls. Every few episodes ends with a creepy whisper or a crack in
@@ -77,7 +85,8 @@ the plaster, and nobody believes it. Revealed at the reunion: **the Termite Trip
 | --- | --- | --- | --- |
 | 1 (pilot) | The Shower Grout | Talking-head pilot | Draft for Sun 20 Dec |
 | 2 | The Switchboard | 40-degree night, everyone runs everything, Grout mocks him, a sparky knocks | Draft for Sun 27 Dec |
-| 3 | Pauline the Pool | The new girl arrives with a pool party for New Year's. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Next |
+| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Next |
+| 3b | New Year's Eve party | Thu 31 Dec. Pauline's NYE pool party: everyone's there, the drama peaks at midnight (fireworks, a blackout from Barry, Pauline goes greener). | Planned |
 | 4 | Harriet the Shower Drain | Hair episode (Jayden's idea): the glamour queen of the bathroom with a clog full of everyone's hair extensions. Catty about whose hair it is, the shower floods ankle-deep, Grant has to share his bathroom. | Planned |
 | 5 | Terry the Dripping Tap | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
 | 6 | Gazza the Gutter | The laid-back surfer ex. Hasn't been cleaned since 2019; turns up to the girls' lunch, a storm hits, the ceiling drips on Pauline's hair. | Planned |

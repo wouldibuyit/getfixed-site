@@ -47,7 +47,7 @@ body{{width:720px;height:1280px;overflow:hidden;font-family:A;color:#fff;
 .sp{{position:absolute;color:#FFE79A;font-size:22px;opacity:.7}}
 </style></head><body>
 <div class="wall"></div>
-<div class="c k">NEXT WEEK ON</div>
+<div class="c k">NEXT TIME ON</div>
 <div class="neon"></div>
 {portrait}
 <div class="c n">{html.escape(next_name)}</div>
