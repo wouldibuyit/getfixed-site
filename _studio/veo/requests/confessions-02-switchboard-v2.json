@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": "scene_frame",
+   "type": "image",
+   "refs": [
+    "_studio/veo/out/confessions-02-switchboard/switchboard_sheet.png"
+   ],
+   "prompt": "The same stressed switchboard character from the reference, mounted on the hallway wall of an old Australian house on a hot summer night. Behind him, down the hall, a warm glowing kitchen with a steaming kettle and an oven light on, a wall air conditioner blowing, ceiling lights flickering. He looks straight at the camera, overwhelmed, sweating, wire hair sparking. Cinematic sitcom scene lighting, slightly chaotic. Vertical 9:16 framing, character in the lower-centre, medium close-up with his face clearly visible. Premium 3D animated feature-film style, 4k detail. No text, no labels, no logos, no people."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-02-switchboard-v2/scene_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated sitcom scene. The hallway lights flicker, and the stressed switchboard character's eyes bulge as he shouts in a frazzled, breathless Australian male voice, lip-synced: \"Aircon, oven AND the kettle? In this heat?!\" Sparks fizz from his wire hair. He pants and wails: \"Someone's turning on the hair dryer. I can feel it.\" The lights dim for a second. Handheld camera with small shakes, hum of appliances, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-02-switchboard/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview. The stressed switchboard character looks into the camera and talks fast in a frazzled, breathless Australian male voice, lip-synced: \"Grout reckons I'm dramatic.\" He scoffs, wipes sweat with a tiny arm, and says: \"Mate, I'm fifty-eight, I've got ceramic fuses, and I'm running this house on vibes.\" Static camera with a slow push-in, faint electrical buzz, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-01-grout/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview. The smug fuzzy mould character rolls his eyes and speaks in a smug, drawling Australian accent, lip-synced: \"His fuse blows every time someone makes toast.\" He lounges back, then leans in and says: \"And they just fix it and carry on. Babe, that's not a fix. That's a cry for help.\" Tiny spores puff around him. Static camera, soft shower drips and steam ambience, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {
+   "id": "clip_d",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-02-switchboard-v2/scene_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated sitcom scene, same hallway. The stressed switchboard character catches his breath and says in a frazzled, breathless Australian male voice, lip-synced: \"Fuses stop fires. They don't stop shocks. That's a safety switch's job.\" Suddenly bright van headlights sweep across the hallway wall and there is a loud knock at the front door. He freezes, eyes wide, and whispers: \"Wait... is that a licensed sparky?\" He gulps. Camera slowly pushes in on his face, tense pause, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {"id": "clip_a_words", "type": "transcribe", "media": "_studio/veo/out/confessions-02-switchboard-v2/clip_a.mp4"},
+  {"id": "clip_b_words", "type": "transcribe", "media": "_studio/veo/out/confessions-02-switchboard-v2/clip_b.mp4"},
+  {"id": "clip_c_words", "type": "transcribe", "media": "_studio/veo/out/confessions-02-switchboard-v2/clip_c.mp4"},
+  {"id": "clip_d_words", "type": "transcribe", "media": "_studio/veo/out/confessions-02-switchboard-v2/clip_d.mp4"}
+ ]
+}
