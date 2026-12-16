@@ -1,0 +1,27 @@
+[
+  {
+    "start": 0.6,
+    "end": 1.8,
+    "text": "Fuses stop fires."
+  },
+  {
+    "start": 1.8,
+    "end": 3.2,
+    "text": "They don't stop shocks."
+  },
+  {
+    "start": 3.2,
+    "end": 5.5,
+    "text": "That's a safety switch's job."
+  },
+  {
+    "start": 5.7,
+    "end": 6.5,
+    "text": "Wait,"
+  },
+  {
+    "start": 6.5,
+    "end": 8.6,
+    "text": "is that a licensed sparky?"
+  }
+]

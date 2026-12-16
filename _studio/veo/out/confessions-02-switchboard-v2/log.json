@@ -1,0 +1,42 @@
+[
+ {
+  "id": "scene_frame",
+  "ok": true
+ },
+ {
+  "id": "clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_c",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_d",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_a_words",
+  "ok": true
+ },
+ {
+  "id": "clip_b_words",
+  "ok": true
+ },
+ {
+  "id": "clip_c_words",
+  "ok": true
+ },
+ {
+  "id": "clip_d_words",
+  "ok": true
+ }
+]
