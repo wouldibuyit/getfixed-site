@@ -1,90 +1,109 @@
-"""3-second title sequence for The Real House Breaks of Sydney.
-usage: python3 intro.py out.mp4 "Barry the Switchboard=../veo/out/confessions-02-switchboard/switchboard_sheet.png" "Grant the Grout=..." ...
-Cast cards pop in one after another (the episode's housewives, star first), then the title lands with a sparkle sting."""
-import sys, os, math, random, subprocess, tempfile
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+"""3-second title sequence for The Real House Breaks of Sydney: the "Bondi Neon" logo (chosen by Jayden, 16 Dec 2026).
+A neon sign on a dark brick wall buzzes on tube by tube; the A in BREAKS sputters, sparks and dies (the house break);
+then this episode's housewives pop in under it with their names.
+usage: python3 intro.py out.mp4 "Barry the Switchboard=<sheet.png>" "Grant the Grout=<sheet.png>" ...   (star first)
+Also: python3 intro.py --still logo.png   renders the finished logo alone (for the end card / profile)."""
+import sys, os, base64, html, subprocess, tempfile
+from playwright.sync_api import sync_playwright
 
-OUT = sys.argv[1]
-CAST = [a.split('=', 1) for a in sys.argv[2:]]
-FD = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'fonts')) + '/'
-F = lambda w, s: ImageFont.truetype(FD + f'Archivo-{w}.ttf', s)
-W, H, FPS, SEC = 720, 1280, 24, 3.0
-N = int(FPS * SEC)
-GOLD = (255, 210, 63); NAVY = (14, 22, 96); PINK = (255, 92, 168)
-random.seed(7)
-SPARK = [(random.uniform(0, W), random.uniform(0, H), random.uniform(0, 6.28), random.uniform(2, 5)) for _ in range(70)]
+HERE = os.path.dirname(os.path.abspath(__file__))
+FD = os.path.join(HERE, '..', 'fonts')
+def b64(p): return base64.b64encode(open(p, 'rb').read()).decode()
+FPS, SEC = 24, 3.0
 
-def card(path, size):
-    im = Image.open(path).convert('RGB')
-    w, h = im.size
-    side = int(w * 0.92)
-    top = int(h * 0.5 - side * 0.52)
-    im = im.crop(((w - side) // 2, top, (w + side) // 2, top + side)).resize((size, size), Image.LANCZOS)
-    mask = Image.new('L', (size, size), 0); ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
-    ring = Image.new('RGBA', (size + 16, size + 16), (0, 0, 0, 0))
-    ImageDraw.Draw(ring).ellipse((0, 0, size + 15, size + 15), fill=GOLD)
-    ring.paste(im, (8, 8), mask)
-    return ring
+def page(cast, still=False):
+    cards = ''
+    n = max(1, len(cast)); size = 230 if n <= 2 else 180
+    for k, (name, img) in enumerate(cast):
+        first, _, rest = name.partition(' the ')
+        cards += (f'<div class="card" data-k="{k}"><div class="pic" style="width:{size}px;height:{size}px;'
+                  f'background-image:url(data:image/png;base64,{b64(img)})"></div>'
+                  f'<div class="nm">{html.escape(first)}</div><div class="rl">the {html.escape(rest)}</div></div>')
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:Mon;src:url(data:font/woff2;base64,{b64(FD+'/Monoton.woff2')})}}
+@font-face{{font-family:Yt;src:url(data:font/woff2;base64,{b64(FD+'/Yellowtail.woff2')})}}
+@font-face{{font-family:A;src:url(data:font/woff2;base64,{b64(FD+'/Archivo-wdth.woff2')});font-weight:100 900;font-stretch:62% 125%}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:720px;height:1280px;overflow:hidden;position:relative;
+ background:repeating-linear-gradient(0deg,#1c1418 0 54px,#120c10 54px 58px),#1c1418}}
+body::before{{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 112px,#0c080a 112px 116px);opacity:.55}}
+body::after{{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 34%,rgba(25,227,208,var(--glow,0)) 0%,transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.65) 100%)}}
+.logo{{position:absolute;top:{'330' if still else '170'}px;left:0;right:0;text-align:center;padding:{'40px 0 50px' if still else '0'}}}
+.l{{position:relative;display:block}}
+.dim,.lit{{display:block}}
+.lit{{position:absolute;inset:0}}
+.the{{font:104px/1 Yt;transform:rotate(-6deg);margin-bottom:-6px}}
+.the .dim{{color:#4a3341}} .the .lit{{color:#ffd1ec;text-shadow:0 0 6px #fff,0 0 18px #ff3ea5,0 0 40px #ff3ea5,0 0 80px #ff3ea5}}
+.hb{{font:118px/1.08 Mon}}
+.hb .dim{{color:#2c3b3a}} .hb .lit{{color:#c9fff8;text-shadow:0 0 6px #fff,0 0 20px #19e3d0,0 0 46px #19e3d0,0 0 90px #19e3d0}}
+.hb .lit span{{transition:none}}
+.syd{{font:84px/1 Yt;margin-top:4px}}
+.syd .dim{{color:#4a3341}} .syd .lit{{color:#ffd1ec;text-shadow:0 0 6px #fff,0 0 18px #ff3ea5,0 0 40px #ff3ea5}}
+.spark{{position:absolute;color:#fff6a0;text-shadow:0 0 18px #ffe600,0 0 40px #ffb300;opacity:0}}
+.cast{{position:absolute;top:760px;left:0;right:0;display:flex;justify-content:center;gap:44px}}
+.card{{text-align:center;transform:scale(0);opacity:0}}
+.pic{{border-radius:50%;background-size:122%;background-position:50% 52%;margin:0 auto;
+ box-shadow:0 0 0 5px #ffd1ec,0 0 22px 6px #ff3ea5,0 0 60px 10px rgba(255,62,165,.5)}}
+.nm{{margin-top:22px;font:104px/1 Yt;font-size:58px;color:#ffd1ec;text-shadow:0 0 6px #fff,0 0 18px #ff3ea5}}
+.rl{{font:800 20px/1 A;letter-spacing:.2em;text-transform:uppercase;color:#c9fff8;text-shadow:0 0 10px #19e3d0;margin-top:4px}}
+.prod{{position:absolute;bottom:110px;left:0;right:0;text-align:center;font:600 22px A;letter-spacing:.18em;color:#bfb3c4;opacity:0}}
+{'body{background:transparent!important}body::before,body::after{display:none}' if still else ''}
+</style></head><body>
+<div class="logo">
+ <div class="l the"><span class="dim">The Real</span><span class="lit" id="the">The Real</span></div>
+ <div class="l hb"><span class="dim">HOUSE<br>BREAKS</span><span class="lit"><span id="house">HOUSE</span><br><span id="bre">BRE</span><span id="a">A</span><span id="ks">KS</span></span></div>
+ <div class="l syd"><span class="dim">of Sydney</span><span class="lit" id="syd">of Sydney</span></div>
+ <div class="spark" id="s1" style="left:372px;top:236px;font-size:62px">✦</div>
+ <div class="spark" id="s2" style="left:436px;top:206px;font-size:34px">✦</div>
+ <div class="spark" id="s3" style="left:336px;top:290px;font-size:26px">✦</div>
+</div>
+<div class="cast">{cards}</div>
+<div class="prod" id="prod">a Get Fixed production</div>
+<script>
+// flicker-on: dark until t0, then a stutter, then steady
+function on(t,t0){{ if(t<t0) return 0; const d=t-t0; const pat=[1,0,.9,0,.35,1,.2,1]; const i=Math.floor(d/0.04); return i<pat.length?pat[i]:1; }}
+// the A: comes on with BREAKS, then sputters and dies at 1.35 s
+function aBright(t){{ const b=on(t,0.55); if(t<1.35) return b; const d=t-1.35; const pat=[0,1,.1,.8,0,.5,0,.25,0]; const i=Math.floor(d/0.05); return i<pat.length?pat[i]:0; }}
+function pop(x){{ x=Math.max(0,Math.min(1,x)); return x<1? 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2) : 1; }}
+window.setT=function(t){{
+  const set=(id,v)=>document.getElementById(id).style.opacity=v;
+  set('the',on(t,0.05)); set('house',on(t,0.35)); set('bre',on(t,0.55)); set('ks',on(t,0.55)); set('a',aBright(t)); set('syd',on(t,0.85));
+  document.body.style.setProperty('--glow',(0.10*on(t,0.35)).toFixed(3));
+  const sp=(t>1.35&&t<1.9)?Math.max(0,1-(t-1.35)/0.55):0;
+  ['s1','s2','s3'].forEach((s,i)=>{{const e=document.getElementById(s); e.style.opacity=sp*(i==0?1:(Math.sin(t*40+i)>0?1:.3)); e.style.transform=`translate(${{(i-1)*30*(1-sp)}}px,${{-40*(1-sp)}}px) scale(${{0.6+0.6*sp}})`;}});
+  document.querySelectorAll('.card').forEach(c=>{{const k=+c.dataset.k; const s=pop((t-1.25-k*0.22)/0.4); c.style.transform=`scale(${{s}})`; c.style.opacity=s>0?1:0;}});
+  set('prod',Math.max(0,Math.min(1,(t-1.9)/0.3)));
+}};
+</script></body></html>'''
 
-def ease(t): t = max(0, min(1, t)); return 1 - (1 - t) ** 3
-def pop(t):  # overshoot
-    t = max(0, min(1, t)); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2 if t < 1 else 1
+def render_still(out_png):
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 720, 'height': 1280})
+        pg.set_content(page([], still=True)); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
+        pg.evaluate('setT(2.5)'); pg.evaluate("document.querySelector('.prod').style.display='none'")
+        pg.locator('.logo').screenshot(path=out_png, omit_background=True); b.close()
 
-n = max(1, len(CAST)); size = 300 if n <= 2 else 230
-cards = [card(p, size) for _, p in CAST]
-bg = Image.new('RGB', (W, H), NAVY); d = ImageDraw.Draw(bg)
-for y in range(H):  # navy to deep magenta glow
-    k = y / H; d.line((0, y, W, y), fill=(int(14 + 70 * k), int(22 + 4 * k), int(96 + 20 * k)))
-glow = Image.new('L', (W, H), 0); ImageDraw.Draw(glow).ellipse((W / 2 - 420, 300, W / 2 + 420, 1100), fill=120)
-bg = Image.composite(Image.new('RGB', (W, H), (110, 40, 140)), bg, glow.filter(ImageFilter.GaussianBlur(120)))
+def render(out, cast):
+    tmp = tempfile.mkdtemp(); n = int(FPS * SEC)
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 720, 'height': 1280})
+        pg.set_content(page(cast)); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
+        for i in range(n):
+            pg.evaluate(f'setT({i / FPS})'); pg.screenshot(path=f'{tmp}/f{i:03d}.png')
+        b.close()
+    # sound: neon hum + a zap on each tube, the A's death crackle, then a sparkly sting as the cast lands
+    def zap(t0, d=0.16, a=0.35): return f"{a}*(random(0)*2-1)*exp(-30*(t-{t0}))*between(t,{t0},{t0 + d})"
+    hum = "0.05*sin(2*PI*100*t)*between(t,0.05,3)+0.03*sin(2*PI*200*t)*between(t,0.35,3)"
+    zaps = '+'.join(zap(x) for x in (0.05, 0.35, 0.55, 0.85)) + '+' + '+'.join(zap(1.35 + 0.05 * i, 0.05, 0.5) for i in range(0, 8, 2))
+    sting = ("0.18*sin(2*PI*1046.5*t)*exp(-2*(t-1.3))*between(t,1.3,3)+0.15*sin(2*PI*1318.5*t)*exp(-2*(t-1.52))*between(t,1.52,3)"
+             "+0.15*sin(2*PI*1568*t)*exp(-1.6*(t-1.74))*between(t,1.74,3)")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/f%03d.png',
+                    '-f', 'lavfi', '-i', f"aevalsrc='{hum}+{zaps}+{sting}':s=48000:d={SEC}",
+                    '-filter_complex', '[1:a]aformat=channel_layouts=stereo,afade=t=out:st=2.6:d=0.4[a]',
+                    '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+                    '-r', str(FPS), '-c:a', 'aac', '-ar', '48000', '-t', str(SEC), out], check=True)
+    print('ok', out)
 
-tmp = tempfile.mkdtemp()
-for i in range(N):
-    t = i / FPS
-    fr = bg.copy().convert('RGBA'); d = ImageDraw.Draw(fr)
-    for (x, y, ph, r) in SPARK:  # twinkles
-        a = (math.sin(t * 6 + ph) + 1) / 2
-        rr = r * a
-        if rr > 0.6:
-            d.line((x - rr * 3, y, x + rr * 3, y), fill=(255, 240, 200, int(220 * a)), width=2)
-            d.line((x, y - rr * 3, x, y + rr * 3), fill=(255, 240, 200, int(220 * a)), width=2)
-    # cast cards pop in from 0.0 s, 0.25 s apart; row centred around y=520
-    gap = 30; total = n * (size + 16) + (n - 1) * gap; x0 = (W - total) / 2
-    for k, (cimg, (name, _)) in enumerate(zip(cards, CAST)):
-        s = pop((t - k * 0.25) / 0.45)
-        if s <= 0.01: continue
-        cs = cimg.resize((max(1, int(cimg.width * s)), max(1, int(cimg.height * s))), Image.LANCZOS)
-        cx = x0 + k * (size + 16 + gap) + (size + 16) / 2; cy = 800
-        fr.alpha_composite(cs, (int(cx - cs.width / 2), int(cy - cs.height / 2)))
-        if s > 0.9:
-            nf = F(900, 26 if n <= 2 else 22)
-            parts = name.upper().split(' THE ')
-            d.text((cx, cy + size / 2 + 34), parts[0], font=nf, fill='white', anchor='mm')
-            if len(parts) > 1: d.text((cx, cy + size / 2 + 64), 'THE ' + parts[1], font=F(700, 20), fill=GOLD, anchor='mm')
-    # title slams in at 0.9 s
-    ts = ease((t - 0.9) / 0.35)
-    if ts > 0:
-        sc = 1.6 - 0.6 * ts; al = int(255 * ts)
-        for txt, fsz, y, col in [('THE REAL', 52, 330, 'white'), ('HOUSE BREAKS', 80, 415, GOLD), ('OF SYDNEY', 52, 500, 'white')]:
-            while F(900, fsz).getlength(txt) > 640: fsz -= 2
-            f = F(900, max(8, int(fsz * sc)))
-            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
-            ld.text((W / 2, y), txt, font=f, fill=col if isinstance(col, tuple) else (255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=NAVY)
-            a = lay.split()[3].point(lambda v: v * al // 255); lay.putalpha(a); fr.alpha_composite(lay)
-    # bottom tag
-    if t > 1.5:
-        d.text((W / 2, 1150), 'a Get Fixed production', font=F(500, 24), fill=(220, 210, 245), anchor='mm')
-    fr.convert('RGB').save(f'{tmp}/f{i:03d}.png')
-
-# sting: sparkly rising arpeggio + shimmer, synthesised (no licensed music)
-expr = ("0.22*sin(2*PI*523.25*t)*exp(-6*mod(t,0.12))*between(t,0,0.36)"
-        "+0.22*sin(2*PI*659.25*t)*exp(-6*mod(t-0.12,0.12))*between(t,0.12,0.48)"
-        "+0.22*sin(2*PI*783.99*t)*exp(-5*(t-0.24))*between(t,0.24,0.9)"
-        "+0.18*(sin(2*PI*1046.5*t)+sin(2*PI*1318.5*t)+sin(2*PI*1568*t))*exp(-1.6*(t-0.9))*between(t,0.9,3)"
-        "+0.04*sin(2*PI*2093*t)*sin(2*PI*9*t)*exp(-1.2*(t-0.9))*between(t,0.9,3)")
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{tmp}/f%03d.png',
-                '-f', 'lavfi', '-i', f"aevalsrc='{expr}':s=48000:d={SEC}",
-                '-filter_complex', '[1:a]aformat=channel_layouts=stereo,afade=t=out:st=2.6:d=0.4[a]',
-                '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
-                '-r', str(FPS), '-c:a', 'aac', '-ar', '48000', '-t', str(SEC), OUT], check=True)
-print('ok', OUT)
+if __name__ == '__main__':
+    if sys.argv[1] == '--still': render_still(sys.argv[2])
+    else: render(sys.argv[1], [a.split('=', 1) for a in sys.argv[2:]])

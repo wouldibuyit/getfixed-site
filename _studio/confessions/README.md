@@ -52,13 +52,19 @@ a bleeped word, a fake-sweet "I love her, but…".
 1. **Clip A, cold open (about 7 s):** the fight is already on. Shock-hook line in the first second, ends by
    dragging in another housewife by name. Strip for 3 s: "THE REAL HOUSE BREAKS OF SYDNEY" + "<NAME THE THING>, <age>".
 2. **Title sequence (3 s, Jayden 16 Dec 2026):** right after the cold open, like the TV show, while the question
-   hangs. Made by `intro.py` with this episode's housewives (star first): sparkle backdrop, cast portraits pop in
-   with their names, "THE REAL HOUSE BREAKS OF SYDNEY" slams in, synthesised sting (no licensed music).
+   hangs. Made by `intro.py` with this episode's housewives (star first). The show logo is **Bondi Neon** (Jayden's pick,
+   16 Dec 2026): a neon sign on a dark brick wall, pink script "The Real" / "of Sydney", teal "HOUSE BREAKS"; the tubes
+   buzz on one by one, then the A in BREAKS sputters, sparks and dies (the house break). Cast portraits pop in with
+   neon names; neon hum, zaps and a sting are synthesised (no licensed music). The finished logo still is
+   `neon-logo.png` (`intro.py --still`), used on the end card and anywhere else the show needs a logo.
 3. **Clip B, the comeback (about 9 s):** the other housewife fires back, in their confessional or their spot in
    the house. The real fact usually lands here, as a burn. Name strip via `@LABEL`.
 4. **Clip C, the blow-up (about 8 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
    door, headlights, a new housewife arriving, a whisper from inside the walls).
-5. **End card (2.4 s):** "Need it fixed? GET FIXED getfixed.com.au" + "NEXT WEEK / <next> / has something to say…".
+5. **End card (2.4 s, `endcard.py`):** top half on the neon brick wall: "NEXT WEEK ON" + the neon logo + the next
+   housewife's portrait (set NEXT_IMG to her sheet; a "?" mystery portrait if she isn't designed yet) and name. Bottom half
+   in Get Fixed branding: Drip waving, "Need it fixed?", the real GET FIXED wordmark (site font), "Find it. Snap it. Get fixed.",
+   getfixed.com.au. Nothing in the bottom 200 px (app buttons cover it).
 6. Captions burned in, timed from each clip's transcript. Trim dead air at the start and end of each clip
    (`clip=start-end`) and check the total is 30 s or less (ffprobe) before posting.
 
