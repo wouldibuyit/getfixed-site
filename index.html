@@ -954,9 +954,9 @@ function card(p, i) {
   const el = node('ct' + (nb ? ' nb' : i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
     <span class="rank" aria-label="${nb ? 'New and local' : 'Number ' + (i + 1)}">${nb ? 'NEW' : i + 1}</span>
     <p class="place">${nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
-    <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? '<span class="tg">STILL BEING CHECKED</span>' : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
+    <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
+    ${p.caution ? `<p class="cau">${esc(p.caution)}${/^Licence/.test(p.caution) ? ' <a href="https://verify.licence.nsw.gov.au/" target="_blank" rel="noopener">Check a licence ↗</a>' : ''}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-where="${nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
     <details class="more"${i === 0 ? ' open' : ''}><summary>See score and reviews</summary>
@@ -977,7 +977,7 @@ function sidePanel(r) {
   <div class="sa sa1"><small>The problem</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
   ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
   <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
-  ${(r.picks || []).filter((p) => !p.newcomer).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : 'Still being checked')}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${i + 1}" data-where="side">Call</a>` : ''}</div>`).join('')}
+  ${(r.picks || []).filter((p) => !p.newcomer).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : (/^Licence/.test(p.caution || '') ? 'Licence not yet checked' : 'Still being checked'))}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${i + 1}" data-where="side">Call</a>` : ''}</div>`).join('')}
   <p class="fine2">We checked ${r.checked} local ${esc(tradePlural(j))}. ${r.passed} passed our ${noLic(j) ? 'business' : 'licence'} and record checks. Nobody pays to be recommended. Ratings from Google.</p>`;
 }
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -1125,7 +1125,8 @@ async function showPicks(r, lead, nl) {
       await say(`<b>Also worth a look:</b> a newer local business. Fewer reviews so far, but they passed every check, and everyone starts somewhere.`);
       const c2 = node('cards'); c2.appendChild(card(nbp, 3)); await show2(c2); loadSummaries(c2); enableQuotes(c2);
     }
-    if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
+    if (r.picks.some((p) => !p.confirmed && /^Licence/.test(p.caution || ''))) await say("The ones marked “licence not yet checked” are highly rated locals, but I haven't been able to check their licence with NSW Fair Trading yet. Ask for their licence number and check it before any work starts.");
+    else if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
   }
   if (r.picks.length) add(sendBox(r.picks.filter((p) => p.confirmed && p.id).slice(0, 3)));
   add(node('fine', 'Nobody pays to be recommended. Ratings from Google.'));
