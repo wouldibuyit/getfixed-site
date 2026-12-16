@@ -1,7 +1,11 @@
 import json, subprocess, sys, os
-# usage: python3 assemble.py <episode-id> "<NAME LABEL, e.g. THE SHOWER GROUT, 34>" "<next character, e.g. The Switchboard>" <out.mp4> clip_a=8.0 clip_b=9.6
+# usage: python3 assemble.py <episode-id> "<NAME LABEL, e.g. THE SHOWER GROUT, 34>" "<next character, e.g. The Switchboard>" <out.mp4> clip_a=8.0 clip_b=9.6 ["clip_c=9.8@THE SHOWER GROUT, 34" ...]
+# Any number of clips, in order. "=<cut seconds>", optionally "@<name label>" to show a name strip when another housemate appears.
+# The first clip always gets the HOUSE CONFESSIONS + main LABEL strip. Ends with the "Need it fixed? Get Fixed" card + next-week tease.
 EP, LABEL, NEXT, OUT = sys.argv[1:5]
-CUTS=[(a.split('=')[0], float(a.split('=')[1])) for a in sys.argv[5:]] or [('clip_a',8.0),('clip_b',9.6)]
+def parse(a):
+    c,rest=a.split('=',1); cut,_,lab=rest.partition('@'); return (c,float(cut),lab)
+CUTS=[parse(a) for a in sys.argv[5:]] or [('clip_a',8.0,''),('clip_b',9.6,'')]
 os.makedirs('/tmp/hc_'+EP, exist_ok=True); os.chdir('/tmp/hc_'+EP)
 from PIL import Image, ImageDraw, ImageFont
 
@@ -24,24 +28,27 @@ def cap(text,path):
     for l in lines:
         d.text((W/2,y),l,font=f,fill='white',anchor='ma',stroke_width=6,stroke_fill='black'); y+=56
     im.save(path)
-def lower(path):
+def lower(path,label=None):
+    label=label or LABEL
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     d.rectangle((0,120,470,176),fill=YEL); d.text((24,148),'HOUSE CONFESSIONS',font=F(900,32),fill=NAVY,anchor='lm')
-    lw=int(d.textlength(LABEL,font=F(700,24)))+48; d.rectangle((0,176,max(400,lw),220),fill=(0,0,0,200)); d.text((24,198),LABEL,font=F(700,24),fill='white',anchor='lm')
+    lw=int(d.textlength(label,font=F(700,24)))+48; d.rectangle((0,176,max(400,lw),220),fill=(0,0,0,200)); d.text((24,198),label,font=F(700,24),fill='white',anchor='lm')
     im.save(path)
 def end(path):
     im=Image.new('RGB',(W,H),NAVY); d=ImageDraw.Draw(im)
-    d.text((W/2,440),'NEXT WEEK',font=F(900,40),fill=YEL,anchor='mm')
-    sz=64
+    d.text((W/2,420),'Need it fixed?',font=F(900,64),fill='white',anchor='mm')
+    d.rectangle((W/2-230,480,W/2+230,580),fill=YEL)
+    d.text((W/2,530),'GET FIXED',font=F(900,64),fill=NAVY,anchor='mm')
+    d.text((W/2,630),'getfixed.com.au',font=F(700,36),fill='white',anchor='mm')
+    d.text((W/2,980),'NEXT WEEK IN THE HOUSE',font=F(900,30),fill=YEL,anchor='mm')
+    sz=48
     while d.textlength(NEXT,font=F(900,sz))>660: sz-=4
-    d.text((W/2,530),NEXT,font=F(900,sz),fill='white',anchor='mm')
-    d.text((W/2,605),'has something to say…',font=F(700,40),fill='white',anchor='mm')
-    d.text((W/2,1080),'GET FIXED',font=F(900,40),fill='white',anchor='mm')
-    d.text((W/2,1130),'Follow for more house drama',font=F(500,26),fill=(197,202,245),anchor='mm')
+    d.text((W/2,1040),NEXT,font=F(900,sz),fill='white',anchor='mm')
+    d.text((W/2,1095),'has something to say…',font=F(500,28),fill=(197,202,245),anchor='mm')
     im.save(path)
 lower('lower.png'); end('end.png')
 segs=[]
-for c,cut in CUTS:
+for c,cut,lab in CUTS:
     words=json.load(open(D+c+'_words.json')); ov=[]
     for i,w in enumerate(words):
         p=f'{c}_{i}.png'; cap(w['text'],p)
@@ -50,6 +57,7 @@ for c,cut in CUTS:
         else: e=min(e+0.6,cut)
         ov.append((p,s,e))
     if c==CUTS[0][0]: ov.insert(0,('lower.png',0,3.2))
+    elif lab: lower(f'lower_{c}.png',lab); ov.insert(0,(f'lower_{c}.png',0,2.6))
     inputs=['-i',D+c+'.mp4']; fc=''; last='[0:v]'
     for k,(p,s,e) in enumerate(ov):
         inputs+=['-i',p]; nxt=f'[v{k}]'; fc+=f"{last}[{k+1}:v]overlay=0:0:enable='between(t,{s:.2f},{e-0.05:.2f})'{nxt};"; last=nxt
@@ -57,7 +65,7 @@ for c,cut in CUTS:
     out=f'seg_{c}.mp4'
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-t',str(cut),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
     segs.append(out)
-subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t','2.8','-i','end.png','-f','lavfi','-t','2.8','-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t','3.5','-i','end.png','-f','lavfi','-t','3.5','-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
 segs.append('seg_end.mp4')
 open('list.txt','w').write(''.join(f"file '{s}'\n" for s in segs))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','list.txt','-c','copy',OUT],check=True)
