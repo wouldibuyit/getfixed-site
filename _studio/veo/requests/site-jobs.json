@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": "job_drain",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A plumber clearing a blocked outdoor stormwater drain grate beside a brick house with a drain snake; a little water swirling away. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_tap",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A plumber tightening a dripping chrome kitchen mixer tap with a shifting spanner; a single water droplet falling from the spout. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_hotwater",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A plumber checking the valve on a white hot water system unit mounted on an exterior brick wall. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_roof",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A roofer on a terracotta tiled roof lifting and replacing one cracked roof tile, blue sky behind. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_power",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "An electrician testing a modern white household switchboard with safety switches using a multimeter probe. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_mould",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A specialist cleaning black mould from grout in a white tiled shower with a brush and spray bottle. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_lock",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A locksmith fitting a new deadbolt lock on a painted timber front door, keys in hand. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  },
+  {
+   "id": "job_pests",
+   "type": "image",
+   "aspect": "4:3",
+   "prompt": "A pest controller spraying along the skirting board of a light timber-floored living room with a hand sprayer. Realistic professional photograph, close-up, shallow depth of field, natural daylight, in a typical Sydney Australian home. The tradesperson wears a plain navy blue work shirt and black work gloves; only hands and forearms visible, no face. Clean, bright, trustworthy, editorial look like a premium service website. No text, no logos, no brand names, no watermarks."
+  }
+ ]
+}
