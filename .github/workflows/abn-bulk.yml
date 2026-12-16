@@ -1,0 +1,11 @@
+name: ABN bulk extract (manual)
+on: workflow_dispatch
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _studio/abn/extract.py
+      - uses: actions/upload-artifact@v4
+        with: { name: abn-sydney, path: abn_sydney.tsv.gz, retention-days: 7 }
