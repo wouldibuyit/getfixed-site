@@ -1050,7 +1050,7 @@ function applyRerank(cardsEl, note, r, d, j, sub) {
 }
 function an(w) { const plain = w.replace(/<[^>]+>/g, ''); return (/^[aeiou]/i.test(plain) ? 'an ' : 'a ') + w; }
 // What all of a tradie's Google reviews say, read by Gemini from Google Maps. Loads after the cards so nothing waits on it.
-const SUM_ROWS = [['price', 'Price'], ['reliability', 'Turning up'], ['quality', 'The work'], ['communication', 'Explaining things'], ['complaints', 'Repeat complaints']];
+const SUM_ROWS = [['job', 'This job'], ['price', 'Price'], ['reliability', 'Turning up'], ['quality', 'The work'], ['communication', 'Explaining things'], ['complaints', 'Repeat complaints']];
 function gsumRows(r) {
   return SUM_ROWS.filter(([k]) => r.summary[k] && !/^not mentioned/i.test(r.summary[k]))
     .map(([k, label]) => `<li class="${k === 'complaints' && !/^none/i.test(r.summary[k]) ? 'neg' : ''}"><b>${label}</b><span>${esc(r.summary[k])}</span></li>`).join('');
