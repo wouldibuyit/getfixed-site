@@ -38,5 +38,14 @@
  {
   "id": "clip_d_words",
   "ok": true
+ },
+ {
+  "id": "clip_a2",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_a2_words",
+  "ok": true
  }
 ]
