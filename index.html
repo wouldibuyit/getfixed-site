@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#1F2FC9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;100,800;125,800;125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,400;0,100,500;0,100,700;0,100,800;0,125,800;0,125,900;1,100,800;1,100,900;1,125,900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#1F2FC9;--navy:#0E1660;--yel:#FFD23F;--ink:#0E1660;--bg:#FFFFFF;--soft:#EEF0FD;--line:#D9DCF5;--muted:#4A5190;--red:#B3261E;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.wide{font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;margin:0}
+h1,h2,h3,.wide{font-stretch:125%;font-weight:900;font-style:italic;letter-spacing:-.035em;line-height:.95;margin:0}
 p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -65,6 +65,95 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .qs .done{text-align:center;padding:10px 0}
 .qs .done .tick{width:76px;height:76px;margin:6px auto 12px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--navy)}
 .qs .done .call{display:block;margin-top:14px;background:#1c6b33;color:#fff;border-radius:16px;padding:16px;font-weight:900;text-decoration:none;font-size:17px}
+.subwrap{position:relative}
+.sublist{position:absolute;left:0;right:0;z-index:20;list-style:none;margin:6px 0 0;padding:6px;background:#fff;border:2px solid var(--navy);border-radius:16px;box-shadow:0 8px 0 rgba(14,22,96,.15);max-height:300px;overflow:auto}
+.sublist li{padding:12px 12px;border-radius:10px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sublist li:hover,.sublist li.on{background:var(--soft)}
+.sublist li small{font-size:12px;font-weight:800;color:var(--muted);background:#F1F1F6;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.sublist li.none{color:var(--muted);cursor:default}
+.subnote{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.top .newjob2{background:var(--yel);color:var(--navy)}
+.top .newjob2:hover{background:var(--yel)}
+.rerank.done{font-size:14px}
+/* new look */
+.hero{position:relative;overflow:hidden}
+.hero .hl{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;margin-bottom:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 4px rgba(255,210,63,.3);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,210,63,0)}}
+.hero h1{font-size:clamp(42px,11vw,72px);line-height:.92;padding-right:84px}
+.hero .sub{font-size:18px;margin-top:14px;max-width:34ch}
+.trust{margin-top:14px;font-size:14px;font-weight:700;color:#E4E7FF}.trust b{color:var(--yel);letter-spacing:2px;margin-right:6px}
+.drip{position:absolute;right:-6px;top:34px;width:96px;height:auto;transform:rotate(8deg);animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 0 rgba(14,22,96,.25))}
+@media(min-width:900px){.hero .hl{padding-top:40px}.drip{width:120px;right:30px;top:-24px}.hero h1{padding-right:0}}
+@keyframes bob{50%{transform:rotate(4deg) translateY(-8px)}}
+.ask{border-radius:24px;box-shadow:0 10px 0 rgba(14,22,96,.25)}
+.tick{background:var(--yel);color:var(--navy);overflow:hidden;white-space:nowrap;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.tick div{display:inline-block;padding:12px 0;animation:tick 24s linear infinite}
+.tick span{font-weight:900;font-style:italic;font-stretch:115%;font-size:17px;margin:0 18px}
+.tick span::after{content:"✦";margin-left:36px;font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+.sec{padding:44px 0 8px}
+.sec h2{font-size:clamp(34px,9vw,54px);color:var(--navy)}
+.sec h2 em,.ready h2 em{color:var(--blue);font-style:italic}
+.kick{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--blue);margin-bottom:8px}
+.lede{font-size:17px;color:var(--muted);margin-top:10px;max-width:46ch}
+.jcards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 16px;margin:0 -20px;scrollbar-width:none;scroll-padding:0 20px}
+.jcards::-webkit-scrollbar{display:none}
+@media(min-width:900px){.jcards{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:22px 0 8px}}
+.jcard{scroll-snap-align:start;text-align:left;border:3px solid var(--navy);border-radius:22px;background:#fff;padding:16px;display:grid;gap:4px;align-content:start;box-shadow:0 6px 0 var(--navy);cursor:pointer;color:var(--navy);transition:transform .1s}
+.jcard:active{transform:translateY(4px);box-shadow:0 2px 0 var(--navy)}
+.jcard .ji{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:10px}
+.jcard svg{width:40px;height:40px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.jcard svg .fill{fill:var(--navy);stroke:none}
+.jcard.t1 .ji{background:var(--yel)}.jcard.t2 .ji{background:#C9D0FF}.jcard.t3 .ji{background:#FFD9C2}.jcard.t4 .ji{background:#C8F0D6}
+.jcard > b{font-size:20px;font-weight:900;font-style:italic;font-stretch:115%;line-height:1.05}
+.jcard .jt{font-size:14px;color:var(--muted);font-weight:700}
+.jcard .jp{font-size:15px;margin-top:6px}.jcard .jp b{font-size:15px}
+.jcard .jgo{margin-top:10px;font-weight:900;color:var(--blue);font-size:15px}
+.est{background:var(--blue);color:#fff;border-radius:28px;padding:22px;box-shadow:0 10px 0 var(--navy)}
+.est h2,.sec .est h2{color:#fff}.est h2 em,.sec .est h2 em{color:var(--yel)}.est .lede{color:#DCE0FF}.est .k2{color:var(--yel)}
+.echips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.echips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:800;font-size:15px}
+.echips button.on{background:var(--yel);border-color:var(--yel);color:var(--navy)}
+.eout{background:#fff;color:var(--navy);border-radius:20px;padding:18px;text-align:center}
+.eout small{font-weight:800;color:var(--muted);font-size:14px}
+.eout > b{display:block;font-size:56px;font-weight:900;font-style:italic;font-stretch:115%;line-height:1.05;color:var(--blue)}
+.ebar{display:flex;align-items:center;gap:10px;margin:10px 0 6px;font-weight:800;font-size:14px}
+.ebar i{flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,#C8F0D6,var(--yel),#FFB4A8)}
+.eout p{font-size:15px;font-weight:700}
+.est .btn{margin-top:14px}
+.efine{font-size:13px;color:#DCE0FF;margin-top:10px;text-align:center}
+.three{background:var(--yel);border:3px solid var(--navy);border-radius:28px;padding:22px;box-shadow:0 10px 0 var(--navy)}
+.three .kick{color:var(--navy)}
+.three ol{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.three li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px;font-size:15px;line-height:1.35;color:var(--muted)}
+.three li b{display:block;color:var(--navy);font-size:17px}
+.three li span{width:40px;height:40px;flex:none;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;font-style:italic}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media(min-width:900px){.fs{grid-template-columns:repeat(4,1fr)}}
+.fs div{border:3px solid var(--navy);border-radius:20px;padding:14px;display:grid;gap:2px}
+.fs b{font-size:40px;font-weight:900;font-style:italic;color:var(--blue);line-height:1}
+.fs span{font-weight:900;font-size:17px}.fs small{color:var(--muted);font-size:13px;line-height:1.3}
+.fair .more{display:inline-block;margin-top:16px;font-weight:900;color:var(--blue)}
+.faq{display:grid;gap:10px;margin-top:20px;max-width:760px}
+.faq details{border:2px solid var(--line);border-radius:18px;background:#fff}
+.faq details[open]{border-color:var(--blue)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:900;font-size:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–";background:var(--yel)}
+.faq p{padding:0 18px 16px;color:var(--muted);font-size:16px}.faq p a{color:var(--blue);font-weight:800}
+.ready{background:var(--blue);color:#fff;text-align:center;padding:44px 0 110px;margin-top:44px}
+.ready img{width:120px;height:auto;animation:bob 3s ease-in-out infinite}
+.ready h2{font-size:clamp(40px,10vw,64px);margin-top:8px}.ready h2 em{color:var(--yel)}
+.ready p{margin:10px 0 18px;color:#DCE0FF;font-size:17px}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1.6fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:2px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.sbar.on{transform:none}
+.sbar .ghost{color:var(--navy);border-color:var(--navy)}
+@media(min-width:900px){.sbar{display:none}}
+.strip{display:none}
+.hero .sub{max-width:36ch;text-wrap:pretty}
+@media(min-width:900px){.hero .sub{max-width:44ch}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -82,7 +171,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#home">GET <span>FIXED</span></a>
-<nav><a class="opt" href="#how">How we pick</a><a href="/for-tradies/">For tradies</a></nav>
+<nav><a class="opt" href="#how">How we pick</a><a class="tnav" href="/for-tradies/">For tradies</a><a class="newjob2 hide" href="#home">New job</a></nav>
 </div></header>
 
 <main>
@@ -173,8 +262,11 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;max-width:1120px}
 </style>
 <div class="hero"><div class="wrap">
-<div><h1>Got an issue at home?<br><em>Get it fixed.</em></h1>
-<p class="sub"><b>We do the research, so you hire the best trade.</b><br>Every local trade goes through our Fix Score. Only the best 3 make it.</p></div>
+<div class="hl"><p class="pill"><i></i>Checking Sydney tradies this week</p>
+<h1>Something broken?<br><em>Get it fixed.</em></h1>
+<p class="sub">Snap it or say it. We'll tell you what it is, what it costs and the 3 best tradies.</p>
+<p class="trust"><b>★★★★★</b> Only the top 3 local tradies make it</p>
+<img class="drip" src="/img/drip.png" alt="" width="178" height="180"></div>
 <div class="last hide" id="lastJob"></div>
 <form class="ask" id="askForm" novalidate>
 <p class="q">What needs fixing?</p>
@@ -182,36 +274,64 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <div class="thumb hide" id="thumb"><img id="thumbImg" alt="Your photo"><span>Photo added</span><button type="button" id="rmPhoto">Remove</button></div>
 <p class="or">or</p>
 <div class="say"><textarea class="in" id="what" maxlength="500" rows="2" placeholder="Describe the problem, e.g. kitchen tap is leaking. Or tap the mic to say it." aria-label="Describe the problem, or tap the mic and say it"></textarea><button type="button" class="mic hide" id="mic" aria-label="Say what needs fixing" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><p class="micnote hide" id="micNote" role="status"></p>
-<div><label class="lbl" for="suburb">Your suburb</label>
-<select class="in" id="suburb"><option value="">Choose your suburb</option></select></div>
+<div class="subwrap"><label class="lbl" for="subIn">Your suburb</label>
+<input class="in" id="subIn" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Start typing, e.g. Bondi" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="subList">
+<ul class="sublist hide" id="subList" role="listbox"></ul>
+<select id="suburb" class="hide" aria-hidden="true" tabindex="-1"><option value="">Choose your suburb</option></select>
+<p class="subnote hide" id="subNote"></p></div>
 <p class="err hide" id="askErr" role="alert"></p>
 <button class="btn y full" id="askBtn" type="submit">Get it fixed</button>
 <p class="note">Free. No sign-up.</p>
 </form>
 </div></div>
 
-<div class="vs"><div class="wrap">
-<h2 class="vs-h">No searching. <span>No guessing.</span></h2>
-<p class="vs-sub">Most people spend <b>half an hour</b> searching, ringing around and reading reviews. We do it for you.</p>
-<div class="vs-grid">
-<div class="vs-col gf">
-<div class="vs-top"><p class="vs-tag">With Get Fixed</p><p class="vs-big">1 min</p></div>
-<ol class="vs-steps">
-<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><rect x="16" y="11" width="16" height="20" rx="2" class="fill"/><circle cx="24" cy="38" r="2"/></svg></span><div><b>Snap a photo</b>or say what's wrong</div></li>
-<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24L24 6h16v16L22 40z"/><circle cx="33" cy="15" r="3" class="fill"/></svg></span><div><b>Know the fair price</b>and what's actually wrong</div></li>
-<li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6l6 10-4 4c2 5 6 9 12 12l4-4 10 6-3 8c-16 0-31-15-31-31z"/></svg></span><div><b>Call a checked tradie</b>top 3, licences and reviews checked</div></li>
-</ol>
-</div>
+<div class="tick" aria-hidden="true"><div><span>Nobody pays to rank</span><span>Licences checked</span><span>Fair prices</span><span>Free to use</span><span>Top 3 in seconds</span><span>Nobody pays to rank</span><span>Licences checked</span><span>Fair prices</span><span>Free to use</span><span>Top 3 in seconds</span></div></div>
+<div class="sec"><div class="wrap">
+<p class="kick">COMMON JOBS</p>
+<h2>Pick a job. <em>We'll find who fixes it.</em></h2>
+<p class="lede">Tap one to see what it costs and the 3 best local tradies.</p>
+<div class="jcards"><button type="button" class="jcard t1" data-job="Blocked drain"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28v6a14 14 0 0 1-28 0z"/><path d="M18 34v8M30 34v8"/><circle cx="24" cy="20" r="3" class="fill"/></svg></span><b>Blocked drain</b><span class="jt">Plumber</span><span class="jp">Usually <b>$200–$750</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t2" data-job="Dripping tap"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h22a6 6 0 0 1 6 6v4"/><path d="M14 10h10M19 10v6"/><path d="M36 32c0 3-2 5-3 7-1-2-3-4-3-7a3 3 0 0 1 6 0z" class="fill"/></svg></span><b>Dripping tap</b><span class="jt">Plumber</span><span class="jp">Usually <b>$150–$350</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t3" data-job="No hot water"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="6" width="22" height="34" rx="8"/><path d="M20 22c0-4 4-5 4-9 2 3 5 5 5 9a4.5 4.5 0 0 1-9 0z" class="fill"/><path d="M19 40v4M29 40v4"/></svg></span><b>No hot water</b><span class="jt">Plumber or gasfitter</span><span class="jp">Usually <b>$170–$575</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t4" data-job="Roof leak when it rains"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24L24 8l20 16"/><path d="M10 20v20h28V20"/><path d="M30 28c0 3-2 5-3 7-1-2-3-4-3-7a3 3 0 0 1 6 0z" class="fill"/></svg></span><b>Roof leak when it rains</b><span class="jt">Roofer</span><span class="jp">Usually <b>$300–$1,250</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t1" data-job="Power keeps tripping"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 4L11 27h12l-3 17 17-24H25z" class="fill"/></svg></span><b>Power keeps tripping</b><span class="jt">Electrician</span><span class="jp">Usually <b>$150–$600</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t2" data-job="Mould in the bathroom"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="6"/><circle cx="18" cy="18" r="3" class="fill"/><circle cx="29" cy="26" r="4" class="fill"/><circle cx="19" cy="31" r="2.5" class="fill"/></svg></span><b>Mould in the bathroom</b><span class="jt">Mould specialist</span><span class="jp">Usually <b>$250–$1,500</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t3" data-job="Lock broken or lost keys"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="8"/><path d="M24 24h18M36 24v6M41 24v5"/><circle cx="16" cy="24" r="2.5" class="fill"/></svg></span><b>Lock broken or lost keys</b><span class="jt">Locksmith</span><span class="jp">Usually <b>$140–$400</b></span><span class="jgo">Find my top 3 →</span></button><button type="button" class="jcard t4" data-job="Cockroaches, ants or rodents"><span class="ji"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="9" ry="12" class="fill"/><path d="M24 15v-5M19 11l-3-4M29 11l3-4M15 22l-8-3M15 30H7M16 37l-7 5M33 22l8-3M33 30h8M32 37l7 5"/></svg></span><b>Cockroaches, ants or rodents</b><span class="jt">Pest controller</span><span class="jp">Usually <b>$205–$520</b></span><span class="jgo">Find my top 3 →</span></button></div>
+</div></div>
+<div class="sec"><div class="wrap">
+<div class="est">
+<p class="kick k2">PRICE GUIDE</p>
+<h2>Rough cost in <em>ten seconds.</em></h2>
+<p class="lede">Pick a job. See what people near you pay.</p>
+<div class="echips" id="eChips"><button type="button" data-k="0" class=on>Blocked drain</button><button type="button" data-k="1">Dripping tap</button><button type="button" data-k="2">No hot water</button><button type="button" data-k="3">Roof leak</button><button type="button" data-k="4">Power tripping</button><button type="button" data-k="5">Mould</button><button type="button" data-k="6">Locks</button><button type="button" data-k="7">Pests</button></div>
+<div class="eout"><small>Most pay about</small><b id="eTyp"></b><div class="ebar"><span id="eLow"></span><i></i><span id="eHigh"></span></div><p id="eWho"></p></div>
+<button type="button" class="btn y full" id="eGo">Find my top 3</button>
+<p class="efine">Eastern Suburbs prices. Your quote depends on the job.</p>
 </div>
 </div></div>
-
-<div class="wr"><div class="wrap">
-<h2>Finding a good tradie <span>used to be hard.</span></h2>
-<p class="sub">Everyone asks the same three questions. We answer them before you pick up the phone.</p>
-<ol><li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="4"/><circle cx="18" cy="22" r="4" class="fill"/><path d="M26 20h8M26 26h8M14 32h20"/></svg></span><div><h3>"Are they actually licensed?"</h3><p><b>We check every tradie with NSW Fair Trading</b>, even when the licence is in the owner's name.</p></div></li><li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24L24 6h16v16L22 40z"/><circle cx="33" cy="15" r="3" class="fill"/></svg></span><div><h3>"Am I being ripped off?"</h3><p><b>You see the fair Sydney price first</b>, so you know what to expect before you call.</p></div></li><li><span class="ill"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg></span><div><h3>"Will they turn up and do it right?"</h3><p><b>We read all of their Google reviews</b>, for turning up, quality and repeat complaints.</p></div></li></ol>
+<div class="sec"><div class="wrap">
+<div class="three">
+<p class="kick">HOW IT WORKS</p>
+<h2>Three taps to <em>your top 3.</em></h2>
+<ol><li><span>1</span><div><b>Snap it or say it</b>A photo, a few words or the mic.</div></li>
+<li><span>2</span><div><b>We check every local tradie</b>Reviews, licence, record, price. Only the best 3 make it.</div></li>
+<li><span>3</span><div><b>Call or get a free quote</b>One tap. No ringing around.</div></li></ol>
+<a class="btn n full" href="#home" data-ask="1">Try it now</a>
+</div>
 </div></div>
-
-<div class="strip"><div class="wrap"><span>Nobody pays to rank higher.</span><a href="#how">How we find your top 3 →</a></div></div>
+<div class="sec"><div class="wrap fair">
+<p class="kick">THE FIX SCORE</p>
+<h2>Nobody pays <em>to rank.</em></h2>
+<p class="lede">Every tradie is scored out of 100 on the same four things. The top 3 win. That's it.</p>
+<div class="fs"><div><b>30</b><span>Reviews</span><small>Rating, how many, how recent</small></div><div><b>25</b><span>Legit</span><small>Licence, record, years going</small></div><div><b>25</b><span>Fit</span><small>Right trade, close by, quick</small></div><div><b>20</b><span>Price</span><small>What reviewers say they paid</small></div></div>
+<a class="more" href="/how-we-rank/">See exactly how we rank →</a>
+</div></div>
+<div class="sec"><div class="wrap">
+<p class="kick">QUICK ANSWERS</p>
+<h2>Good <em>questions.</em></h2>
+<div class="faq"><details><summary>Is it really free?</summary><p>Yes. Get Fixed is free for you. You don't sign up and you don't pay us anything. You pay the tradie for the job, the same as always.</p></details><details><summary>How do you pick the top 3?</summary><p>Every local tradie for your job gets a Fix Score out of 100: Google reviews, how long they've been going, their licence and record with NSW Fair Trading, how close they are, and what reviewers say about price. Only the top 3 show. <a href='/how-we-rank/'>See exactly how</a>.</p></details><details><summary>Can a tradie pay to rank higher?</summary><p>No. Nobody pays to be recommended, and nobody ever will. That's the whole point.</p></details><details><summary>What does the fair price mean?</summary><p>It's what most people in your area pay for that job, from low to high. Use it to spot a quote that's way off. Every job is different, so the tradie gives you the real price.</p></details><details><summary>Do you pass my details on?</summary><p>Only if you ask a tradie for a free quote, and only to that one tradie. We never sell your details.</p></details><details><summary>Which areas do you cover?</summary><p>Sydney, starting with the Eastern Suburbs. If we don't have 3 good tradies near you yet, we'll say so rather than guess.</p></details></div>
+</div></div>
+<div class="ready"><div class="wrap">
+<img src="/img/drip.png" alt="" width="150" height="152">
+<h2>Ready when <em>you are.</em></h2>
+<p>Free. No sign-up. Takes a minute.</p>
+<a class="btn y" href="#home" data-ask="1">Get it fixed</a>
+</div></div>
+<div class="sbar" id="sbar"><a class="btn ghost" href="#home" data-ask="snap">Snap it</a><a class="btn y" href="#home" data-ask="1">Get my top 3</a></div>
 </section>
 
 <!-- RESULTS -->
@@ -370,7 +490,6 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 </style>
 <div class="cw">
 <div class="chatcol">
-<div class="mhead"><div class="mav">GF</div><div><b>Your Get Fixed mate</b><small>Checks every local tradie for you</small></div><a class="newjob" href="#home">New job</a></div>
 <div class="chat" id="chat" aria-live="polite"></div>
 <button type="button" class="newmsg hide" id="newMsg">↓ New message</button>
 <form class="composer" id="askMore" autocomplete="off"><input id="askQ" maxlength="300" placeholder="Ask a follow-up, e.g. can I fix it myself?" aria-label="Ask a follow-up question"><button type="submit" aria-label="Send">↑</button></form>
@@ -591,6 +710,7 @@ function show(v) {
   if (typeof track === 'function') track('page_view', { props: { view: v } });
   if ((v === 'fix' && !state.chatOn) || (v === 'soon' && !state.job)) v = 'home';
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
+  document.querySelector('.newjob2').classList.toggle('hide', v !== 'fix'); document.querySelector('.tnav').classList.toggle('hide', v === 'fix');
   if (v === 'home' && typeof renderLast === 'function') renderLast();
   window.scrollTo(0, 0);
 }
@@ -604,10 +724,12 @@ async function loadCatalog() {
     const sel = $('suburb'), saved = store.get('suburb');
     sel.innerHTML = '<option value="">Choose your suburb</option>' + state.cat.suburbs.map((s) => `<option${s === saved ? ' selected' : ''}>${esc(s)}</option>`).join('') + '<option value="other">Somewhere else</option>';
     if (saved === 'other') sel.value = 'other';
+    $('subIn').value = saved === 'other' ? (store.get('subname') || '') : (sel.value || '');
+    if (saved === 'other' && $('subIn').value) subNote(true);
     // links from price guides: ?q=Blocked+drain&sub=Bondi fills the form, the user taps once
     try { const q = new URLSearchParams(location.search), t = (q.get('q') || '').slice(0, 200), sb = q.get('sub');
       if (t && !$('what').value) $('what').value = t;
-      if (sb && state.cat.suburbs.includes(sb)) sel.value = sb;
+      if (sb && state.cat.suburbs.includes(sb)) { sel.value = sb; $('subIn').value = sb; }
       if (t && !location.hash) setTimeout(() => { $('what').scrollIntoView({ block: 'center' }); }, 50);
     } catch {}
   } catch (e) { $('askErr').textContent = 'We couldn\'t connect. Please refresh the page.'; $('askErr').classList.remove('hide'); }
@@ -717,9 +839,10 @@ $('photo').addEventListener('change', async (e) => {
 $('rmPhoto').addEventListener('click', () => { state.photo = null; $('photo').value = ''; $('thumb').classList.add('hide'); $('shot').classList.remove('hide'); });
 
 function suburbOk() {
-  const s = $('suburb').value;
-  if (!s) { $('askErr').textContent = 'Please choose your suburb.'; $('askErr').classList.remove('hide'); $('suburb').focus(); return false; }
-  store.set('suburb', s); return true;
+  let s = $('suburb').value;
+  if (!s) { pickTyped(); }
+  if (!$('suburb').value) { $('askErr').textContent = 'Start typing your suburb and pick it from the list.'; $('askErr').classList.remove('hide'); $('subIn').focus(); return false; }
+  store.set('suburb', $('suburb').value); store.set('subname', $('subIn').value); return true;
 }
 
 const lower = (s) => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
@@ -744,7 +867,7 @@ const chatEl = () => $('chat');
 let follow = true, unseen = 0;
 const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 140;
 window.addEventListener('scroll', () => { if (state.pillTo && state.pillTo.isConnected && state.pillTo.getBoundingClientRect().top < window.innerHeight - 120) { state.pillTo = null; $('newMsg').classList.add('hide'); } if (atBottom()) { unseen = 0; $('newMsg').classList.add('hide'); } }, { passive: true });
-const headH = () => { const h = document.querySelector('.mhead'); return h ? Math.max(130, h.getBoundingClientRect().bottom + 12) : 130; };
+const headH = () => { const h = document.querySelector('.top'); return h ? h.getBoundingClientRect().bottom + 12 : 72; };
 function pill(el) {
   state.pillTo = el; unseen++;
   $('newMsg').textContent = el.classList.contains('cards') ? '↓ Your top 3 are ready' : '↓ More below';
@@ -835,7 +958,8 @@ function card(p, i) {
     ${p.website ? `<a class="web" href="${esc(p.website)}" target="_blank" rel="noopener nofollow" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-ev="website_tap" data-where="card">Visit their website</a>` : ''}
     </details>`);
   // Google's review summary costs a lookup, so only fetch it when someone opens the details
-  el.querySelector('details.more').addEventListener('toggle', (e) => { if (e.target.open) { loadSummaries(e.target); track('details_open', { tradie_id: p.id || null, rank: nb ? 0 : i + 1 }); } });
+  if (i === 0 && p.id) moreReviews(el, p);
+  el.querySelector('details.more').addEventListener('toggle', (e) => { if (e.target.open) { moreReviews(el, p); loadSummaries(e.target); track('details_open', { tradie_id: p.id || null, rank: nb ? 0 : i + 1 }); } });
   wireSaid(el);
   return el;
 }
@@ -909,8 +1033,7 @@ function applyRerank(cardsEl, note, r, d, j, sub) {
   loadSummaries(cardsEl); enableQuotes(cardsEl);
   const bits = after.map((p) => p.gsum && PRICE_WORD[p.gsum.price_verdict] ? `<b>${esc(p.name)}</b>: ${PRICE_WORD[p.gsum.price_verdict]}` : '').filter(Boolean);
   const out = before.filter((id) => !after.some((p) => p.id === id)).map((id) => (r.picks.find((p) => p.id === id) || {}).name).filter(Boolean);
-  const msg = (moved ? 'Updated after reading every Google review for price and repeat complaints.' : 'Checked every Google review for price and repeat complaints. The order stands.')
-    + (bits.length ? '<br>' + bits.join('<br>') : '') + (out.length ? `<br>${out.map(esc).join(', ')} dropped out of the top 3.` : '');
+  const msg = moved ? '✓ Re-ranked after reading every Google review.' : '✓ Checked every Google review. The order stands.';
   cardsEl.prepend(node('rerank done', msg));
   const sb = cardsEl.parentElement && [...cardsEl.parentElement.querySelectorAll('.sendbox')].pop();
   if (sb) sb.replaceWith(sendBox(after.filter((p) => p.confirmed && p.id).slice(0, 3)));
@@ -1168,6 +1291,76 @@ function openQuote(id, rank) {
   }
   render();
   document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+}
+
+// suburb box: type a few letters, pick from all of Sydney. We cover some areas so far; others still search, with a note.
+const SYD = ["Abbotsbury","Abbotsford","Acacia Gardens","Agnes Banks","Airds","Akuna Bay","Alexandria","Alfords Point","Allambie","Allambie Heights","Allawah","Ambarvale","Angus","Annandale","Annangrove","Appin","Arcadia","Arncliffe","Arndell Park","Artarmon","Ashbury","Ashcroft","Ashfield","Asquith","Auburn","Auburn South","Audley","Austral","Avalon","Avalon Beach","Avon","Badgerys Creek","Balgowlah","Balgowlah Heights","Balmain","Balmain East","Balmoral","Balmoral Village","Bangor","Banksia","Banksmeadow","Bankstown","Bankstown Aerodrome","Bankstown North","Bar Point","Barangaroo","Barden Ridge","Bardia","Bardwell Park","Bardwell Valley","Bargo","Bass Hill","Baulkham Hills","Bayview","Beacon Hill","Beaconsfield","Beaumont Hills","Beecroft","Belfield","Belimbla Park","Bell","Bella Vista","Bellevue Hill","Belmore","Belrose","Belrose West","Ben Buckler","Berala","Berambing","Berkshire Park","Berowra","Berowra Creek","Berowra Heights","Berowra Waters","Berrilee","Beverley Park","Beverly Hills","Bexley","Bexley North","Bexley South","Bickley Vale","Bidwill","Bilgola","Bilgola Beach","Bilgola Plateau","Bilpin","Birchgrove","Birrong","Blackett","Blackheath","Blacktown","Blacktown Westpoint","Blair Athol","Blairmount","Blakehurst","Blaxcell","Blaxland","Blaxland East","Blaxlands Ridge","Blenheim Road","Bligh Park","Bobbin Head","Bondi","Bondi Beach","Bondi Junction","Bonnet Bay","Bonnie Vale","Bonnyrigg","Bonnyrigg Heights","Boronia Park","Bossley Park","Botany","Bow Bowing","Bowen Mountain","Box Hill","Bradbury","Bradfield","Breakfast Point","Brereton","Brighton Le Sands","Brighton-le-sands","Bringelly","Broadway","Bronte","Brooklyn","Brookvale","Brownlow Hill","Bullaburra","Bundeena","Bungarribee","Burragorang Valley","Burraneer","Burwood","Burwood Heights","Burwood North","Busby","Buxton","Cabarita","Cabramatta","Cabramatta West","Caddens","Cambridge Gardens","Cambridge Park","Camden","Camden Park","Camden South","Camellia","Cammeray","Campbelltown","Campbelltown North","Camperdown","Campsie","Canada Bay","Canley Heights","Canley Vale","Canoelands","Canterbury","Caravan Head","Careel Bay","Caringbah","Caringbah South","Carlingford","Carlingford Court","Carlingford North","Carlton","Carnes Hill","Carramar","Carss Park","Cartwright","Castle Cove","Castle Hill","Castlecrag","Castlereagh","Casula","Cataract","Catherine Field","Cattai","Cawdor","Cecil Hills","Cecil Park","Centennial Park","Central Colo","Central Macdonald","Charing Cross","Chatswood","Chatswood West","Cheero Point","Cheltenham","Cherrybrook","Chester Hill","Chifley","Chippendale","Chipping Norton","Chiswick","Chullora","Church Point","Claremont Meadows","Clarendon","Clareville","Claymore","Clemton Park","Clontarf","Clovelly","Clovelly West","Clyde","Coasters Retreat","Cobbitty","Cogra Bay","Colebee","Collaroy","Collaroy Beach","Collaroy Plateau","Collaroy Plateau West","Colo","Colo Heights","Colyton","Como","Concord","Concord West","Condell Park","Connells Point","Constitution Hill","Coogee","Cornwallis","Cottage Point","Couridjah","Cowan","Cranebrook","Cremorne","Cremorne Junction","Cremorne Point","Crestwood","Cromer","Cromer Heights","Cronulla","Crows Nest","Croydon","Croydon Park","Cumberland Reach","Curl Curl","Currans Hill","Currawong Beach","Daceyville","Dangar Island","Dargan","Darling Harbour","Darling Island","Darling Point","Darlinghurst","Darlington","Davidson","Dawes Point","Dean Park","Dee Why","Dee Why Beach","Denham Court","Denistone","Denistone East","Denistone West","Dharruk","Diamond Bay","Dolans Bay","Dolls Point","Doonside","Double Bay","Douglas Park","Dover Heights","Drummoyne","Duffys Forest","Dulwich Hill","Dundas","Dundas Valley","Dural","Eagle Vale","Earlwood","East Hills","East Killara","East Kurrajong","East Lindfield","East Ryde","Eastern Creek","Eastgardens","Eastlakes","Eastwood","Ebenezer","Edensor Park","Edgecliff","Elanora Heights","Elderslie","Elizabeth Bay","Elizabeth Hills","Ellis Lane","Elvina Bay","Emerton","Emu Heights","Emu Plains","Enfield","Enfield South","Engadine","Englorie Park","Enmore","Epping","Ermington","Erskine Park","Erskineville","Eschol Park","Eveleigh","Fairfield","Fairfield East","Fairfield Heights","Fairfield West","Fairlight","Faulconbridge","Fernances","Fiddletown","Five Dock","Forest Glen","Forest Lodge","Forestville","Freemans Reach","Frenchs Forest","Frenchs Forest East","Freshwater","Gables","Galston","Garie","Georges Hall","Gilead","Girraween","Gladesville","Glebe","Gledswood Hills","Glen Alpine","Glenbrook","Glendenning","Glenfield","Glenhaven","Glenmore","Glenmore Park","Glenorie","Glenquarie","Glenwood","Glossodia","Goarra","Golden Grove","Gordon","Gore Hill","Grantham Farm","Granville","Grasmere","Grays Point","Great Mackerel Beach","Green Valley","Greenacre","Greendale","Greenfield Park","Greenhills Beach","Greenwich","Gregory Hills","Greystanes","Grose Vale","Grose Wold","Guildford","Guildford West","Gunderman","Gymea","Gymea Bay","Haberfield","Hammondville","Harbord","Harrington Park","Harris Park","Hassall Grove","Hawkesbury Heights","Haymarket","Hazelbrook","Heathcote","Hebersham","Heckenberg","Henley","Higher Macdonald","Hillsdale","Hillside","Hinchinbrook","Hobartville","Holroyd","Holsworthy","Homebush","Homebush Bay","Homebush South","Homebush West","Horningsea Park","Hornsby","Hornsby Heights","Horsley Park","Hoxton Park","Hunters Hill","Hunters Hill West","Huntingwood","Huntleys Cove","Huntleys Point","Hurlstone Park","Hurstville","Hurstville Grove","Illawong","Ingleburn","Ingleside","Jamisontown","Jannali","Jibbon","Jordan Springs","Kangaroo Point","Kareela","Katoomba","Kearns","Kedumba","Kellyville","Kellyville Ridge","Kemps Creek","Kensington","Kenthurst","Kentlyn","Killara","Killarney Heights","Kings Cross","Kings Langley","Kings Park","Kingsdene","Kingsford","Kingsgrove","Kingsway West","Kingswood","Kirkham","Kirrawee","Kirribilli","Kogarah","Kogarah Bay","Kurmond","Kurnell","Kurraba Point","Kurrajong","Kurrajong Heights","Kurrajong Hills","Kyeemagh","Kyle Bay","La Perouse","Lakemba","Lakesland","Lalor Park","Lane Cove","Lane Cove North","Lane Cove West","Lansdowne","Lansvale","Lapstone","Laughtondale","Lavender Bay","Lawson","Leets Vale","Lefevres Corner","Leichhardt","Len Waters Estate","Leonay","Leppington","Lethbridge Park","Leumeah","Leura","Lewisham","Liberty Grove","Lidcombe","Lidcombe North","Lilli Pilli","Lilyfield","Linden","Lindfield","Lindfield West","Linley Point","Little Bay","Liverpool","Liverpool South","Llandilo","Loftus","Londonderry","Long Reef","Longueville","Lovett Bay","Lower Hawkesbury","Lower Macdonald","Lower Portland","Lucas Heights","Luddenham","Lugarno","Lurnea","Macquarie Fields","Macquarie Links","Macquarie Park","Maianbar","Malabar","Maldon","Manahan","Manly","Manly East","Manly Vale","Maraylya","Marayong","Marley","Marlow","Maroota","Maroubra","Maroubra South","Marrickville","Marrickville Metro","Marrickville South","Marsden Park","Marsfield","Mascot","Matraville","Mays Hill","McCarrs Creek","McGraths Hill","McMahons Point","Meadowbank","Medlow Bath","Megalong","Megalong Valley","Mellong","Melonba","Melrose Park","Menai","Menai Central","Menangle","Menangle Park","Merrylands","Merrylands West","Middle Cove","Middle Dural","Middleton Grange","Miller","Millers Point","Milperra","Milsons Passage","Milsons Point","Minchinbury","Minto","Minto Heights","Miranda","Missenden Road","Mogo Creek","Mona Vale","Monash Park","Monterey","Mooney Mooney","Moore Park","Moorebank","Morning Bay","Mortdale","Mortlake","Mosman","Mount Annan","Mount Colah","Mount Druitt","Mount Druitt Village","Mount Hunter","Mount Irvine","Mount Kuring-gai","Mount Lewis","Mount Pritchard","Mount Riverview","Mount Tomah","Mount Vernon","Mount Victoria","Mount Wilson","Mountain Lagoon","Mowbray Park","Mulgoa","Mulgrave","Narellan","Narellan Vale","Naremburn","Narrabeen","Narrabeen Peninsula","Narraweena","Narwee","Nattai","Nelson","Neutral Bay","Neutral Bay Junction","Newington","Newport","Newport Beach","Newtown","Nirimba Fields","Normanhurst","North Balgowlah","North Bondi","North Curl Curl","North Epping","North Kellyville","North Manly","North Narrabeen","North Parramatta","North Richmond","North Rocks","North Ryde","North St Ives","North St Marys","North Strathfield","North Sydney","North Sydney Shoppingworld","North Turramurra","North Wahroonga","North Willoughby","Northbridge","Northmead","Northwood","Norwest","Oakdale","Oakhurst","Oakville","Oatlands","Oatley","Old Guildford","Old Toongabbie","Oran Park","Orangeville","Orchard Hills","Osborne Park","Oxford Falls","Oxley Park","Oyster Bay","Paddington","Padstow","Padstow Heights","Pagewood","Palm Beach","Palona","Panania","Paradise Beach","Parklea","Parramatta","Peakhurst","Peakhurst Heights","Pemulwuy","Pendle Hill","Pennant Hills","Penrith","Penrith South","Penshurst","Perrys Crossing","Petersham","Petersham North","Pheasants Nest","Phillip Bay","Picnic Point","Picton","Pitt Town","Pitt Town Bottoms","Pleasure Point","Plumpton","Point Piper","Port Botany","Port Hacking","Potts Hill","Potts Point","Prairiewood","Prestons","Prospect","Punchbowl","Putney","Pymble","Pyrmont","Quakers Hill","Queens Park","Queenscliff","Raby","Ramsgate","Ramsgate Beach","Randwick","Razorback","Redfern","Regents Park","Regentville","Revesby","Revesby Heights","Revesby North","Rhodes","Richards","Richmond","Richmond Lowlands","Riverstone","Riverview","Riverwood","Rockdale","Rodd Point","Rookwood","Rooty Hill","Ropes Crossing","Rose Bay","Rose Bay North","Rosebery","Rosehill","Roselands","Rosemeadow","Roseville","Roseville Chase","Rossmore","Round Corner","Rouse Hill","Rozelle","Ruse","Rushcutters Bay","Russell Lea","Rydalmere","Ryde","Sackville","Sackville North","Sadleir","Sandringham","Sandy Point","Sans Souci","Scheyville","Schofields","Scotland Island","Seaforth","Sefton","Seven Hills","Seven Hills West","Shalvey","Shane Park","Shanes Park","Shipley","Silverdale","Silverwater","Singletons Mill","Smeaton Grange","Smithfield","Smithfield West","South Coogee","South Granville","South Hurstville","South Maroota","South Penrith","South Turramurra","South Wentworthville","South Windsor","Spencer","Spit Junction","Spring Farm","Springwood","St Albans","St Andrews","St Helens Park","St Ives","St Ives Chase","St Johns Park","St Leonards","St Marys","St Marys East","St Marys South","St Pauls","St Peters","Stanhope Gardens","Stanmore","Strathfield","Strathfield South","Summer Hill","Sun Valley","Surry Hills","Sutherland","Sydenham","Sydney","Sydney Olympic Park","Sydney South","Sylvania","Sylvania Southgate","Sylvania Waters","Tahmoor","Tallawong","Tamarama","Taren Point","Taylors Point","Telopea","Tempe","Tennyson","Tennyson Point","Terrey Hills","The Basin","The Devils Wilderness","The Oaks","The Ponds","The Rocks","The Slopes","Theresa Park","Thirlmere","Thornleigh","Toongabbie","Toongabbie East","Tregear","Turramurra","Turrella","Uloola","Ultimo","Undercliffe","Upper Colo","Upper Macdonald","Valley Heights","Varroville","Vaucluse","Villawood","Vineyard","Voyager Point","Wahroonga","Waitara","Wakeley","Wallacia","Wareemba","Warragamba","Warrawee","Warriewood","Warrimoo","Warumbul","Warwick Farm","Waterfall","Waterloo","Watsons Bay","Wattle Grove","Waverley","Waverton","Webbs Creek","Wedderburn","Wentworth Falls","Wentworth Point","Wentworth Port","Wentworthville","Werombi","Werrington","Werrington County","Werrington Downs","West Hoxton","West Pennant Hills","West Pymble","West Ryde","Westgate","Westleigh","Westmead","Wetherill Park","Whalan","Whale Beach","Wheeler Heights","Wheeny Creek","Wilberforce","Wiley Park","Willmot","Willoughby","Willoughby East","Willoughby North","Wilton","Windsor","Windsor Downs","Wingala","Winmalee","Winston Hills","Wisemans Ferry","Wolli Creek","Wollstonecraft","Womerah","Woodbine","Woodcroft","Woodford","Woodpark","Woollahra","Woolloomooloo","Woolooware","Woolwich","Woronora","Woronora Heights","Wrights Creek","Yagoona","Yagoona West","Yanderra","Yarramundi","Yarrawarrah","Yellow Rock","Yenabilli","Yennora","Yosemite","Yowie Bay","Zetland"];
+function subNote(out) { const n = $('subNote'); n.classList.toggle('hide', !out); if (out) n.textContent = "We're checking tradies in the Eastern Suburbs first. We'll show you the best we've found, but they may be a drive away."; }
+function chooseSub(name) {
+  const cov = (state.cat && state.cat.suburbs || []).find((x) => x.toLowerCase() === name.toLowerCase());
+  $('subIn').value = cov || name; $('suburb').value = cov ? cov : 'other';
+  subNote(!cov); closeSubs(); $('askErr').classList.add('hide');
+  track('suburb_pick', { props: { covered: !!cov } });
+}
+function pickTyped() { const v = $('subIn').value.trim().toLowerCase(); if (!v) return; const all = [...new Set([...(state.cat && state.cat.suburbs || []), ...SYD])]; const hit = all.find((x) => x.toLowerCase() === v); if (hit) chooseSub(hit); }
+function closeSubs() { $('subList').classList.add('hide'); $('subIn').setAttribute('aria-expanded', 'false'); }
+let subAt = -1;
+$('subIn').addEventListener('input', () => {
+  $('suburb').value = ''; subNote(false); subAt = -1;
+  const v = $('subIn').value.trim().toLowerCase(), L = $('subList');
+  if (v.length < 2) { closeSubs(); return; }
+  const cov = (state.cat && state.cat.suburbs) || [], all = [...new Set([...cov, ...SYD])].sort();
+  const hits = [...all.filter((x) => x.toLowerCase().startsWith(v)), ...all.filter((x) => !x.toLowerCase().startsWith(v) && x.toLowerCase().includes(v))].slice(0, 7);
+  L.innerHTML = hits.length ? hits.map((x, k) => `<li role="option" id="so${k}" data-s="${esc(x)}">${esc(x)}${cov.includes(x) ? '' : '<small>Coming soon</small>'}</li>`).join('') : '<li class="none">No Sydney suburb by that name</li>';
+  L.classList.remove('hide'); $('subIn').setAttribute('aria-expanded', 'true');
+});
+$('subList').addEventListener('mousedown', (e) => { const li = e.target.closest('li[data-s]'); if (li) { e.preventDefault(); chooseSub(li.dataset.s); } });
+$('subIn').addEventListener('keydown', (e) => {
+  const lis = [...$('subList').querySelectorAll('li[data-s]')]; if (!lis.length || $('subList').classList.contains('hide')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); subAt = (subAt + (e.key === 'ArrowDown' ? 1 : -1) + lis.length) % lis.length; lis.forEach((l, k) => l.classList.toggle('on', k === subAt)); $('subIn').setAttribute('aria-activedescendant', 'so' + subAt); }
+  else if (e.key === 'Enter') { e.preventDefault(); chooseSub(lis[Math.max(0, subAt)].dataset.s); }
+  else if (e.key === 'Escape') closeSubs();
+});
+$('subIn').addEventListener('blur', () => setTimeout(() => { closeSubs(); if (!$('suburb').value) pickTyped(); }, 150));
+
+// up to 5 Google reviews in the swipe row, fetched when a card is opened
+async function moreReviews(el, p) {
+  if (!p.id || el.dataset.rv) return; el.dataset.rv = 1;
+  let r; try { r = await call('gf-reviews', { tradie_id: p.id }); } catch { return; }
+  const list = (r.reviews || []); if (!list.length) return;
+  const d = el.querySelector('details.more'); let said = el.querySelector('.said');
+  const have = new Set([...el.querySelectorAll('.said q .tx')].map((x) => x.textContent.replace(/[“”…]/g, '').slice(0, 40)));
+  const add = list.filter((v) => !have.has(v.text.replace(/[“”…]/g, '').slice(0, 40)));
+  if (!add.length) return;
+  if (!said) { said = node('said', '<p class="sh">What customers say <span>Swipe →</span></p><div class="row"></div><div class="dots"></div>'); const anchor = d.querySelector('.web'); anchor ? d.insertBefore(said, anchor) : d.appendChild(said); }
+  const row = said.querySelector('.row'); add.forEach((v) => row.insertAdjacentHTML('beforeend', gq(v, '')));
+  const n = row.children.length; said.classList.toggle('one', n === 1);
+  said.querySelector('.dots').innerHTML = [...Array(n)].map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('');
+  const sh = said.querySelector('.sh'); sh.innerHTML = `What customers say <span>${n > 1 ? n + ' reviews · Swipe →' : ''}</span>`;
+  row.removeAttribute('data-w'); wireSaid(el);
+}
+
+// new look: job cards, price guide, sticky bar
+{
+  const goAsk = (text, snap) => {
+    if ($('v-home').classList.contains('hide')) { location.hash = '#home'; }
+    const f = $('askForm'); window.scrollTo({ top: f.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' });
+    if (text) { $('what').value = text; track('job_card', { props: { job: text } }); }
+    setTimeout(() => {
+      if (snap) { const i = $('shot').querySelector('input'); if (i) i.click(); return; }
+      if (text && $('suburb').value) { $('askBtn').click(); return; }
+      if (text) $('subIn').focus(); else $('what').focus();
+    }, 450);
+  };
+  document.querySelectorAll('.jcard').forEach((b) => b.addEventListener('click', () => goAsk(b.dataset.job)));
+  document.querySelectorAll('[data-ask]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goAsk('', a.dataset.ask === 'snap'); }));
+  const JOBS = [["Blocked drain", "Plumber", 200, 350, 750], ["Dripping tap", "Plumber", 150, 200, 350], ["No hot water", "Plumber or gasfitter", 170, 345, 575], ["Roof leak when it rains", "Roofer", 300, 600, 1250], ["Power keeps tripping", "Electrician", 150, 300, 600], ["Mould in the bathroom", "Mould specialist", 250, 600, 1500], ["Lock broken or lost keys", "Locksmith", 140, 255, 400], ["Cockroaches, ants or rodents", "Pest controller", 205, 320, 520]]; let k = 0;
+  const paint = () => { const j = JOBS[k]; $('eTyp').textContent = money(j[3]); $('eLow').textContent = money(j[2]); $('eHigh').textContent = money(j[4]); $('eWho').textContent = 'Who fixes it: ' + j[1]; };
+  $('eChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; k = +b.dataset.k; $('eChips').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); paint(); track('price_guide', { props: { job: JOBS[k][0] } }); });
+  $('eGo').addEventListener('click', () => goAsk(JOBS[k][0])); paint();
+  const bar = $('sbar'), hero = document.querySelector('.hero');
+  const onS = () => { const home = !$('v-home').classList.contains('hide'); bar.classList.toggle('on', home && hero.getBoundingClientRect().bottom < 0); };
+  addEventListener('scroll', onS, { passive: true }); addEventListener('hashchange', onS); onS();
 }
 
 show(location.hash.slice(1));
