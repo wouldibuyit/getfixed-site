@@ -4,8 +4,11 @@ import json, subprocess, sys, os
 # The first clip always gets the HOUSE CONFESSIONS + main LABEL strip. Ends with the "Need it fixed? Get Fixed" card + next-week tease.
 EP, LABEL, NEXT, OUT = sys.argv[1:5]
 def parse(a):
-    c,rest=a.split('=',1); cut,_,lab=rest.partition('@'); return (c,float(cut),lab)
-CUTS=[parse(a) for a in sys.argv[5:]] or [('clip_a',8.0,''),('clip_b',9.6,'')]
+    # clip=<end> or clip=<start>-<end>, optionally @LABEL
+    c,rest=a.split('=',1); rng,_,lab=rest.partition('@')
+    st,_,cut=rng.rpartition('-'); return (c,float(cut),lab,float(st or 0))
+CUTS=[parse(a) for a in sys.argv[5:]] or [('clip_a',8.0,'',0.0),('clip_b',9.6,'',0.0)]
+INTRO=os.environ.get('INTRO')  # path to the title-sequence mp4 (intro.py); goes right after the cold open
 os.makedirs('/tmp/hc_'+EP, exist_ok=True); os.chdir('/tmp/hc_'+EP)
 from PIL import Image, ImageDraw, ImageFont
 
@@ -50,7 +53,7 @@ def end(path):
     im.save(path)
 lower('lower.png'); end('end.png')
 segs=[]
-for c,cut,lab in CUTS:
+for c,cut,lab,st in CUTS:
     words=json.load(open(D+c+'_words.json')); ov=[]
     for i,w in enumerate(words):
         p=f'{c}_{i}.png'; cap(w['text'],p)
@@ -65,8 +68,9 @@ for c,cut,lab in CUTS:
         inputs+=['-i',p]; nxt=f'[v{k}]'; fc+=f"{last}[{k+1}:v]overlay=0:0:enable='between(t,{s:.2f},{e-0.05:.2f})'{nxt};"; last=nxt
     fc=fc.rstrip(';')
     out=f'seg_{c}.mp4'
-    subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-t',str(cut),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',fc,'-map',last,'-map','0:a','-ss',str(st),'-t',str(cut-st),'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','-ar','48000','-ac','2',out],check=True)
     segs.append(out)
+    if INTRO and c==CUTS[0][0]: segs.append(os.path.abspath(INTRO))
 subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-t',os.environ.get('END_S','2.8'),'-i','end.png','-f','lavfi','-t',os.environ.get('END_S','2.8'),'-i','anullsrc=r=48000:cl=stereo','-vf','fade=in:0:8','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-r','24','-c:a','aac','seg_end.mp4'],check=True)
 segs.append('seg_end.mp4')
 open('list.txt','w').write(''.join(f"file '{s}'\n" for s in segs))
