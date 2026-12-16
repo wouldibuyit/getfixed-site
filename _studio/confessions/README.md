@@ -49,37 +49,44 @@ a bleeped word, a fake-sweet "I love her, but…".
 
 ## Format (30 seconds MAX, end card included; Jayden 16 Dec 2026: 40 s is too long)
 
-1. **Clip A, cold open (about 8 s):** the fight is already on. Shock-hook line in the first second, ends by
-   dragging in another housewife. Strip for 3 s: "THE REAL HOUSE BREAKS OF SYDNEY" + "<THE CHARACTER>, <age>".
-2. **Clip B, the comeback (about 9 s):** the other housewife fires back, in their confessional or their spot in
+1. **Clip A, cold open (about 7 s):** the fight is already on. Shock-hook line in the first second, ends by
+   dragging in another housewife by name. Strip for 3 s: "THE REAL HOUSE BREAKS OF SYDNEY" + "<NAME THE THING>, <age>".
+2. **Title sequence (3 s, Jayden 16 Dec 2026):** right after the cold open, like the TV show, while the question
+   hangs. Made by `intro.py` with this episode's housewives (star first): sparkle backdrop, cast portraits pop in
+   with their names, "THE REAL HOUSE BREAKS OF SYDNEY" slams in, synthesised sting (no licensed music).
+3. **Clip B, the comeback (about 9 s):** the other housewife fires back, in their confessional or their spot in
    the house. The real fact usually lands here, as a burn. Name strip via `@LABEL`.
-3. **Clip C, the blow-up (about 9 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
+4. **Clip C, the blow-up (about 8 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
    door, headlights, a new housewife arriving, a whisper from inside the walls).
-4. **End card (2.8 s):** "Need it fixed? GET FIXED getfixed.com.au" + "NEXT WEEK / <next> / has something to say…".
-5. Captions burned in, timed from each clip's transcript. Check the total is 30 s or less before posting.
+5. **End card (2.4 s):** "Need it fixed? GET FIXED getfixed.com.au" + "NEXT WEEK / <next> / has something to say…".
+6. Captions burned in, timed from each clip's transcript. Trim dead air at the start and end of each clip
+   (`clip=start-end`) and check the total is 30 s or less (ffprobe) before posting.
 
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
 Running mystery: something is living in the walls. Every few episodes ends with a creepy whisper or a crack in
-the plaster, and nobody believes it. Revealed at the reunion: **The Termites**, the new neighbours nobody invited.
+the plaster, and nobody believes it. Revealed at the reunion: **the Termite Triplets**, the new neighbours nobody invited.
 
 | Ep | Star | Story | Status |
 | --- | --- | --- | --- |
 | 1 (pilot) | The Shower Grout | Talking-head pilot | Draft for Sun 20 Dec |
 | 2 | The Switchboard | 40-degree night, everyone runs everything, Grout mocks him, a sparky knocks | Draft for Sun 27 Dec |
-| 3 | The Pool | The new girl arrives with a pool party for New Year's. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Next |
-| 4 | The Dripping Tap (Terry) | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
-| 5 | The Gutter | The laid-back surfer ex. Hasn't been cleaned since 2019; turns up to the girls' lunch, a storm hits, the ceiling drips on the Pool's hair. | Planned |
-| 6 | The Smoke Alarm | The paranoid gossip, chirping at 3am, has "receipts" that something is in the walls. | Planned |
-| 7 | Reunion | All housemates on couches, a host, the Termites revealed. | Planned |
+| 3 | Pauline the Pool | The new girl arrives with a pool party for New Year's. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Next |
+| 4 | Harriet the Shower Drain | Hair episode (Jayden's idea): the glamour queen of the bathroom with a clog full of everyone's hair extensions. Catty about whose hair it is, the shower floods ankle-deep, Grant has to share his bathroom. | Planned |
+| 5 | Terry the Dripping Tap | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
+| 6 | Gazza the Gutter | The laid-back surfer ex. Hasn't been cleaned since 2019; turns up to the girls' lunch, a storm hits, the ceiling drips on Pauline's hair. | Planned |
+| 7 | Sharon the Smoke Alarm | The paranoid gossip, chirping at 3am, has "receipts" that something is in the walls. | Planned |
+| 8 | Reunion | All housemates on couches, a host, the Termites revealed. | Planned |
 
-Viewer comment requests beat this list; fit them into the storyline. Bench for later: the Hot Water System
+Viewer comment requests beat this list; fit them into the storyline. Bench for later: Heather the Hot Water System
 (the diva who goes cold and quits mid-shower), the Rising Damp (creeping, poetic), the Hedge (ego the size of
 a house), the Aircon (unserviced, coughing, still thinks it's 2010).
 
 ## Rules
 
-- Funny and cute first. Each housemate has a clear housewife persona, a tagline and a catchphrase-able way of talking.
+- Funny and cute first. Every housewife has a NAME ("<Name> the <Thing>", alliterative where possible), a clear persona,
+  a tagline and a catchphrase-able way of talking. Use names in lines, strips, the intro and captions.
+- Catty and bitchy like the TV show, but cute: shade, not cruelty. No swearing (a bleep is fine).
 - Every fact must be true. Check anything you're not sure of against an official Australian source
   (state Fair Trading, Sydney Water, SafeWork, health departments) before writing the line.
 - Never mock a real business, person or brand. No brand names in prompts or lines.
@@ -96,9 +103,9 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
 
 | Character | Housewife persona | Look | Voice | Saved assets | Episodes (views IG / TikTok) |
 | --- | --- | --- | --- | --- | --- |
-| The Shower Grout, 34 | Queen bee. Been here longest, owns the bathroom, calls everyone "babe", unbothered by bleach | Smug fuzzy dark-green mould blob, heavy-lidded eyes, lounges in a white-tiled shower corner | Smug, drawling Australian ("Babe…") | `out/confessions-01-grout/grout_sheet.png`, `conf_frame.png` | 1 (not posted yet), cameo in 2 |
-| The Switchboard, 58 | The highly-strung one holding the whole house together, always on the verge of a meltdown (literally) | Cream-painted 1970s metal switchboard; hinged door is his face (bulging anxious eyes, bushy brows, sweat drops), white ceramic fuses under his chin, tangled-wire hair that sparks and smokes, stubby arms and legs; dark timber hallway | Frazzled, fast, breathless Australian male | `out/confessions-02-switchboard/switchboard_sheet.png`, `conf_frame.png`; hallway scene `out/confessions-02-switchboard-v2/scene_frame.png` | 2 (not posted yet) |
-| The Pool | The glamorous new girl, party host, green and proud ("organic, darling") | (to design) | (to decide) | | 3 |
+| Grant the Grout, 34 ("Grout" to his friends) | Queen bee. Been here longest, owns the bathroom, calls everyone "babe", unbothered by bleach | Smug fuzzy dark-green mould blob, heavy-lidded eyes, lounges in a white-tiled shower corner | Smug, drawling Australian ("Babe…") | `out/confessions-01-grout/grout_sheet.png`, `conf_frame.png` | 1 (not posted yet), cameo in 2 |
+| Barry the Switchboard, 58 | The highly-strung one holding the whole house together, always on the verge of a meltdown (literally) | Cream-painted 1970s metal switchboard; hinged door is his face (bulging anxious eyes, bushy brows, sweat drops), white ceramic fuses under his chin, tangled-wire hair that sparks and smokes, stubby arms and legs; dark timber hallway | Frazzled, fast, breathless Australian male | `out/confessions-02-switchboard/switchboard_sheet.png`, `conf_frame.png`; hallway scene `out/confessions-02-switchboard-v2/scene_frame.png` | 2 (not posted yet) |
+| Pauline the Pool | The glamorous new girl, party host, green and proud ("organic, darling") | (to design) | (to decide) | | 3 |
 
 ## How to make one (all automatic)
 
@@ -109,8 +116,11 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
    (type `transcribe`, media = the clip).
 2. Commit and push: the "Veo video and images (Gemini)" workflow makes everything into `_studio/veo/out/<request name>/`.
    Images run first, so a clip can use a frame made in the same run.
-3. `python3 _studio/confessions/assemble.py <request name> "THE <CHARACTER>, <AGE>" "<Next character>" out.mp4 clip_a2=7.6 "clip_c=10.0@THE SHOWER GROUT, 34" clip_d=9.2`
-   (cut about 0.6 s after the last spoken word; `@LABEL` adds a name strip when another housemate appears).
+3. Title sequence: `python3 _studio/confessions/intro.py intro.mp4 "Barry the Switchboard=<sheet.png>" "Grant the Grout=<sheet.png>"`
+   (this episode's housewives, star first). Then
+   `INTRO=$PWD/intro.mp4 END_S=2.4 python3 _studio/confessions/assemble.py <request name> "BARRY THE SWITCHBOARD, 58" "<Next: Name the Thing>" out.mp4 clip_a2=0.55-7.35 "clip_c=0.55-9.75@GRANT THE GROUT, 34" clip_d=0.45-8.75`
+   (each clip is `start-end` in seconds: start just before the first word, end about 0.3 to 0.6 s after the last;
+   `@LABEL` adds a name strip when another housewife appears; INTRO must be an absolute path).
 4. Watch frames and check the captions match. Buffer's direct file upload is blocked from the cloud sandbox, so
    commit the finished mp4 to `_studio/confessions/episodes/` and give Buffer `upload_asset` the
    raw.githubusercontent URL at that commit (the repo is public). Then make Buffer drafts for Instagram
