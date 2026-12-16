@@ -19,9 +19,19 @@ with gzip.open("abn_sydney.tsv.gz", "rt", encoding="utf-8") as f:
 key = collections.defaultdict(list)
 for i, tk in enumerate(T):
     if tk: key[min(tk, key=lambda w: df.get(w, 0))].append(i)
+def strict(s):
+    s = re.sub(r"[^a-z0-9 ]", " ", (s or "").lower().replace("&", " and "))
+    w = [x for x in s.split() if x not in ("pty", "ltd", "limited", "proprietary", "the", "co", "t", "a", "as")]
+    return " ".join(w)
+SN = {}
+for i, n in enumerate(names): SN.setdefault(strict(n), []).append(i)
+exact = collections.defaultdict(list)
 best = collections.defaultdict(list)
 for p in rows:
     for nm in [p[3]] + p[4].split("|"):
+        sn = strict(nm)
+        for i in SN.get(sn, []):
+            exact[i].append((nm, p[0], p[2], p[3], p[5], p[6]))
         tn = toks(nm); st = set(tn)
         for w in st & key.keys():
             for i in key[w]:
@@ -37,7 +47,13 @@ for i, c in best.items():
         seen.add(x[2]); keep.append(x)
         if len(keep) == 8: break
     out[i] = keep
-blob = base64.b64encode(gzip.compress(json.dumps(out).encode())).decode()
+ex = {}
+for i, c in exact.items():
+    seen = {}
+    for x in c: seen.setdefault(x[1], x)
+    ex[i] = list(seen.values())[:6]
+blob = base64.b64encode(gzip.compress(json.dumps({"loose": out, "exact": ex}).encode())).decode()
+print("EXACT", len(ex), "unique", sum(1 for v in ex.values() if len(v) == 1))
 print("MATCHED", len(out), "of", len(names))
 print("<<<BEGIN>>>")
 for k in range(0, len(blob), 4000): print(blob[k:k+4000])
