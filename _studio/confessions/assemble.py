@@ -3,6 +3,8 @@ import json, subprocess, sys, os
 # Any number of clips, in order. "=<cut seconds>", optionally "@<name label>" to show a name strip when another housemate appears.
 # The first clip always gets the HOUSE CONFESSIONS + main LABEL strip. Ends with the "Need it fixed? Get Fixed" card + next-week tease.
 EP, LABEL, NEXT, OUT = sys.argv[1:5]
+HERE=os.path.dirname(os.path.abspath(__file__))
+OUT=os.path.abspath(OUT)
 def parse(a):
     # clip=<end> or clip=<start>-<end>, optionally @LABEL
     c,rest=a.split('=',1); rng,_,lab=rest.partition('@')
@@ -40,17 +42,10 @@ def lower(path,label=None):
     lw=int(d.textlength(label,font=F(700,24)))+48; d.rectangle((0,176,max(400,lw),220),fill=(0,0,0,200)); d.text((24,198),label,font=F(700,24),fill='white',anchor='lm')
     im.save(path)
 def end(path):
-    im=Image.new('RGB',(W,H),NAVY); d=ImageDraw.Draw(im)
-    d.text((W/2,420),'Need it fixed?',font=F(900,64),fill='white',anchor='mm')
-    d.rectangle((W/2-230,480,W/2+230,580),fill=YEL)
-    d.text((W/2,530),'GET FIXED',font=F(900,64),fill=NAVY,anchor='mm')
-    d.text((W/2,630),'getfixed.com.au',font=F(700,36),fill='white',anchor='mm')
-    d.text((W/2,980),'NEXT WEEK',font=F(900,30),fill=YEL,anchor='mm')
-    sz=48
-    while d.textlength(NEXT,font=F(900,sz))>660: sz-=4
-    d.text((W/2,1040),NEXT,font=F(900,sz),fill='white',anchor='mm')
-    d.text((W/2,1095),'has something to say…',font=F(500,28),fill=(197,202,245),anchor='mm')
-    im.save(path)
+    # Get Fixed-branded end card (real site wordmark), see endcard.py. NEXT_IMG = next character's sheet, if made.
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('endcard',os.path.join(HERE,'endcard.py')); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    m.render(os.path.abspath(path),NEXT,os.environ.get('NEXT_IMG'))
 lower('lower.png'); end('end.png')
 segs=[]
 for c,cut,lab,st in CUTS:

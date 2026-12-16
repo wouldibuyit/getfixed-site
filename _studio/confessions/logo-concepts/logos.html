@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bodoni;src:url(node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Bodoni;src:url(node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:BodoniI;src:url(node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-700-italic.woff2)}
+@font-face{font-family:Vibes;src:url(node_modules/@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2)}
+@font-face{font-family:Monoton;src:url(node_modules/@fontsource/monoton/files/monoton-latin-400-normal.woff2)}
+@font-face{font-family:Pacifico;src:url(node_modules/@fontsource/pacifico/files/pacifico-latin-400-normal.woff2)}
+@font-face{font-family:PlayfairI;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Playfair;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Limelight;src:url(node_modules/@fontsource/limelight/files/limelight-latin-400-normal.woff2)}
+@font-face{font-family:Poiret;src:url(node_modules/@fontsource/poiret-one/files/poiret-one-latin-400-normal.woff2)}
+@font-face{font-family:Yellowtail;src:url(node_modules/@fontsource/yellowtail/files/yellowtail-latin-400-normal.woff2)}
+@font-face{font-family:Abril;src:url(node_modules/@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111}
+.p{width:1080px;height:1080px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tag{position:absolute;bottom:34px;left:0;right:0;font:600 26px/1 sans-serif;letter-spacing:.2em;opacity:.55}
+
+/* 1 Champagne gold */
+#l1{background:radial-gradient(ellipse at 50% 40%,#2a2440 0%,#0c0a14 70%);color:#e9c46a}
+#l1 .gold{background:linear-gradient(180deg,#fff3c4 0%,#f0c75e 35%,#a8781f 55%,#f7dc8a 75%,#b98a2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#l1 .the{font:400 44px Bodoni;letter-spacing:.6em;margin-left:.6em}
+#l1 .hb{font:700 168px/1 Bodoni;letter-spacing:-.01em;position:relative;margin-top:10px}
+#l1 .syd{font:120px/1 Vibes;margin-top:-30px;color:#f3d27a;text-shadow:0 2px 0 #7a5410}
+#l1 .rule{width:640px;height:2px;background:linear-gradient(90deg,transparent,#e9c46a,transparent);margin:26px 0}
+
+/* 2 Bondi neon */
+#l2{background:repeating-linear-gradient(0deg,#1c1418 0 58px,#120c10 58px 62px),#1c1418}
+#l2::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,#0c080a 118px 122px);opacity:.6}
+#l2 .the{font:110px/1 Yellowtail;color:#ffd1ec;text-shadow:0 0 6px #fff,0 0 18px #ff3ea5,0 0 40px #ff3ea5,0 0 80px #ff3ea5;position:relative;transform:rotate(-6deg);margin-bottom:-10px}
+#l2 .hb{font:138px/1.05 Monoton;color:#c9fff8;text-shadow:0 0 6px #fff,0 0 20px #19e3d0,0 0 46px #19e3d0,0 0 90px #19e3d0;position:relative}
+#l2 .off{color:#3a4a48;text-shadow:none}
+#l2 .syd{font:92px/1 Yellowtail;color:#ffd1ec;text-shadow:0 0 6px #fff,0 0 18px #ff3ea5,0 0 40px #ff3ea5;position:relative;margin-top:6px}
+#l2 .spark{position:absolute;font:60px sans-serif;color:#fff6a0;text-shadow:0 0 20px #ffe600}
+
+/* 3 Opera House sunset */
+#l3{background:linear-gradient(180deg,#ff8fb1 0%,#ffb38a 45%,#ffd9a0 70%,#7fb7d9 71%,#4f8fbf 100%);color:#fff;justify-content:flex-start;padding-top:150px}
+#l3 .the{font:400 46px Playfair;letter-spacing:.5em;margin-left:.5em;text-shadow:0 2px 10px rgba(120,40,60,.35)}
+#l3 .hb{font:150px/1 PlayfairI;text-shadow:0 6px 24px rgba(120,40,60,.35);margin-top:6px}
+#l3 .syd{font:400 48px Playfair;letter-spacing:.7em;margin:14px 0 0 .7em}
+#l3 svg{position:absolute;bottom:250px;left:50%;transform:translateX(-50%)}
+
+/* 4 Gossip mag */
+#l4{background:#ff2e88;color:#111}
+#l4 .the{font:72px/1 Anton;background:#fff;padding:6px 26px;transform:rotate(-2deg);letter-spacing:.06em}
+#l4 .hb{font:220px/.9 Anton;letter-spacing:-.01em;text-transform:uppercase;margin-top:18px}
+#l4 .hb span{background:linear-gradient(transparent 62%,#ffe600 62%,#ffe600 92%,transparent 92%);padding:0 10px}
+#l4 .syd{font:118px/1 Pacifico;color:#fff;transform:rotate(-7deg);margin-top:-36px;text-shadow:5px 5px 0 #b3004f}
+#l4 .burst{position:absolute;width:210px;height:210px;background:#ffe600;clip-path:polygon(50% 0,61% 18%,82% 8%,80% 31%,100% 38%,85% 54%,97% 73%,75% 75%,70% 97%,52% 84%,33% 100%,27% 78%,4% 77%,15% 58%,0 40%,20% 31%,17% 9%,39% 17%);display:flex;align-items:center;justify-content:center;font:38px/1 Anton;transform:rotate(12deg)}
+
+/* 5 Art deco harbourside */
+#l5{background:radial-gradient(circle at 50% 120%,#0f5a4a 0%,#05261f 65%);color:#e8c77a}
+#l5 .sun{position:absolute;bottom:-540px;left:50%;width:1400px;height:1400px;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,rgba(232,199,122,.16) 0 3deg,transparent 3deg 12deg);border-radius:50%}
+#l5 .the{font:400 54px Poiret;letter-spacing:.7em;margin-left:.7em;position:relative}
+#l5 .hb{font:150px/1.02 Limelight;position:relative;margin-top:14px;text-shadow:0 4px 0 #6b4f12}
+#l5 .syd{font:400 56px Poiret;letter-spacing:.7em;margin-left:.7em;position:relative;margin-top:16px;display:flex;align-items:center;gap:26px}
+#l5 .syd i{display:block;width:120px;height:3px;background:#e8c77a;box-shadow:0 8px 0 #e8c77a}
+#l5 svg{position:relative;margin-bottom:22px}
+
+/* 6 Drip couture */
+#l6{background:#fbe9ea;color:#1a1016}
+#l6 .the{font:96px/1 Vibes;color:#e0457b}
+#l6 .hb{font:178px/1 Abril;position:relative;margin-top:-6px}
+#l6 .syd{font:600 40px sans-serif;letter-spacing:.8em;margin:120px 0 0 .8em;color:#1a1016}
+#l6 .drip{position:absolute;width:26px;background:linear-gradient(90deg,#1a1016,#4a3a44 45%,#1a1016);border-radius:0 0 13px 13px}
+#l6 .drip::after{content:"";position:absolute;left:-3px;bottom:-22px;width:32px;height:36px;background:radial-gradient(circle at 35% 30%,#8a7380 0 12%,#1a1016 45%);border-radius:50% 50% 50% 50%/45% 45% 55% 55%}
+</style></head><body>
+
+<div class="p" id="l1">
+  <svg width="700" height="110" viewBox="0 0 700 110" style="margin-bottom:6px"><path d="M10 100 Q350 -40 690 100" fill="none" stroke="#e9c46a" stroke-width="3"/><g stroke="#e9c46a" stroke-width="2">
+  <line x1="80" y1="78" x2="80" y2="100"/><line x1="160" y1="52" x2="160" y2="100"/><line x1="240" y1="36" x2="240" y2="100"/><line x1="320" y1="30" x2="320" y2="100"/><line x1="380" y1="30" x2="380" y2="100"/><line x1="460" y1="36" x2="460" y2="100"/><line x1="540" y1="52" x2="540" y2="100"/><line x1="620" y1="78" x2="620" y2="100"/></g><line x1="0" y1="100" x2="700" y2="100" stroke="#e9c46a" stroke-width="3"/></svg>
+  <div class="the gold">THE REAL</div>
+  <div class="hb gold">House Breaks
+    <svg width="900" height="200" viewBox="0 0 900 200" style="position:absolute;left:50%;top:-10px;transform:translateX(-50%)"><polyline points="560,0 585,48 566,78 600,112 582,140 612,200" fill="none" stroke="#0c0a14" stroke-width="7"/><polyline points="585,48 616,60" fill="none" stroke="#0c0a14" stroke-width="4"/><polyline points="600,112 626,104" fill="none" stroke="#0c0a14" stroke-width="3"/></svg>
+  </div>
+  <div class="syd">of Sydney</div>
+  <div class="rule"></div>
+  <div class="tag" style="color:#e9c46a">1 · CHAMPAGNE GOLD</div>
+</div>
+
+<div class="p" id="l2">
+  <div class="the">The Real</div>
+  <div class="hb">HOUSE<br>BRE<span class="off">A</span>KS</div>
+  <div class="spark" style="left:556px;top:560px">✦</div><div class="spark" style="left:640px;top:520px;font-size:34px">✦</div>
+  <div class="syd">of Sydney</div>
+  <div class="tag" style="color:#ffd1ec">2 · BONDI NEON (the broken letter flickers)</div>
+</div>
+
+<div class="p" id="l3">
+  <div class="the">THE REAL</div>
+  <div class="hb">House Breaks</div>
+  <div class="syd">OF SYDNEY</div>
+  <svg width="760" height="260" viewBox="0 0 760 260">
+    <rect x="40" y="230" width="680" height="30" fill="#fff"/>
+    <path d="M120 230 Q150 90 260 40 Q230 150 250 230Z" fill="#fff"/>
+    <path d="M230 230 Q270 70 400 20 Q360 150 380 230Z" fill="#fdf6f0"/>
+    <path d="M360 230 Q410 100 520 60 Q480 160 500 230Z" fill="#fff"/>
+    <path d="M480 230 Q520 140 610 120 Q580 180 600 230Z" fill="#fdf6f0"/>
+    <polyline points="400,20 382,70 398,96 376,140 392,170" fill="none" stroke="#ff8fb1" stroke-width="5"/>
+    <path d="M405 26 L430 10 L424 40Z" fill="#fff" transform="rotate(18 420 20)"/>
+  </svg>
+  <div class="tag" style="color:#fff;opacity:.85">3 · OPERA HOUSE SUNSET (one sail cracked)</div>
+</div>
+
+<div class="p" id="l4">
+  <div class="burst" style="left:60px;top:90px">DRAMA!</div>
+  <div class="burst" style="right:70px;bottom:150px;transform:rotate(-14deg);background:#fff">LEAKED!</div>
+  <div class="the">THE REAL</div>
+  <div class="hb"><span>HOUSE</span><br><span>BREAKS</span></div>
+  <div class="syd">of Sydney</div>
+  <div class="tag" style="color:#fff;opacity:.8">4 · GOSSIP MAG</div>
+</div>
+
+<div class="p" id="l5">
+  <div class="sun"></div>
+  <svg width="300" height="150" viewBox="0 0 300 150"><polyline points="20,140 150,20 280,140" fill="none" stroke="#e8c77a" stroke-width="6"/><rect x="200" y="40" width="26" height="50" fill="none" stroke="#e8c77a" stroke-width="5"/><polyline points="150,20 140,60 160,82 146,116" fill="none" stroke="#e8c77a" stroke-width="4"/></svg>
+  <div class="the">THE REAL</div>
+  <div class="hb">HOUSE<br>BREAKS</div>
+  <div class="syd"><i></i>OF SYDNEY<i></i></div>
+  <div class="tag" style="color:#e8c77a">5 · ART DECO HARBOURSIDE</div>
+</div>
+
+<div class="p" id="l6">
+  <div class="the">The Real</div>
+  <div class="hb">House<br><span style="position:relative;display:inline-block">Breaks
+    <div class="drip" style="left:13%;top:80%;height:40px"></div>
+    <div class="drip" style="left:52%;top:80%;height:74px"></div>
+    <div class="drip" style="left:87%;top:80%;height:52px"></div></span>
+  </div>
+  <div class="syd">OF SYDNEY</div>
+  <div class="tag" style="color:#e0457b">6 · DRIP COUTURE</div>
+</div>
+</body></html>
