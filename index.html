@@ -32,6 +32,39 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .err{color:var(--red);font-weight:700;font-size:15px}
 .hide{display:none!important}
 .view{min-height:70vh}
+/* get a quote */
+.ct .acts{display:grid;gap:8px;margin:4px 14px 12px}
+.ct .acts .call.up{margin:0}
+.qbtn{min-height:54px;border:0;border-radius:14px;background:var(--yel);color:var(--navy);font:inherit;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 3px 0 #d9ad16}
+.qbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #d9ad16}
+.qs{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(14,22,96,.55);animation:qfade .15s ease-out}
+.qs .sh{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;color:var(--navy);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:qup .22s ease-out}
+@media(min-width:700px){.qs{align-items:center}.qs .sh{border-radius:24px}}
+@keyframes qup{from{transform:translateY(40px);opacity:0}}@keyframes qfade{from{opacity:0}}
+.qs .qtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qs .qx,.qs .qb{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:20px;font-weight:900;cursor:pointer;flex:none}
+.qs .qbar{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qs .qbar i{height:8px;border-radius:99px;background:var(--soft)}.qs .qbar i.on{background:var(--blue)}
+.qs .kick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--blue);margin:6px 0 2px}
+.qs h3{font-size:30px;line-height:1.05;font-weight:900;margin:0 0 6px;font-stretch:115%}
+.qs h3 em{font-style:normal;color:var(--blue)}
+.qs .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.qs .tchips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qs .tchips button{min-height:64px;border-radius:16px;border:3px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+.qs .tchips button.on,.qs .tchips button:active{background:var(--yel)}
+.qs label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+.qs .ok{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.4;margin:14px 0 4px}
+.qs .ok input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.qs .go{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer}
+.qs .go:disabled{opacity:.6}
+.qs .rv{background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:10px}
+.qs .rv div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.qs .rv span{color:var(--muted)}.qs .rv b{text-align:right}
+.qs .rv img{width:100%;max-height:160px;object-fit:cover;border-radius:12px}
+.qs .edit{border:0;background:none;color:var(--blue);font:inherit;font-weight:800;text-decoration:underline;padding:10px 0;cursor:pointer}
+.qs .fine{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.qs .done{text-align:center;padding:10px 0}
+.qs .done .tick{width:76px;height:76px;margin:6px auto 12px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:40px;font-weight:900;color:var(--navy)}
+.qs .done .call{display:block;margin-top:14px;background:#1c6b33;color:#fff;border-radius:16px;padding:16px;font-weight:900;text-decoration:none;font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -353,13 +386,14 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <h2>Privacy</h2>
 <p class="lead">Short version: we only keep what we need to find you a good tradie, and we never sell it.</p>
 <div class="fineprint">
-<p><b>What we collect.</b> The problem you describe, any photo you add, your suburb, and your email if you ask us to send your top 3.</p>
+<p><b>What we collect.</b> The problem you describe, any photo you add, your suburb, and your email if you ask us to send your top 3. If you ask a tradie for a quote, also your name, mobile, email and any note you add.</p>
 <p><b>Why.</b> To work out what's wrong, find the right local tradies, email you your results, and check in once after the job to ask how it went.</p>
-<p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it.</p>
+<p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it. If you ask for a quote, it goes to that tradie with your request.</p>
+<p><b>Quote requests.</b> When you tap “Get a free quote” and tick the box, we send your name, mobile, email, suburb, job details and photo to the one tradie you picked, so they can contact you about a quote. Nobody else gets them. We keep a record of the request and check in once to ask whether they got back to you, which helps us rank tradies fairly.</p>
 <p><b>Voice.</b> If you tap the mic, your phone or browser's own speech service (Apple or Google) turns what you say into text. We only get the text, never the recording.</p>
 <p><b>Your ratings.</b> If you rate a tradie, the rating counts towards their Fix Score. We don't show your name or email.</p>
 <p><b>Usage.</b> We count anonymous things like searches and which tradies get called, so we can improve Get Fixed and show tradies we send them work. No names or emails are attached.</p>
-<p><b>Who sees it.</b> We use trusted services to run Get Fixed (hosting, email and AI). We never sell your details or give them to tradies.</p>
+<p><b>Who sees it.</b> We use trusted services to run Get Fixed (hosting, email and AI). We never sell your details. Tradies only get them when you ask one for a quote, and only that tradie.</p>
 <p><b>Stopping emails.</b> Every email has an unsubscribe link. One tap and we won't email you again.</p>
 <p><b>Your details.</b> To see or delete what we hold about you, email <a href="mailto:hello@getfixed.com.au">hello@getfixed.com.au</a>.</p>
 </div>
@@ -785,6 +819,7 @@ function card(p, i) {
   const PLACE = ['1ST CHOICE', '2ND CHOICE', '3RD CHOICE', '4TH CHOICE', '5TH CHOICE'];
   const pt = p.parts, bar = (label, v, max) => `<div class="sc-row"><span>${label}</span><span class="sc-t"><span class="sc-f" style="width:${Math.max(4, Math.round((v / max) * 100))}%"></span></span></div>`;
   const nb = !!p.newcomer;
+  if (p.id) (state.pmap = state.pmap || {})[p.id] = p;
   const el = node('ct' + (nb ? ' nb' : i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
     <span class="rank" aria-label="${nb ? 'New and local' : 'Number ' + (i + 1)}">${nb ? 'NEW' : i + 1}</span>
     <p class="place">${nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
@@ -792,7 +827,7 @@ function card(p, i) {
     ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
-    ${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-where="${nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}
+    <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb ? 0 : i + 1}" data-where="${nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
     <details class="more"${i === 0 ? ' open' : ''}><summary>See score and reviews</summary>
     ${pt && p.score ? scoreBox(p, pt, bar) : ''}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
@@ -871,7 +906,7 @@ function applyRerank(cardsEl, note, r, d, j, sub) {
   state.last = d; saveLast(j, sub, d);
   cardsEl.innerHTML = '';
   after.forEach((p, i) => cardsEl.appendChild(card(p, i)));
-  loadSummaries(cardsEl);
+  loadSummaries(cardsEl); enableQuotes(cardsEl);
   const bits = after.map((p) => p.gsum && PRICE_WORD[p.gsum.price_verdict] ? `<b>${esc(p.name)}</b>: ${PRICE_WORD[p.gsum.price_verdict]}` : '').filter(Boolean);
   const out = before.filter((id) => !after.some((p) => p.id === id)).map((id) => (r.picks.find((p) => p.id === id) || {}).name).filter(Boolean);
   const msg = (moved ? 'Updated after reading every Google review for price and repeat complaints.' : 'Checked every Google review for price and repeat complaints. The order stands.')
@@ -953,11 +988,11 @@ async function showPicks(r, lead, nl) {
     const top = r.picks[0];
     await say(r.passed ? `${lead} ${r.passed} passed. Here are the best ${r.picks.length}.` : `${lead} I couldn't confirm any of them yet, so here are the ${r.picks.length} best rated. Check them before they start.`);
     const c = node('cards'); r.picks.forEach((p, i) => c.appendChild(card(p, i)));
-    await show2(c); state.cardsEl = c;
+    await show2(c); state.cardsEl = c; enableQuotes(c);
     loadSummaries(c);
     if (nbp) {
       await say(`<b>Also worth a look:</b> a newer local business. Fewer reviews so far, but they passed every check, and everyone starts somewhere.`);
-      const c2 = node('cards'); c2.appendChild(card(nbp, 3)); await show2(c2); loadSummaries(c2);
+      const c2 = node('cards'); c2.appendChild(card(nbp, 3)); await show2(c2); loadSummaries(c2); enableQuotes(c2);
     }
     if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
   }
@@ -1057,6 +1092,83 @@ $('tForm').addEventListener('submit', async (e) => {
   } catch (err) { $('tErr').textContent = err.message; $('tErr').classList.remove('hide'); }
   finally { $('tBtn').disabled = false; $('tBtn').textContent = 'Join Get Fixed'; }
 });
+
+// "Get a free quote": three taps, sent to the one tradie they picked
+state.qok = new Set();
+async function enableQuotes(root) {
+  const btns = [...root.querySelectorAll('.qbtn')];
+  const want = [...new Set(btns.map((b) => b.dataset.qid))].filter((id) => !state.qok.has(id) && !(state.qno || new Set()).has(id));
+  if (want.length) {
+    try { const r = await call('gf-quote', { action: 'which', ids: want }); (r.ids || []).forEach((id) => state.qok.add(id)); state.qno = new Set([...(state.qno || []), ...want.filter((id) => !state.qok.has(id))]); } catch { return; }
+  }
+  btns.forEach((b) => b.classList.toggle('hide', !state.qok.has(b.dataset.qid)));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.qbtn'); if (b) openQuote(b.dataset.qid, +b.dataset.rank || null); });
+const TIMES = [['asap', 'ASAP'], ['week', 'This week'], ['month', 'This month'], ['pricing', 'Just pricing']];
+function openQuote(id, rank) {
+  const p = (state.pmap || {})[id]; if (!p) return;
+  const sub = $('suburb').value, j = state.job || {}, first = p.name;
+  const q = { step: 1, timing: '', name: store.get('qname') || '', phone: store.get('qphone') || '', email: store.get('email') || '', note: '' };
+  track('quote_open', { tradie_id: id, rank, now: true });
+  const wrap = document.createElement('div'); wrap.className = 'qs'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Get a free quote');
+  wrap.innerHTML = '<div class="sh"></div>'; document.body.appendChild(wrap);
+  const sh = wrap.firstChild, prevOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+  const close = () => { wrap.remove(); document.body.style.overflow = prevOverflow; };
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+  const top = (n) => `<div class="qtop">${n > 1 && n < 4 ? '<button class="qb" type="button" aria-label="Back">←</button>' : ''}<div class="qbar">${[1, 2, 3].map((k) => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</div><button class="qx" type="button" aria-label="Close">×</button></div>`;
+  const price = j.price ? `${money(j.price.low)}–${money(j.price.high)}` : '';
+  function render() {
+    const n = q.step;
+    if (n === 1) sh.innerHTML = top(1) + `<p class="kick">FREE QUOTE · STEP 1 OF 3</p><h3>When do you need <em>${esc(first)}?</em></h3><p class="sub">${esc(j.problem || 'Your job')}${sub && sub !== 'other' ? ' in ' + esc(sub) : ''}</p>
+      <div class="tchips">${TIMES.map(([k, l]) => `<button type="button" data-t="${k}" class="${q.timing === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    if (n === 2) sh.innerHTML = top(2) + `<p class="kick">STEP 2 OF 3</p><h3>Where should they <em>reach you?</em></h3><p class="sub">Only ${esc(first)} gets these.</p>
+      <form novalidate><label for="qn">Your name</label><input class="in" id="qn" autocomplete="name" value="${esc(q.name)}" required>
+      <label for="qp">Mobile</label><input class="in" id="qp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" value="${esc(q.phone)}" required>
+      <label for="qe">Email</label><input class="in" id="qe" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="${esc(q.email)}" required>
+      <label for="qnote">Anything else? <span style="font-weight:500;color:var(--muted)">(optional)</span></label><textarea class="in" id="qnote" rows="2" placeholder="e.g. it's worse after rain, parking out front">${esc(q.note)}</textarea>
+      <p class="err hide" id="qerr" role="alert"></p><button class="go" type="submit">Review my request</button></form>`;
+    if (n === 3) sh.innerHTML = top(3) + `<p class="kick">STEP 3 OF 3</p><h3>Look <em>right?</em></h3>
+      <div class="rv"><div><span>To</span><b>${esc(p.name)}</b></div><div><span>Job</span><b>${esc(j.problem || 'See note')}</b></div>${sub && sub !== 'other' ? `<div><span>Suburb</span><b>${esc(sub)}</b></div>` : ''}<div><span>When</span><b>${esc((TIMES.find((t) => t[0] === q.timing) || [])[1] || '')}</b></div>${price ? `<div><span>Fair price</span><b>${price}</b></div>` : ''}<div><span>You</span><b>${esc(q.name)}<br>${esc(q.phone)}<br>${esc(q.email)}</b></div>${q.note ? `<div><span>Note</span><b>${esc(q.note)}</b></div>` : ''}${state.photo ? `<img src="${state.photo}" alt="Your photo">` : ''}</div>
+      <button class="edit" type="button">Change something</button>
+      <label class="ok"><input type="checkbox" id="qok"> Send my details and this job to ${esc(p.name)} so they can quote. Nobody else gets them.</label>
+      <p class="err hide" id="qerr" role="alert"></p><button class="go" type="button" id="qsend">Send to ${esc(p.name)}</button>
+      <p class="fine">Free. No spam. We'll check in once to ask how it went. <a href="#privacy">Privacy</a></p>`;
+    if (n === 4) sh.innerHTML = top(4) + `<div class="done"><div class="tick">✓</div><h3>Sent to <em>${esc(p.name)}</em></h3><p class="sub">They'll call or email you about a quote. We've emailed you a copy.</p>
+      ${p.phone ? `<p class="sub" style="margin:0">Not heard back by tomorrow? Give them a call.</p><a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(id)}" data-rank="${rank || 0}" data-where="quote_done">Call ${esc(p.phone)}</a>` : ''}
+      <button class="go" type="button" id="qfin" style="background:var(--navy)">Done</button></div>`;
+    sh.querySelector('.qx').onclick = close;
+    const bk = sh.querySelector('.qb'); if (bk) bk.onclick = () => { q.step--; render(); };
+    if (n === 1) sh.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { q.timing = b.dataset.t; q.step = 2; track('quote_step', { tradie_id: id, props: { step: 1, timing: q.timing } }); render(); });
+    if (n === 2) {
+      const f = sh.querySelector('form'); setTimeout(() => (q.name ? sh.querySelector('#qp') : sh.querySelector('#qn')).focus(), 250);
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        q.name = $('qn').value.trim(); q.phone = $('qp').value.trim(); q.email = $('qe').value.trim(); q.note = $('qnote').value.trim();
+        const d = q.phone.replace(/[^\d+]/g, '').replace(/^\+61/, '0');
+        const bad = q.name.length < 2 ? 'Add your name.' : !/^0[2-478]\d{8}$/.test(d) ? 'Check your mobile. It should look like 0412 345 678.' : !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(q.email) ? 'Check your email.' : '';
+        if (bad) { $('qerr').textContent = bad; $('qerr').classList.remove('hide'); return; }
+        store.set('qname', q.name); store.set('qphone', q.phone); store.set('email', q.email);
+        q.step = 3; track('quote_step', { tradie_id: id, props: { step: 2 } }); render();
+      };
+    }
+    if (n === 3) {
+      sh.querySelector('.edit').onclick = () => { q.step = 2; render(); };
+      $('qsend').onclick = async () => {
+        if (!$('qok').checked) { $('qerr').textContent = 'Tick the box so we can pass your details on.'; $('qerr').classList.remove('hide'); return; }
+        const btn = $('qsend'); btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          await call('gf-quote', { action: 'send', tradie_id: id, rank, problem_id: state.jobId || null, suburb: sub === 'other' ? '' : sub, timing: q.timing, name: q.name, phone: q.phone, email: q.email, note: q.note, photo: state.photo || null, consent: true, sid: SID });
+          track('quote_sent', { tradie_id: id, rank, props: { timing: q.timing, photo: !!state.photo }, now: true });
+          q.step = 4; render();
+          document.querySelectorAll(`.qbtn[data-qid="${CSS.escape(id)}"]`).forEach((b) => { b.textContent = 'Request sent ✓'; b.disabled = true; });
+        } catch (err) { btn.disabled = false; btn.textContent = `Send to ${p.name}`; $('qerr').textContent = err.message; $('qerr').classList.remove('hide'); }
+      };
+    }
+    if (n === 4) $('qfin').onclick = close;
+  }
+  render();
+  document.addEventListener('keydown', function esc_(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc_); } });
+}
 
 show(location.hash.slice(1));
 loadCatalog();
