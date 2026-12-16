@@ -1,0 +1,34 @@
+[
+ {
+  "id": "job_drain",
+  "ok": true
+ },
+ {
+  "id": "job_tap",
+  "ok": true
+ },
+ {
+  "id": "job_hotwater",
+  "ok": true
+ },
+ {
+  "id": "job_roof",
+  "ok": true
+ },
+ {
+  "id": "job_power",
+  "ok": true
+ },
+ {
+  "id": "job_mould",
+  "ok": true
+ },
+ {
+  "id": "job_lock",
+  "ok": true
+ },
+ {
+  "id": "job_pests",
+  "ok": true
+ }
+]
