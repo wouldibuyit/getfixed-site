@@ -1,32 +1,32 @@
 [
   {
-    "start": "00:00",
-    "end": "00:01",
+    "start": 0.2,
+    "end": 1.6,
     "text": "My fuses stop fires."
   },
   {
-    "start": "00:01",
-    "end": "00:03",
+    "start": 1.9,
+    "end": 3.2,
     "text": "They don't stop shocks."
   },
   {
-    "start": "00:03",
-    "end": "00:04",
+    "start": 3.4,
+    "end": 4.1,
     "text": "That's her job."
   },
   {
-    "start": "00:04",
-    "end": "00:05",
+    "start": 4.4,
+    "end": 5.4,
     "text": "My worst nightmare,"
   },
   {
-    "start": "00:05",
-    "end": "00:07",
+    "start": 5.9,
+    "end": 6.9,
     "text": "a licensed sparky,"
   },
   {
-    "start": "00:07",
-    "end": "00:09",
+    "start": 7.2,
+    "end": 9.0,
     "text": "putting safety switches on every circuit."
   }
 ]

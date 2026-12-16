@@ -11,7 +11,8 @@ F=lambda w,s: ImageFont.truetype(FD+f'Archivo-{w}.ttf',s)
 W,H=720,1280
 YEL=(255,210,63); NAVY=(14,22,96); BLUE=(31,47,201)
 def ts(v):
-    v=str(v); p=v.split(':'); return float(p[0])*60+float(p[1])
+    v=str(v); p=v.split(':')
+    return float(p[0])*60+float(p[1]) if len(p)>1 else float(p[0])
 def cap(text,path):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=F(900,46)
     words=text.upper().split(); lines=[];ln=''
