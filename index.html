@@ -945,7 +945,7 @@ function wireSaid(root) {
 }
 function card(p, i) {
   const pick = i === 0 && p.confirmed && !p.newcomer;
-  const meta = [p.suburb, p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : null, yearsOf(p) ? `${yearsOf(p)} yrs` : null].filter(Boolean).join(' · ');
+  const meta = [p.suburb ? p.suburb + kmAway(p.suburb) : null, p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : null, yearsOf(p) ? `${yearsOf(p)} yrs` : null].filter(Boolean).join(' · ');
   const why = reasons(p, state.mode).filter((x) => !/^Rated /.test(x)).slice(0, 3);
   const PLACE = ['1ST CHOICE', '2ND CHOICE', '3RD CHOICE', '4TH CHOICE', '5TH CHOICE'];
   const pt = p.parts, bar = (label, v, max) => `<div class="sc-row"><span>${label}</span><span class="sc-t"><span class="sc-f" style="width:${Math.max(4, Math.round((v / max) * 100))}%"></span></span></div>`;
@@ -1369,6 +1369,18 @@ async function moreReviews(el, p) {
   const bar = $('sbar'), hero = document.querySelector('.hero');
   const onS = () => { const home = !$('v-home').classList.contains('hide'); bar.classList.toggle('on', home && hero.getBoundingClientRect().bottom < 0); };
   addEventListener('scroll', onS, { passive: true }); addEventListener('hashchange', onS); onS();
+}
+
+// how far each tradie is from the customer's suburb, from the suburb list (no lookups)
+state.geo = {};
+fetch('/data/suburbs.json').then((r) => r.json()).then((a) => { a.forEach(([n, la, ln]) => { state.geo[n] = [la, ln]; }); }).catch(() => {});
+function kmAway(tradieSub) {
+  const me = ($('subIn') && $('subIn').value || '').toLowerCase(), a = state.geo[me], b = state.geo[String(tradieSub).toLowerCase()];
+  if (!a || !b) return '';
+  if (me === String(tradieSub).toLowerCase()) return ' (your suburb)';
+  const t = Math.PI / 180, h = Math.sin((b[0] - a[0]) * t / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin((b[1] - a[1]) * t / 2) ** 2;
+  const k = 2 * 6371 * Math.asin(Math.sqrt(h));
+  return k < 1 ? ' (next door)' : ` (${Math.round(k)} km away)`;
 }
 
 show(location.hash.slice(1));
