@@ -28,6 +28,21 @@ episode is a waste of time. Before building, check the script against this:
 - **It flows.** Each cut answers the last line (whip transition, so the camera swings from one housewife to the next).
 - **The funniest line comes first or last,** never buried in the middle.
 
+## Testing what works (Jayden 17 Dec 2026: "help me determine it by trying different things")
+
+Change ONE thing at a time, run each version on at least 2 episodes, then keep the winner and write it here.
+Judge mostly on what strangers do: follows per 1,000 views and shares first, then average watch time /
+% watched to the end (Instagram Insights > the reel; Buffer doesn't give retention, so ask Jayden for a screenshot
+of the retention graph each week), then comments and saves. Ignore likes.
+
+Planned order (one week each, 3 episodes a week):
+1. **Length:** short (2 clips, 15 to 18 s) vs standard (3 clips, 22 to 26 s). Short is also cheaper (about US$1.50).
+2. **Opener:** the 2 s neon sign first vs straight into the character with "if your house could talk…" over them.
+3. **Jokes per episode:** one big punchline vs a joke every line.
+4. **Ending:** cliffhanger vs a punchline that resolves (does the cliffhanger make people follow, or annoy them?).
+5. **Cast:** 2 housewives vs 3 in one fight.
+Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet)_
+
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
 
 Dopamine peaks when the outcome is a 50/50: people keep watching while they don't know what happens next.
