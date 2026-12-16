@@ -1,6 +1,7 @@
-# The Eastern Suburbs Share House: series bible
+# The Real House Breaks of Sydney: series bible
 
-(Formerly "House Confessions". Ep 1, the Shower Grout, was the one-off pilot in the old talking-head format.)
+(Title chosen by Jayden, 16 Dec 2026. Formerly "House Confessions", briefly "Eastern Suburbs Share House".
+Ep 1, the Shower Grout, was the one-off pilot in the old talking-head format.)
 
 A weekly animated comedy series in the style of Sydney reality-TV housewives shows, except the
 "housewives" are the problems in an old Eastern Suburbs house. Glamorous, catty, dramatic and cute: they have
@@ -18,7 +19,7 @@ we can lean into selling a little more, e.g. a housemate getting "evicted" by a 
 
 - **Tagline:** the star's one-liner in the opening, glam pose, said straight to camera
   ("I've been in this shower longer than your marriage.").
-- **Glam confessional:** jewel-tone backdrop, soft beauty lighting, a glass of something, pure shade.
+- **Glam confessional (for asides, not the main fight):** jewel-tone backdrop, soft beauty lighting, a glass of something, pure shade.
 - **The group event:** a Christmas lunch, a pool party, a New Year's Eve do, a charity gala in the backyard,
   where the fight erupts. Glasses thrown, chairs pushed back, someone storms off.
 - **Feuds and alliances:** who's not speaking to whom carries from episode to episode.
@@ -33,18 +34,29 @@ mid-action, with no set-up: a glass of water thrown in someone's face, a blackou
 through the ceiling, a scream at the dinner table, or the star's tagline delivered like a slap.
 The first line is quotable. No slow intros, no establishing shots. Something new happens on screen every 1 to 2 seconds.
 
-## Format (35 to 40 seconds)
+## It's an argument, not a montage (Jayden, 16 Dec 2026)
 
-1. **Cold open, clip A (about 8 s):** the star's tagline OR the drama already happening at a group event,
-   the shock-hook line in the first second. Name strip for 3 s: "EASTERN SUBURBS SHARE HOUSE" + "<THE CHARACTER>, <age>".
-2. **Confessional, clip B (about 8 to 9 s):** the episode's star in a glam confessional, telling their side and
-   throwing shade at a housemate (this is what links the episodes).
-3. **Housemate cameo, clip C (about 9 to 10 s):** another housemate in their own booth reacts. This is where the
-   real fact usually lands, said as a burn. Use a returning character (their saved conf_frame) whenever possible.
-4. **Climax, clip D (about 9 to 10 s):** back to the scene, the fight escalates (thrown glass, storm-off, blackout),
-   then a cliffhanger (a knock at the door, a van's headlights, a new housemate arriving, a whisper from inside the walls).
-5. **End card (3.5 s):** "Need it fixed? GET FIXED getfixed.com.au" + "NEXT WEEK IN THE SHARE HOUSE / <next> / has something to say…".
-6. Captions burned in, timed from each clip's transcript.
+The story must flow and make sense: the housewives are TALKING TO EACH OTHER. Never cut to a character just
+to say their bit. Every clip after the first starts by answering the last line of the clip before it, by name
+("Excuse me, Switchboard?", "Babe, you're overreacting"), and every clip ends on a line that demands a reply
+(a jab, an accusation, "Grout! Are you seeing this?!"). Read the 3 lines out loud in order: it should sound like
+one fight, with a clear start (what kicked it off), a peak, and a cliffhanger. One character per clip
+(lip-sync breaks with two talking faces), so the back-and-forth comes from cutting between them, shot/reverse-shot.
+
+Make it fun, steal the reality-TV moves: the thrown glass (of pool water), "I'm not here to make friends",
+"Who said that?!", a slow zoom on a shocked face, someone storming off mid-sentence, a whispered aside to camera,
+a bleeped word, a fake-sweet "I love her, but…".
+
+## Format (30 seconds MAX, end card included; Jayden 16 Dec 2026: 40 s is too long)
+
+1. **Clip A, cold open (about 8 s):** the fight is already on. Shock-hook line in the first second, ends by
+   dragging in another housewife. Strip for 3 s: "THE REAL HOUSE BREAKS OF SYDNEY" + "<THE CHARACTER>, <age>".
+2. **Clip B, the comeback (about 9 s):** the other housewife fires back, in their confessional or their spot in
+   the house. The real fact usually lands here, as a burn. Name strip via `@LABEL`.
+3. **Clip C, the blow-up (about 9 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
+   door, headlights, a new housewife arriving, a whisper from inside the walls).
+4. **End card (2.8 s):** "Need it fixed? GET FIXED getfixed.com.au" + "NEXT WEEK / <next> / has something to say…".
+5. Captions burned in, timed from each clip's transcript. Check the total is 30 s or less before posting.
 
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
@@ -77,8 +89,8 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
   Reuse saved sheets and conf_frames to keep characters consistent and save money.
 - Transcripts sometimes come back with whole-second timestamps or misheard names ("Grant" for Grout). Time captions
   against the clip's audio level and fix the text in `clip_X_words.json` before assembling.
-- Caption: "Eastern Suburbs Share House, ep N: <The Character>" + one line of story + the fact in one plain sentence
-  + a question for comments + 5 or 6 hashtags incl. #housedrama #sharehouse. Mark as AI-generated.
+- Caption: "The Real House Breaks of Sydney, ep N: <The Character>" + one line of story + the fact in one plain sentence
+  + a question for comments + 5 or 6 hashtags incl. #housedrama #realhousebreaks. Mark as AI-generated.
 
 ## Cast
 
@@ -91,17 +103,17 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
 ## How to make one (all automatic)
 
 1. Write `_studio/veo/requests/share-house-NN-<slug>.json` like `confessions-02-switchboard-v2.json`: image jobs
-   for anything new (`<slug>_sheet`, `conf_frame` refs the sheet, `scene_frame` refs the sheet), then `clip_a`..`clip_d`
+   for anything new (`<slug>_sheet`, `conf_frame` refs the sheet, `scene_frame` refs the sheet), then `clip_a`..`clip_c`
    (video, model `gemini-omni-1.2-flash`, image = the scene or confession frame, the character SPEAKS the lines
    lip-synced, in the prompt; clips can use frames from earlier episodes' out folders), then `clip_X_words`
    (type `transcribe`, media = the clip).
 2. Commit and push: the "Veo video and images (Gemini)" workflow makes everything into `_studio/veo/out/<request name>/`.
    Images run first, so a clip can use a frame made in the same run.
-3. `python3 _studio/confessions/assemble.py <request name> "THE <CHARACTER>, <AGE>" "<Next character>" out.mp4 clip_a=7.8 clip_b=8.9 "clip_c=10.0@THE SHOWER GROUT, 34" clip_d=9.6`
+3. `python3 _studio/confessions/assemble.py <request name> "THE <CHARACTER>, <AGE>" "<Next character>" out.mp4 clip_a2=7.6 "clip_c=10.0@THE SHOWER GROUT, 34" clip_d=9.2`
    (cut about 0.6 s after the last spoken word; `@LABEL` adds a name strip when another housemate appears).
 4. Watch frames and check the captions match. Buffer's direct file upload is blocked from the cloud sandbox, so
    commit the finished mp4 to `_studio/confessions/episodes/` and give Buffer `upload_asset` the
    raw.githubusercontent URL at that commit (the repo is public). Then make Buffer drafts for Instagram
    (reel, isAiGenerated true) and TikTok (isAiGenerated true). Drafts only: Jayden approves.
 
-Cost: about US$3 an episode with 4 lip-synced clips (about US$0.75 each; images and transcripts cost cents).
+Cost: about US$2.25 an episode with 3 lip-synced clips (about US$0.75 each; images and transcripts cost cents).

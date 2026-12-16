@@ -13,7 +13,7 @@ D=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','veo','out',EP))+'
 FD=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','fonts'))+'/'
 F=lambda w,s: ImageFont.truetype(FD+f'Archivo-{w}.ttf',s)
 W,H=720,1280
-SERIES=os.environ.get('SERIES','EASTERN SUBURBS SHARE HOUSE')
+SERIES=os.environ.get('SERIES','THE REAL HOUSE BREAKS OF SYDNEY')
 YEL=(255,210,63); NAVY=(14,22,96); BLUE=(31,47,201)
 def ts(v):
     v=str(v); p=v.split(':')
@@ -42,7 +42,7 @@ def end(path):
     d.rectangle((W/2-230,480,W/2+230,580),fill=YEL)
     d.text((W/2,530),'GET FIXED',font=F(900,64),fill=NAVY,anchor='mm')
     d.text((W/2,630),'getfixed.com.au',font=F(700,36),fill='white',anchor='mm')
-    d.text((W/2,980),'NEXT WEEK IN THE SHARE HOUSE',font=F(900,30),fill=YEL,anchor='mm')
+    d.text((W/2,980),'NEXT WEEK',font=F(900,30),fill=YEL,anchor='mm')
     sz=48
     while d.textlength(NEXT,font=F(900,sz))>660: sz-=4
     d.text((W/2,1040),NEXT,font=F(900,sz),fill='white',anchor='mm')
