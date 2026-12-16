@@ -129,6 +129,14 @@ with other posts. The series task runs Sun, Tue and Fri and builds one episode e
 about a week ahead so Jayden has time to approve. Budget for the series: US$10 a week (about US$2.25 an episode).
 End cards say "NEXT TIME ON" (the next episode is 2 or 3 days away).
 
+## Pending scripts
+
+Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent). _(none)_
+
+## Spend log
+
+- 16 Dec 2026: ep 2 built 3 times while the format was settled (2 + 4 + 1 clips), about US$5.25.
+
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
 Running mystery: something is living in the walls. Every few episodes ends with a creepy whisper or a crack in
