@@ -21,3 +21,8 @@ Next ideas (summer, every trade; check each fact before use):
 - Scratching in the ceiling (roofer/pest): a possum in through a gap, needs a one-way flap and the gap sealed.
 - Drip from the ceiling in a summer storm (roofer): blocked gutters or a cracked tile.
 - Pool gate that won't click shut (fencing): pool safety, latch and hinges.
+
+Schedule (17 Dec 2026, Jayden: stop the older tip reels, post the new ones):
+- The 17 older tip reels are Buffer drafts now (kept, not deleted).
+- Ep1 Sat 19 Dec, ep2 Mon 21, ep3 Wed 23, ep4 Sat 26, all 7pm on Instagram and TikTok.
+- Eps 5-10 get made on 22 Dec and start Mon 28 Dec (not 6 Jan), Mon/Wed/Sat 7pm.
