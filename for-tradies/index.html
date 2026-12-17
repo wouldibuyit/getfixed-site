@@ -13,7 +13,13 @@
 .no{background:#FFF1E0;border-radius:12px;padding:12px;margin:10px 0}.ok{background:#E6F4EA;border-radius:12px;padding:12px;margin:10px 0}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:900;font-size:17px;background:#1C6B33;color:#fff;margin-top:10px;cursor:pointer}
 textarea.in{min-height:110px}
-</style></head><body>
+</style><style>.spn{background:#FFF1E6;border:3px solid #FF7A1A;border-radius:22px;padding:22px 20px;margin:8px 0 40px}
+.spn .tag{display:inline-block;background:#FF7A1A;color:#fff;font-weight:900;font-size:13px;letter-spacing:.08em;border-radius:6px;padding:4px 9px}
+.spn h3{margin:12px 0 4px;font-size:26px;line-height:1.15;color:#0E1660}
+.spn .pr{font-size:20px;font-weight:900;color:#C2410C;margin:0 0 10px}
+.spn ul{margin:0 0 16px;padding-left:20px;font-size:17px;line-height:1.5;color:#24283A}
+.spn .go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#FF7A1A;color:#fff;font-weight:900;font-size:18px;text-decoration:none}
+.spn small{display:block;margin-top:10px;font-size:15px;color:#4d5163}</style></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, sign up free, and see exactly how your score is worked out and what would raise it. Nobody can pay to get into the top 3.</p></div></section>
 <main class="wrap" id="app">
 <h2>1. Find your business</h2>
@@ -22,7 +28,15 @@ textarea.in{min-height:110px}
 <div id="step2"></div>
 <p class="fine">Not listed? We're in Sydney's Eastern Suburbs first. <a href="mailto:hello@getfixed.com.au">Email us</a> and we'll check your business.</p>
 </main>
-<div class="wrap"><div id="score"></div><p class="fine"><a href="/how-we-rank/">How we rank</a> · <a href="/share/">Top 3 share kit</a></p></div>
+<div class="wrap"><div id="score"></div><div class="spn" id="sponsor"><span class="tag">SPONSORED SPOT</span>
+<h3>Want to be seen by more customers?</h3>
+<p class="pr">$49 a month</p>
+<ul><li>Your business shown under the top 3 when people near you search for your trade</li>
+<li>One trade, one area, month to month. Stop any time</li>
+<li>Always marked "Sponsored". Only for tradies who pass all our checks with a strong score</li>
+<li>It never changes your ranking or puts you in the top 3. That's earned</li></ul>
+<a class="go" href="mailto:hello@getfixed.com.au?subject=Sponsored%20spot%20on%20Get%20Fixed&amp;body=Business%20name%3A%20%0ATrade%3A%20%0AArea%20(e.g.%20Eastern%20Suburbs)%3A%20%0AMobile%3A%20">Email us to sponsor</a>
+<small>hello@getfixed.com.au · Tell us your business, trade and area and we'll set it up.</small></div><p class="fine"><a href="/how-we-rank/">How we rank</a> · <a href="/share/">Top 3 share kit</a></p></div>
 <script>
 const API='https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/gf-score';
 const $=id=>document.getElementById(id), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
