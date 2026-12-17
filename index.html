@@ -666,12 +666,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct q{font-size:16px;line-height:1.45}
 .ct q small{font-size:14px;color:#5d6170}
 .ct q .lb{font-size:13px}
-.ct .said .row{display:grid;gap:10px;overflow:visible;padding:0 14px}
-.ct .said .row q{margin:0}
-.ct .said q .tx{-webkit-line-clamp:unset;display:block}
 .ct .said .sh{font-size:14px;color:#4d5163}
-.ct .morerv{display:block;margin:10px 14px 0;width:calc(100% - 28px);min-height:48px;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-size:16px;font-weight:800;cursor:pointer}
-.ct .morerv.hide{display:none}
+.ct .said .sh span{font-size:14px;font-weight:800}
+.ct .said .dots i{width:9px;height:9px}
 .ct .gsum .sh{font-size:14px}
 .ct .gsum li{font-size:16px}
 .ct .gsum li b{font-size:13px}
@@ -686,8 +683,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .pcard small,.pcard .lg{font-size:15px}
 .side .fine2,.fine{font-size:14px}
 .srow span.m{font-size:14px}
-.ct.sp{border:2px solid #9aa0b5}
-.ct.sp .place{background:#4d5163;color:#fff}
+.ct.sp{border:3px solid #FF7A1A}
+.ct.sp .place{background:#FF7A1A;color:#fff}
+.ct.sp .rank{background:#fff;color:#C2410C}
 .ct.sp .rank{font-size:14px}
 </style>
 <footer class="site-foot"><div class="wrap">
@@ -960,22 +958,20 @@ function gq(v, label, cls) {
 // all the customer quotes in one row you swipe through, so the card stays short
 function saidRow(p) {
   const q = [];
-  if (p.review) q.push(gq(p.review, ''));
+  if (p.review) q.push(gq(p.review, 'Recent review'));
   if (!p.gsum && p.on_price && (!p.review || p.on_price.text !== p.review.text)) q.push(gq(p.on_price, 'On price', 'ex'));
   if (!p.gsum && p.on_service && (!p.review || p.on_service.text !== p.review.text)) q.push(gq(p.on_service, 'On service', 'ex'));
   if (!q.length) return '';
-  return `<div class="said"><p class="sh">What customers say</p><div class="row">${q.join('')}</div><button type="button" class="morerv hide"></button></div>`;
+  return `<div class="said${q.length === 1 ? ' one' : ''}"><p class="sh">What customers say <span>Swipe →</span></p><div class="row">${q.join('')}</div><div class="dots">${q.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
 }
-// one review shows; the rest open with a plain button (no swiping)
 function wireSaid(root) {
-  root.querySelectorAll('.said').forEach((said) => {
-    const qs = [...said.querySelectorAll('.row q')], b = said.querySelector('.morerv');
-    if (!b) return;
-    const open = said.dataset.open === '1';
-    qs.forEach((q, n) => q.classList.toggle('hide', !open && n > 0));
-    b.classList.toggle('hide', qs.length < 2 || open);
-    b.textContent = `See ${qs.length - 1} more review${qs.length - 1 === 1 ? '' : 's'}`;
-    if (!b.dataset.w) { b.dataset.w = 1; b.addEventListener('click', () => { said.dataset.open = '1'; wireSaid(said.parentElement); track('more_reviews', {}); }); }
+  root.querySelectorAll('.said .row').forEach((row) => {
+    if (row.dataset.w) return; row.dataset.w = 1;
+    row.addEventListener('scroll', () => {
+      const qs = [...row.children], dots = row.parentElement.querySelectorAll('.dots i');
+      let k = 0, best = 1e9; qs.forEach((q, n) => { const d = Math.abs(q.offsetLeft - row.offsetLeft - row.scrollLeft - 14); if (d < best) { best = d; k = n; } });
+      dots.forEach((d, n) => d.classList.toggle('on', n === k));
+    }, { passive: true });
   });
 }
 function card(p, i) {
@@ -1379,9 +1375,12 @@ async function moreReviews(el, p) {
   const have = new Set([...el.querySelectorAll('.said q .tx')].map((x) => x.textContent.replace(/[“”…]/g, '').slice(0, 40)));
   const add = list.filter((v) => !have.has(v.text.replace(/[“”…]/g, '').slice(0, 40)));
   if (!add.length) return;
-  if (!said) { said = node('said', '<p class="sh">What customers say</p><div class="row"></div><button type="button" class="morerv hide"></button>'); d.insertBefore(said, d.querySelector('summary').nextSibling); }
+  if (!said) { said = node('said', '<p class="sh">What customers say <span>Swipe →</span></p><div class="row"></div><div class="dots"></div>'); d.insertBefore(said, d.querySelector('summary').nextSibling); }
   const row = said.querySelector('.row'); add.forEach((v) => row.insertAdjacentHTML('beforeend', gq(v, '')));
-  wireSaid(el);
+  const n = row.children.length; said.classList.toggle('one', n === 1);
+  said.querySelector('.dots').innerHTML = [...Array(n)].map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('');
+  const sh = said.querySelector('.sh'); sh.innerHTML = `What customers say <span>${n > 1 ? n + ' reviews · Swipe →' : ''}</span>`;
+  row.removeAttribute('data-w'); wireSaid(el);
 }
 
 // new look: job cards, price guide, sticky bar
