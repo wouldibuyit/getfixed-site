@@ -1,0 +1,23 @@
+# The 3am Sound (Get Fixed series, started 17 Dec 2026)
+
+Horror-trailer shorts: a night sound in a Bondi-area home, the reveal, one plain explanation, then the end card
+"Got an issue? GET FIXED / Find it. Snap it. Fix it. / getfixed.com.au". 17-20 s. No selling until the end card.
+
+Posting (Jayden, 17 Dec 2026): Mon/Wed/Sat 7pm, the days House Breaks of Sydney (Sun/Tue/Thu) isn't on.
+Target Bondi and the Eastern Suburbs: suburb in the timecode, Bondi question in the caption, Bondi hashtags, location tag.
+
+Jayden's rules: it's summer in Sydney, so lead with summer problems, and cover every trade, not just plumbing.
+
+Make one: add frames and clips to a request in ../veo/requests (2 stills + 2 Omni clips per episode, about US$1.50),
+add its words to eps.py and its trims to cut.py (find the bangs with a loudness scan), then python3 eps.py epN && python3 cut.py epN.
+
+Done: ep1 water hammer, ep2 creaking floor, ep3 roof ticking, ep4 gurgling drain.
+Next ideas (summer, every trade; check each fact before use):
+- Termites clicking in the wall (pest controller): soldiers head-bang to warn the colony; summer is swarm season.
+- Aircon dripping/rattling at 3am (aircon tech): blocked condensate drain, loose panel.
+- Switchboard buzzing in a heatwave (electrician): everything running, loose connection.
+- Smoke alarm chirp at 3am (electrician/DIY): low battery, replace the alarm after its life span.
+- Hot water system rumbling (plumber): sediment in the tank.
+- Scratching in the ceiling (roofer/pest): a possum in through a gap, needs a one-way flap and the gap sealed.
+- Drip from the ceiling in a summer storm (roofer): blocked gutters or a cracked tile.
+- Pool gate that won't click shut (fencing): pool safety, latch and hinges.
