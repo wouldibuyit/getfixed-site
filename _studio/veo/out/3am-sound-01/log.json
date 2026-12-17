@@ -1,0 +1,20 @@
+[
+ {
+  "id": "frame_hall",
+  "ok": true
+ },
+ {
+  "id": "frame_wall",
+  "ok": true
+ },
+ {
+  "id": "clip_hall",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "clip_wall",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ }
+]

@@ -62,6 +62,8 @@ models/gemini-3.1-flash-live-preview bidiGenerateContent
 models/gemini-3.8-live bidiGenerateContent
 models/gemini-3.8-live-extended-thinking bidiGenerateContent
 models/gemini-4-live bidiGenerateContent
+models/gemini-live-1 
+models/gemini-live-duplex-1 
 models/genie-4 
 models/gemini-robotics-er-2-streaming-preview bidiGenerateContent
 models/gemini-3.5-live-translate-preview bidiGenerateContent
