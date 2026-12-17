@@ -23,7 +23,7 @@ HEAD = '''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta na
 .cards b{{display:block;font-size:19px;line-height:1.25}}.cards span{{display:block;font-size:15px;color:var(--muted);margin-top:4px}}
 .cards em{{font-style:normal;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}}
 </style>
-<script type="application/ld+json">{ld}</script></head><body>
+<script type="application/ld+json">{ld}</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/?s=article">GET <b>FIXED</b></a><a class="sm" href="/articles/">Articles</a></div></header>'''
 FOOT = '''<footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p>Nobody can pay to get into the top 3.</p><p><a href="/articles/">Articles</a> · <a href="/guides/">Price guides</a> · <a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/#privacy">Privacy</a></p></div></footer></body></html>'''
 
