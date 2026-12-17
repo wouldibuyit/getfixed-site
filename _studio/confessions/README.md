@@ -129,6 +129,13 @@ with other posts. The series task runs Sun, Tue and Fri and builds one episode e
 about a week ahead so Jayden has time to approve. Budget for the series: US$10 a week (about US$2.25 an episode).
 End cards say "NEXT TIME ON" (the next episode is 2 or 3 days away).
 
+## Brand
+
+Official Get Fixed logo (Jayden, 17 Dec 2026): `_studio/brand/getfixed-logo.png` (transparent; stacked italic GET in white /
+FIXED. in yellow with a drop as the full stop; original on blue: `getfixed-logo-on-blue.png`). Use it wherever Get Fixed
+appears on screen; never type the name as text in its place. The end card (`endcard.py`) already uses it. Episodes made
+before 17 Dec (ep 1 and ep 2) keep the old wordmark.
+
 ## Pending scripts
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent). _(none)_

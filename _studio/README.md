@@ -24,3 +24,10 @@ Series: Fix it in 30 seconds, Don't DIY this, What is it?, Fair Price Friday, Sy
 blinking, squash and stretch, and a mouth that lip-syncs to the voiceover (ENV from the voice clips; set OFF per scene).
 Scenes should be illustrated and moving (sinks, quotes, flying cash, price tags, confetti, phones), not text on flat colour.
 Use expressive voice settings (stability 0.3, style 0.7). Improve Drip and the scenes a little every week.
+
+
+## Brand (17 Dec 2026)
+
+The official Get Fixed logo is `_studio/brand/getfixed-logo.png` (transparent PNG: stacked italic GET in white, FIXED. in
+yellow with a drop as the full stop). Use it on every new video wherever Get Fixed appears; `engine.endcard()` and
+`confessions/endcard.py` already draw it. Don't type "GET FIXED" as a stand-in for the logo.

@@ -53,11 +53,16 @@ def tick(c,x,y,s,col):
 def cross(c,x,y,s,col):
     c.set_source_rgb(*col); c.set_line_width(s*0.22); c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.move_to(x-s*0.35,y-s*0.35); c.line_to(x+s*0.35,y+s*0.35); c.move_to(x+s*0.35,y-s*0.35); c.line_to(x-s*0.35,y+s*0.35); c.stroke()
+_LOGO=None
+def brand_logo():
+    global _LOGO
+    if _LOGO is None: _LOGO=cairo.ImageSurface.create_from_png(os.path.join(os.path.dirname(os.path.abspath(__file__)),'brand','getfixed-logo.png'))
+    return _LOGO
 def endcard(c,t,line1="FIND IT. SNAP IT.",line2="GET FIXED.",sub="getfixed.com.au"):
     c.set_source_rgb(*NAVY); c.paint()
-    k=max(0.01,back(t/0.4)); c.save(); c.translate(W/2,760); c.scale(k,k)
-    font(c,150); a=ext(c,"GET "); b=ext(c,"FIXED"); x0=-(a.x_advance+b.x_advance)/2
-    c.set_source_rgb(*WHITE); c.move_to(x0,0); c.show_text("GET "); c.set_source_rgb(*YEL); c.move_to(x0+a.x_advance,0); c.show_text("FIXED"); c.restore()
+    # official logo (Jayden, 17 Dec 2026): _studio/brand/getfixed-logo.png, stacked GET / FIXED. with a drop
+    k=max(0.01,back(t/0.4)); logo=brand_logo(); lw=680/logo.get_width()
+    c.save(); c.translate(W/2,600); c.scale(k*lw,k*lw); c.set_source_surface(logo,-logo.get_width()/2,-logo.get_height()/2); c.paint(); c.restore()
     font(c,64); fs=min(64,64*900/max(ext(c,line1).x_advance,ext(c,line2).x_advance))
     if t>0.3: text(c,line1,W/2,920,fs,WHITE)
     if t>0.45: text(c,line2,W/2,1000,fs,YEL)
