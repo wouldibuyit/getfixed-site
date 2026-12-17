@@ -10,7 +10,7 @@ HEAD = '''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta na
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="{ogtype}"><meta property="og:url" content="{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,700;100,800;125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100,400;0,100,700;0,100,800;0,125,900;1,125,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css"><style>
 .art h2{{text-transform:none;font-size:25px;line-height:1.15;letter-spacing:-.01em}}
 .art p,.art li{{font-size:18px}}.art a{{color:var(--blue);font-weight:700}}
