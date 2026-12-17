@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is my quote fair? Free tradie quote checker for Sydney | Get Fixed</title>
+<meta name="description" content="Snap your tradie's quote and see in seconds if it's fair for Sydney. Free, no sign-up. Plumbers, electricians, painters, roofers and more.">
+<meta name="theme-color" content="#1F2FC9"><link rel="canonical" href="https://getfixed.com.au/quote-check/">
+<meta property="og:title" content="Is my quote fair? Free quote checker for Sydney"><meta property="og:description" content="Snap your tradie's quote. See if it's fair in seconds. Free, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://getfixed.com.au/quote-check/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,700;100,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guides/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Is my quote fair? Get Fixed quote checker","url":"https://getfixed.com.au/quote-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"description":"Free checker that compares a tradie's quote with the fair price for the job in Sydney."}</script>
+<style>
+.card{background:#fff;border-radius:20px;padding:20px;margin:-22px 0 0;position:relative;box-shadow:0 6px 30px rgba(14,22,96,.12)}
+.snap{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:16px;border:0;background:var(--yel);color:var(--navy);font:900 20px Archivo,sans-serif;cursor:pointer}
+.or{text-align:center;color:var(--muted);font-weight:700;margin:14px 0}
+textarea,input,select{width:100%;font:18px Archivo,sans-serif;color:var(--navy);border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+textarea{min-height:96px;resize:vertical}label{display:block;font-weight:800;margin:14px 0 6px}
+.go{width:100%;min-height:60px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:900 20px Archivo,sans-serif;margin-top:16px;cursor:pointer}
+.go:disabled{opacity:.6}.thumb{display:none;margin-top:12px;border-radius:12px;max-height:180px;max-width:100%}
+.err{color:#B3261E;font-weight:700;margin-top:10px}
+.v{border-radius:20px;padding:22px;margin:20px 0 0;color:var(--navy)}
+.v.good,.v.fair{background:#DDF3E3}.v.low{background:var(--soft)}.v.high{background:#FFF1C9}.v.very-high{background:#FFE0DA}
+.v .lab{font-stretch:125%;font-weight:900;font-size:clamp(30px,8vw,42px);line-height:1;text-transform:uppercase}
+.v .amt{font-weight:800;font-size:20px;margin:8px 0 4px}
+.bar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#BFD2FF,#9BE0AE 30%,#9BE0AE 62%,#FFD98A 80%,#FF9F8A);margin:34px 0 8px}
+.pin{position:absolute;top:-30px;transform:translateX(-50%);font-weight:900;font-size:14px;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;top:22px;width:4px;height:24px;margin-left:-2px;background:var(--navy);border-radius:2px}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted)}
+.read{font-size:15px;color:var(--muted)}.read b{color:var(--navy)}
+#res h2{font-size:22px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/?s=qc">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header>
+<section class="hero"><div class="wrap"><span class="kick">Free · no sign-up</span><h1>Is my quote fair?</h1>
+<p class="lede">Snap your tradie's quote. We'll show you in seconds how it compares with what people in Sydney usually pay.</p></div></section>
+<main class="wrap">
+<div class="card" id="form">
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <button class="snap" id="snapBtn" type="button">📷 Snap or upload your quote</button>
+  <img class="thumb" id="thumb" alt="Your quote">
+  <div class="or">or</div>
+  <label for="words">Type what the quote is for</label>
+  <textarea id="words" placeholder="e.g. Clear blocked kitchen drain, hydro jet"></textarea>
+  <label for="price">Quoted price (optional if it's in the photo)</label>
+  <input id="price" inputmode="decimal" placeholder="$">
+  <button class="go" id="go" type="button">Check my quote</button>
+  <div class="err" id="err" hidden></div>
+</div>
+<div id="res" hidden></div>
+<h2>How it works</h2>
+<p>We read the quote, work out the job, and compare the price with fair Sydney ranges for that job. We also show what's usually included, what's often extra, and what to ask before you say yes.</p>
+<p class="fine">A guide only, not advice: every job is different, and a higher price can be fair for a bigger or harder job. We don't keep your photo.</p>
+<div class="band"><h2>Need someone <span class="y">you can trust?</span></h2><p>We name the 3 best checked local tradies for your job. Nobody can pay to get into the top 3.</p><a class="cta" href="/?s=qc-band">Find my top 3 →</a></div>
+</main>
+<footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p class="fine"><a href="/">Home</a> · <a href="/guides/">Price guides</a> · <a href="/articles/">Articles</a> · <a href="/how-we-rank/">How we rank</a></p></div></footer>
+<script>
+const API='https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/gf-api';
+const $=(id)=>document.getElementById(id);const money=(n)=>'$'+Math.round(n).toLocaleString('en-AU');
+const esc=(t)=>String(t??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let img=null;
+$('snapBtn').onclick=()=>$('file').click();
+$('file').onchange=async(e)=>{const f=e.target.files[0];if(!f)return;img=await shrink(f);$('thumb').src=img;$('thumb').style.display='block';$('snapBtn').textContent='📷 Change photo';};
+function shrink(f){return new Promise((ok)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85));};i.src=r.result;};r.readAsDataURL(f);});}
+$('go').onclick=async()=>{
+  const text=$('words').value.trim(),price=parseFloat($('price').value.replace(/[^0-9.]/g,''))||null;
+  $('err').hidden=true;
+  if(!img&&!text){$('err').textContent='Add a photo of the quote, or type what it’s for.';$('err').hidden=false;return;}
+  $('go').disabled=true;$('go').textContent='Reading your quote…';
+  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'quote_check',text,image:img,price})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');show(d);}
+  catch(e){$('err').textContent=e.message==='Failed to fetch'?'Check your connection and try again.':e.message;$('err').hidden=false;}
+  $('go').disabled=false;$('go').textContent='Check my quote';
+};
+function asks(d){const q=[];const rd=d.read||{};
+  if(rd.gst==='not shown')q.push('Is GST included in that price?');
+  if(rd.callout_fee==null)q.push('Is the call-out fee included?');
+  (d.job.excludes||[]).slice(0,2).forEach((x)=>q.push(`Does it include ${x.toLowerCase()}, or is that extra?`));
+  if(d.job.licence)q.push(`What's your licence number? (${d.job.licence} is needed in NSW)`);
+  q.push('Is the price fixed, or could it change once you start?');return q.slice(0,5);}
+function show(d){const R=$('res');R.hidden=false;
+  if(!d.job){R.innerHTML=`<div class="v low"><div class="lab">We couldn't tell</div><p>We couldn't work out the job from that. Try typing what the quote is for, like “replace hot water system”.</p></div>`;R.scrollIntoView({behavior:'smooth'});return;}
+  const p=d.price,t=d.total,v=d.verdict;let h='';
+  if(v&&p){const lo=p.low*0.6,hi=p.high*1.4,pos=Math.max(2,Math.min(98,(t-lo)/(hi-lo)*100));
+    h+=`<div class="v ${v.level}"><div class="lab">${esc(v.label)}</div><div class="amt">Your quote: ${money(t)} for ${esc(d.job.problem.toLowerCase())}</div><p>${esc(v.say)}</p>
+    <div class="bar"><div class="pin" style="left:${pos}%">${money(t)}</div></div><div class="ends"><span>Fair: ${money(p.low)}–${money(p.high)}</span><span>Most pay ~${money(p.typical)}</span></div></div>`;}
+  else if(p){h+=`<div class="v low"><div class="lab">${money(p.low)}–${money(p.high)}</div><p>That's the fair range for ${esc(d.job.problem.toLowerCase())} in Sydney. Most people pay about ${money(p.typical)}. Add your quoted price to see where it sits.</p></div>`;}
+  else{h+=`<div class="v low"><div class="lab">${esc(d.job.problem)}</div><p>We don't have a fair price for this job yet.</p></div>`;}
+  if(d.read&&(d.read.items||[]).length){h+=`<p class="read">We read: <b>${esc(d.read.job_in_words)}</b>${d.read.gst!=='not shown'?` · GST ${esc(d.read.gst)}`:''}${d.read.more_than_one_job?' · <b>looks like more than one job, so it may fairly cost more</b>':''}</p>`;}
+  h+=`<div class="two"><div class="box"><b>Usually included</b><ul>${(d.job.includes||[]).map((x)=>`<li>${esc(x)}</li>`).join('')||'<li>Labour for the job</li>'}</ul></div><div class="box"><b>Often extra</b><ul>${(d.job.excludes||[]).map((x)=>`<li>${esc(x)}</li>`).join('')||'<li>Parts and call-out</li>'}</ul></div></div>`;
+  if((d.job.drivers||[]).length)h+=`<p><b>What changes the price:</b> ${d.job.drivers.map(esc).join(', ')}.</p>`;
+  h+=`<h2>Ask before you say yes</h2><ul>${asks(d).map((x)=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  h+=`<a class="cta" href="/?q=${encodeURIComponent(d.job.problem)}&s=qc">Get a second quote from the top 3 →</a>`;
+  h+=`<button class="go" type="button" id="share" style="background:var(--navy)">Send this checker to a friend</button>`;
+  R.innerHTML=h;R.scrollIntoView({behavior:'smooth'});
+  $('share').onclick=()=>{const u='https://getfixed.com.au/quote-check/';if(navigator.share)navigator.share({title:'Is my quote fair?',text:'Snap a tradie quote and see if it’s fair:',url:u}).catch(()=>{});else{navigator.clipboard.writeText(u);$('share').textContent='Link copied ✓';}};
+}
+</script>
+</body></html>
