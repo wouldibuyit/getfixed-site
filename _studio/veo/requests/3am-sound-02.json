@@ -1,0 +1,94 @@
+{
+ "jobs": [
+  {
+   "id": "ep2_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. Looking down the dark hallway of an old Bondi terrace house at night from a bedroom doorway: long worn timber floorboards in cold blue moonlight from a window, a rug, skirting boards, a bedroom door ajar. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep2_frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic macro film still, vertical 9:16. Under the floor of an old house: timber floorboards seen from below resting on rough timber joists, old nails, cobwebs, cold blue light leaking through the gaps between the boards. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep2_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep2_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, static camera looking down the dark hallway. Silence, then slow loud creaks move along the floorboards one after another, exactly like heavy footsteps walking towards the camera, but nobody is there. The creaks stop right in front of the camera. A long silent pause. One last creak. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music"
+  },
+  {
+   "id": "ep2_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep2_frame_b.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal macro horror shot under the floor. The floorboards above shift and flex slightly against the joists, nails squeak as they move, fine dust falls through the gaps in the light, each movement makes a loud woody creak. Slow push-in. Sound design: wood creaks, nail squeaks, low rumble. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music, flood"
+  },
+  {
+   "id": "ep3_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark bedroom of a Sydney house at night seen from the bed, looking up at the white ceiling with a still ceiling fan, cold blue moonlight through venetian blinds making stripes across the ceiling. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep3_frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. Inside a dark roof space under a corrugated metal roof: timber rafters and battens, the underside of the metal sheets with screw points, thin lines of moonlight through tiny gaps, dusty insulation. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep3_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep3_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, very slow push-in towards the ceiling. Silence. Then sharp loud ticks and knocks above the ceiling, tick... tick... tick-tick, moving across the room, like something tapping on the other side of the ceiling. The fan wobbles very slightly. Then a louder metallic pop. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music"
+  },
+  {
+   "id": "ep3_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep3_frame_b.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror shot inside the roof space. The metal roof sheets contract as they cool: sharp loud metallic ticks and pops travel along the sheet, each one making the sheet flex slightly against the screws and battens, dust drifts in the moonlight beams. Slow camera drift. Sound design: metal ticks, pops, creaks, night wind. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music, flood"
+  },
+  {
+   "id": "ep4_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark small Sydney bathroom at night: white tiles, a pedestal basin with a dark plughole in the foreground, a shower recess behind, cold blue moonlight through a frosted window, a dripping silence. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep4_frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic macro film still, vertical 9:16. Inside a dark drain pipe: the curved U-bend of a white PVC trap holding still dark water, thin light from above, grime on the pipe walls. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep4_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep4_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, slow push-in towards the plughole of the basin. Silence. Then from deep inside the drain a long, low, wet gurgle, like something gasping, then a burst of glugging bubbles in the plughole, nobody has touched any tap. Silence again, then another deep gurgle. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music"
+  },
+  {
+   "id": "ep4_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-02/ep4_frame_b.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal macro horror shot inside the drain trap. The water level in the U-bend is pulled down and air is sucked through it in big loud gurgling bubbles, the water sloshes and gulps, then settles, then gulps again. Sound design: deep wet gurgles, bubbles, hollow pipe echo. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music, flood"
+  }
+ ]
+}
