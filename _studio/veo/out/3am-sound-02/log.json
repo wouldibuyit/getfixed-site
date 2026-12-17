@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ep2_frame_a",
+  "ok": true
+ },
+ {
+  "id": "ep2_frame_b",
+  "ok": true
+ },
+ {
+  "id": "ep2_clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep2_clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep3_frame_a",
+  "ok": true
+ },
+ {
+  "id": "ep3_frame_b",
+  "ok": true
+ },
+ {
+  "id": "ep3_clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep3_clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep4_frame_a",
+  "ok": true
+ },
+ {
+  "id": "ep4_frame_b",
+  "ok": true
+ },
+ {
+  "id": "ep4_clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep4_clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ }
+]
