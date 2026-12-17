@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For tradies: see your Get Fixed score | Get Fixed</title><meta name="description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta name="theme-color" content="#1F2FC9">
+<title>For tradies: see your Get Fixed score | Get Fixed</title><meta name="description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody can pay to get into the top 3."><meta name="theme-color" content="#1F2FC9">
 <link rel="canonical" href="https://getfixed.com.au/for-tradies/">
-<meta property="og:title" content="For tradies: see your Get Fixed score"><meta property="og:description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody pays to rank higher."><meta property="og:type" content="article">
+<meta property="og:title" content="For tradies: see your Get Fixed score"><meta property="og:description" content="Free for tradies: sign up to see your Get Fixed score, exactly how it is worked out and what would raise it. Nobody can pay to get into the top 3."><meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,700;100,800;125,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/guides/guide.css"><style>
@@ -14,7 +14,7 @@
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:900;font-size:17px;background:#1C6B33;color:#fff;margin-top:10px;cursor:pointer}
 textarea.in{min-height:110px}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, sign up free, and see exactly how your score is worked out and what would raise it. Nobody pays to rank higher.</p></div></section>
+<header class="top"><div class="wrap"><a class="logo" href="/?s=guide">GET <b>FIXED</b></a><a class="sm" href="/guides/">Price guides</a></div></header><section class="hero"><div class="wrap"><span class="kick">For tradies</span><h1>See your score. Free, and in the open.</h1><p class="lede">Find your business, sign up free, and see exactly how your score is worked out and what would raise it. Nobody can pay to get into the top 3.</p></div></section>
 <main class="wrap" id="app">
 <h2>1. Find your business</h2>
 <input class="in" id="q" placeholder="Type your business name, e.g. Mint Plumbing" autocomplete="off" aria-label="Business name">
@@ -60,4 +60,4 @@ async function show(){$('app').style.display='none';$('score').innerHTML='<p cla
  $('fs').onclick=async()=>{$('fs').disabled=true;const r=await call({action:'flag',k:K,message:$('fm').value}).catch(()=>({error:'Could not send. Please try again.'}));
   $('fo').textContent=r.ok?"Thanks. We'll get back to you within 5 working days.":(r.error||'Could not send.');if(!r.ok)$('fs').disabled=false;};}
 if(K) show();
-</script><footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p>Nobody pays to rank higher.</p><p><a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p></div></footer></body></html>
+</script><footer><div class="wrap"><p><b>Find it. Snap it. Get fixed.</b></p><p>Nobody can pay to get into the top 3.</p><p><a href="/how-we-rank/">How we rank</a> · <a href="/for-tradies/">For tradies</a> · <a href="/#privacy">Privacy</a> · <a href="https://instagram.com/getfixed_au">@getfixed_au</a></p></div></footer></body></html>
