@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "id": "frame_hall",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. The narrow hallway of an old Sydney terrace house at 3am, completely dark except cold blue moonlight through a leadlight front door and the faint red glow of a digital clock on a hall table. Pressed-metal ceiling, painted plaster walls, a framed photo hanging slightly crooked, polished floorboards. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "frame_wall",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic macro film still, vertical 9:16. Inside the dark cavity of a house wall: old copper water pipes running between timber studs, held by small metal brackets, dust hanging in a thin beam of cold blue light coming through a crack in the plaster. Moody horror-film lighting, film grain, shallow depth of field, photoreal, tactile detail of oxidised copper and rough timber. No people, no text, no logos."
+  },
+  {
+   "id": "clip_hall",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-01/frame_hall.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, very slow creeping camera push down the dark hallway. Total silence except a low hum and a clock ticking. Then suddenly two violent loud BANGS from inside the wall, like something hitting it hard from the inside: the crooked picture frame jolts and rattles, a little dust falls from the ceiling. The camera stops dead. Silence again, then one more deep thud. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, text, subtitles, logos, watermark, music"
+  },
+  {
+   "id": "clip_wall",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-01/frame_wall.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal macro horror shot inside the wall. A rushing hiss of water flowing through the copper pipe, then it stops dead: the pipe slams violently sideways against the timber stud with a huge metallic BANG, the bracket rattles and shudders, dust bursts into the light beam, the pipe vibrates and rings for a moment. Slow motion on the impact, then it happens again. Deep sound design: water hiss, metal bang, rattle, low rumble. No music, no dialogue, no people, no text on screen.",
+   "negative": "people, ghost, monster, face, water spraying, flood, text, subtitles, logos, watermark, music"
+  }
+ ]
+}
