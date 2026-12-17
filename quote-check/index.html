@@ -21,9 +21,10 @@ textarea{min-height:96px;resize:vertical}label{display:block;font-weight:800;mar
 .v.good,.v.fair{background:#DDF3E3}.v.low{background:var(--soft)}.v.high{background:#FFF1C9}.v.very-high{background:#FFE0DA}
 .v .lab{font-stretch:125%;font-weight:900;font-size:clamp(30px,8vw,42px);line-height:1;text-transform:uppercase}
 .v .amt{font-weight:800;font-size:20px;margin:8px 0 4px}
-.bar{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#BFD2FF,#9BE0AE 30%,#9BE0AE 62%,#FFD98A 80%,#FF9F8A);margin:34px 0 8px}
-.pin{position:absolute;top:-30px;transform:translateX(-50%);font-weight:900;font-size:14px;white-space:nowrap}
-.pin:after{content:"";position:absolute;left:50%;top:22px;width:4px;height:24px;margin-left:-2px;background:var(--navy);border-radius:2px}
+.ebar{display:flex;align-items:center;gap:10px;margin:34px 0 6px;font-weight:800;font-size:14px}
+.ebar i{position:relative;flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,#C8F0D6,var(--yel),#FFB4A8)}
+.pin{position:absolute;top:-30px;font-style:normal;transform:translateX(-50%);font-weight:900;font-size:14px;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;top:20px;width:4px;height:22px;margin-left:-2px;background:var(--navy);border-radius:2px}
 .ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted)}
 .read{font-size:15px;color:var(--muted)}.read b{color:var(--navy)}
 #res h2{font-size:22px}
@@ -78,9 +79,9 @@ function asks(d){const q=[];const rd=d.read||{};
 function show(d){const R=$('res');R.hidden=false;
   if(!d.job){R.innerHTML=`<div class="v low"><div class="lab">We couldn't tell</div><p>We couldn't work out the job from that. Try typing what the quote is for, like “replace hot water system”.</p></div>`;R.scrollIntoView({behavior:'smooth'});return;}
   const p=d.price,t=d.total,v=d.verdict;let h='';
-  if(v&&p){const lo=p.low*0.6,hi=p.high*1.4,pos=Math.max(2,Math.min(98,(t-lo)/(hi-lo)*100));
+  if(v&&p){const pos=Math.max(0,Math.min(100,(t-p.low)/(p.high-p.low)*100));
     h+=`<div class="v ${v.level}"><div class="lab">${esc(v.label)}</div><div class="amt">Your quote: ${money(t)} for ${esc(d.job.problem.toLowerCase())}</div><p>${esc(v.say)}</p>
-    <div class="bar"><div class="pin" style="left:${pos}%">${money(t)}</div></div><div class="ends"><span>Fair: ${money(p.low)}–${money(p.high)}</span><span>Most pay ~${money(p.typical)}</span></div></div>`;}
+    <div class="ebar"><span>${money(p.low)}</span><i><b class="pin" style="left:${pos}%">${money(t)}</b></i><span>${money(p.high)}</span></div><div class="ends"><span>Fair range</span><span>Most pay ~${money(p.typical)}</span></div></div>`;}
   else if(p){h+=`<div class="v low"><div class="lab">${money(p.low)}–${money(p.high)}</div><p>That's the fair range for ${esc(d.job.problem.toLowerCase())} in Sydney. Most people pay about ${money(p.typical)}. Add your quoted price to see where it sits.</p></div>`;}
   else{h+=`<div class="v low"><div class="lab">${esc(d.job.problem)}</div><p>We don't have a fair price for this job yet.</p></div>`;}
   if(d.read&&(d.read.items||[]).length){h+=`<p class="read">We read: <b>${esc(d.read.job_in_words)}</b>${d.read.gst!=='not shown'?` · GST ${esc(d.read.gst)}`:''}${d.read.more_than_one_job?' · <b>looks like more than one job, so it may fairly cost more</b>':''}</p>`;}
