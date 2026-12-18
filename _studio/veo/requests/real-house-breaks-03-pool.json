@@ -1,0 +1,46 @@
+{
+ "jobs": [
+  {
+   "id": "pool_sheet",
+   "type": "image",
+   "prompt": "Character design sheet for a premium 3D animated feature-film comedy. 'Pauline the Pool': a cute, glamorous character made of murky bright-green swimming pool water, rising waist-up out of the water. Her rounded body is translucent green water with a few gum leaves floating inside, a white pool-tile trim around her waist like a belt. Long dark eyelashes, big expressive eyes, glossy red lips, a confident diva smile, wavy water hair with oversized sunglasses pushed up on it, a string of pearls. Tiny water arms, one holding a cocktail glass with a little paper umbrella. Front view and three-quarter view side by side on a plain light background, consistent design, soft studio lighting. No text, no labels, no logos, no people.",
+   "aspect": "16:9"
+  },
+  {
+   "id": "scene_frame",
+   "type": "image",
+   "refs": [
+    "_studio/veo/out/real-house-breaks-03-pool/pool_sheet.png"
+   ],
+   "prompt": "The same glamorous green pool-water character from the reference, rising waist-up out of the middle of a murky bright-green backyard swimming pool of an old Sydney Eastern Suburbs house on a sunny summer afternoon. Party set-up around the pool: string lights, a small party table with balloons in pink and gold, a frangipani tree. Floating next to her is an inflatable pink flamingo pool float with a small green frog sitting on it. She holds a cocktail with a tiny paper umbrella and looks straight at the camera with a proud diva smile. Vertical 9:16 framing, character in the lower-centre, medium close-up with her face clearly visible. Premium 3D animated feature-film style, bright sunny colours, 4k detail. No text, no labels, no logos, no people."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/real-house-breaks-03-pool/scene_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV comedy scene. The glamorous green pool-water character raises her cocktail and announces in a posh, purring Australian female voice, lip-synced: \"Who's jumping in at my New Year's party, darlings? I'm not green... I'm ORGANIC.\" She takes a smug sip. The little frog on the pink flamingo float croaks loudly. She whips her head round to the side and calls out sharply: \"Grant, babe, tell them!\" Bright summer afternoon, cicadas, gentle water lapping, handheld camera with a quick push-in, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/confessions-01-grout/conf_frame.png",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "prompt": "3D animated reality-TV confession interview. The smug fuzzy mould character leans back, raises one eyebrow and drawls in a smug, slow Australian male voice, lip-synced: \"Tell them? Babe, I'm mould, and even I'm not getting in.\" He leans in to camera: \"That frog's already written his will. He's leaving everything to the mosquitoes.\" Suddenly a loud SPLASH is heard off-screen. His eyes go wide, he sits bolt upright and gasps: \"Wait... who just jumped in?!\" Static camera, quick zoom on his shocked face at the end, soft shower drips, no music.",
+   "negative": "text, subtitles, labels, logos, watermark, extra characters, people, distorted face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/real-house-breaks-03-pool/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/real-house-breaks-03-pool/clip_b.mp4"
+  }
+ ]
+}

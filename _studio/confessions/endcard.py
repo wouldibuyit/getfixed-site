@@ -31,7 +31,7 @@ body{{width:720px;height:1280px;overflow:hidden;font-family:A;color:#fff;
  font-stretch:112%;font-size:34px;padding:14px 34px;border-radius:999px;box-shadow:0 0 0 4px #FFD23F}}
 </style></head><body>
 <div class="c nx">Next time: {html.escape(next_name.split(' the ')[0])}…</div>
-<div class="c q">Need it fixed?</div>
+<div class="c q">Got a problem?</div>
 <div class="logo"></div>
 <div class="url">getfixed.com.au</div>
 </body></html>'''

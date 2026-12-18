@@ -12,8 +12,16 @@ Changed 16 Dec 2026 on Jayden's direction: "Think Sydney Real Housewives, but ab
 Never use the real show's name, logo or music in the video or captions (it's a trademark); say "housewives-style" at most.
 
 Entertainment first. The video is a story, not an ad. Get Fixed only appears on the end card:
-"Need it fixed? GET FIXED getfixed.com.au". Once the audience is hooked (Jayden's call, based on the numbers),
+"Got a problem? GET FIXED getfixed.com.au". Once the audience is hooked (Jayden's call, based on the numbers),
 we can lean into selling a little more, e.g. a housemate getting "evicted" by a tradie found on Get Fixed.
+
+## Jokes, not lessons (Jayden 18 Dec 2026)
+
+Pure entertainment first, so it builds a following like a real series. No tips, stats or "did you know" lines in the
+story and no fact paragraph in the caption: the house issue is the joke, not a lesson. The only call to action is the end
+card: "Got a problem? GET FIXED getfixed.com.au". Selling more comes later, only when Jayden says the following is there.
+Anything we do say must still be true, and electrical, gas or structural trouble still ends with fearing "a licensed sparky"
+etc. (that's safety, not selling).
 
 ## The stranger test (rule zero; Jayden 17 Dec 2026)
 
@@ -115,7 +123,7 @@ a bleeped word, a fake-sweet "I love her, but…".
 4. **Clip C, the blow-up (about 8 s):** the star answers back, it escalates, then the cliffhanger (a knock at the
    door, headlights, a new housewife arriving, a whisper from inside the walls).
 5. **End card (2.2 s, `endcard.py`), kept simple (Jayden 17 Dec 2026):** "Next time: <Name>…" in pink neon script,
-   then "Need it fixed?", the GET FIXED wordmark, getfixed.com.au. Nothing else. (Old version, retired:) top half on the neon brick wall: "NEXT WEEK ON" + the neon logo + the next
+   then "Got a problem?", the GET FIXED wordmark, getfixed.com.au. Nothing else. (Old version, retired:) top half on the neon brick wall: "NEXT WEEK ON" + the neon logo + the next
    housewife's portrait (set NEXT_IMG to her sheet; a "?" mystery portrait if she isn't designed yet) and name. Bottom half
    in Get Fixed branding: Drip waving, "Need it fixed?", the real GET FIXED wordmark (site font), "Find it. Snap it. Get fixed.",
    getfixed.com.au. Nothing in the bottom 200 px (app buttons cover it).
@@ -141,25 +149,7 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-**Ep 3, Pauline the Pool (slot Tue 29 Dec 2026, 7pm). Sent to Jayden 18 Dec 2026, waiting.**
-Premise: Pauline throws a New Year's pool party and swears she's "organic", not green; even Grant the mould won't get in.
-Test: 1 (length), version A = SHORT (2 clips, about 18 s). Cost if approved: about US$1.60 (2 clips + Pauline's sheet and frame).
-- Opener (2 s): neon "if your house could talk…", Pauline already shouting underneath.
-- Clip A, Pauline (about 7 s, new backyard pool scene): a glamorous green backyard pool character (long lashes, red lips,
-  sunglasses on her head, cocktail with a tiny umbrella), a frog sitting on a pink flamingo float in her. Posh, purring
-  Eastern Suburbs voice: "Who's jumping in at my New Year's party, darlings? I'm not green… I'm ORGANIC." The frog croaks.
-  She whips round: "Grant, babe, tell them!"
-- Whip to Clip B, Grant the Grout (about 9 s, his saved shower-corner frame): "Tell them? Babe, I'm MOULD, and even I'm
-  not getting in." (head fake: the other green one won't back her) "The sun burns off a third of your chlorine in an
-  hour. You're not a pool, you're a mosquito resort." Off-screen SPLASH. He gasps: "Wait… who just jumped in?!" (re-hook)
-- End card: "Next time: Barry the Switchboard…" (NYE blackout).
-Facts (NSW Health): about 35% of free chlorine can be destroyed every hour of strong sunlight on an outdoor pool with no
-stabiliser (health.nsw.gov.au stabiliser-cyanurate fact sheet); neglected pools can become a haven for mosquitoes
-(NSW Health mosquito fact sheet).
-Caption: "The Real House Breaks of Sydney, ep 3: Pauline the Pool 💚 / New Year's pool party. Pauline says she's organic.
-Grant says even mould won't get in. / The fact: strong summer sun can burn off about a third of an unstabilised pool's
-chlorine in an hour, and a neglected pool can become a mosquito breeding ground (NSW Health). / Team Pauline or Team Grant?
-The winners decide who's in the pool on New Year's Eve 👇 / #housedrama #realhousebreaks #sydney #easternsuburbs #pool #summer"
+_(none)_ Ep 3 (Pauline the Pool) approved by Jayden 18 Dec 2026 with the lesson cut (see storyline).
 
 ## Spend log
 
@@ -174,7 +164,7 @@ the plaster, and nobody believes it. Revealed at the reunion: **the Termite Trip
 | --- | --- | --- | --- |
 | 1 (pilot) | The Shower Grout | Talking-head pilot | Draft for Sun 20 Dec |
 | 2 | The Switchboard | 40-degree night, everyone runs everything, Grout mocks him, a sparky knocks | Draft for Sun 27 Dec |
-| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Script sent to Jayden 18 Dec (see Pending scripts) |
+| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Approved 18 Dec, building for Tue 29 Dec. Short (2 clips). Pauline: "Who's jumping in at my New Year's party, darlings? I'm not green… I'm ORGANIC. Grant, babe, tell them!" Grant: "Tell them? Babe, I'm mould, and even I'm not getting in. That frog's already written his will. He's leaving everything to the mosquitoes." SPLASH. "Wait… who just jumped in?!" |
 | 3b | New Year's Eve party | Thu 31 Dec. Pauline's NYE pool party: everyone's there, the drama peaks at midnight (fireworks, a blackout from Barry, Pauline goes greener). | Planned |
 | 4 | Harriet the Shower Drain | Hair episode (Jayden's idea): the glamour queen of the bathroom with a clog full of everyone's hair extensions. Catty about whose hair it is, the shower floods ankle-deep, Grant has to share his bathroom. | Planned |
 | 5 | Terry the Dripping Tap | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
@@ -191,8 +181,8 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
 - Funny and cute first. Every housewife has a NAME ("<Name> the <Thing>", alliterative where possible), a clear persona,
   a tagline and a catchphrase-able way of talking. Use names in lines, strips, the intro and captions.
 - Catty and bitchy like the TV show, but cute: shade, not cruelty. No swearing (a bleep is fine).
-- Every fact must be true. Check anything you're not sure of against an official Australian source
-  (state Fair Trading, Sydney Water, SafeWork, health departments) before writing the line.
+- No lessons in the story (Jayden 18 Dec 2026). Anything we do say must still be true: check it against an official
+  Australian source (state Fair Trading, Sydney Water, SafeWork, health departments) before writing the line.
 - Never mock a real business, person or brand. No brand names in prompts or lines.
 - No unsafe DIY: anything electrical, gas or structural ends with the housemate fearing "a licensed sparky",
   "a licensed plumber", etc.
@@ -200,8 +190,8 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
   Reuse saved sheets and conf_frames to keep characters consistent and save money.
 - Transcripts sometimes come back with whole-second timestamps or misheard names ("Grant" for Grout). Time captions
   against the clip's audio level and fix the text in `clip_X_words.json` before assembling.
-- Caption: "The Real House Breaks of Sydney, ep N: <The Character>" + one line of story + the fact in one plain sentence
-  + a question for comments + 5 or 6 hashtags incl. #housedrama #realhousebreaks. Mark as AI-generated.
+- Caption: "The Real House Breaks of Sydney, ep N: <The Character>" + one or two lines of story (no fact or tip)
+  + the "Team X or Team Y?" vote + 5 or 6 hashtags incl. #housedrama #realhousebreaks. Mark as AI-generated.
 
 ## Cast
 
