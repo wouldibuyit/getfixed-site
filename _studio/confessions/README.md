@@ -41,7 +41,8 @@ Planned order (one week each, 3 episodes a week):
 3. **Jokes per episode:** one big punchline vs a joke every line.
 4. **Ending:** cliffhanger vs a punchline that resolves (does the cliffhanger make people follow, or annoy them?).
 5. **Cast:** 2 housewives vs 3 in one fight.
-Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet)_
+Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet; ep 1 posts Sun 20 Dec, ep 2 Sun 27 Dec, both made before the tests)_
+Now testing: **1. Length** (from ep 3, Tue 29 Dec). Ep 3 = short. Alternate after that (ep 4 standard, ep 5 short, ep 6 standard), then pick the winner.
 
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
 
@@ -138,7 +139,27 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 ## Pending scripts
 
-Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent). _(none)_
+Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
+
+**Ep 3, Pauline the Pool (slot Tue 29 Dec 2026, 7pm). Sent to Jayden 18 Dec 2026, waiting.**
+Premise: Pauline throws a New Year's pool party and swears she's "organic", not green; even Grant the mould won't get in.
+Test: 1 (length), version A = SHORT (2 clips, about 18 s). Cost if approved: about US$1.60 (2 clips + Pauline's sheet and frame).
+- Opener (2 s): neon "if your house could talk…", Pauline already shouting underneath.
+- Clip A, Pauline (about 7 s, new backyard pool scene): a glamorous green backyard pool character (long lashes, red lips,
+  sunglasses on her head, cocktail with a tiny umbrella), a frog sitting on a pink flamingo float in her. Posh, purring
+  Eastern Suburbs voice: "Who's jumping in at my New Year's party, darlings? I'm not green… I'm ORGANIC." The frog croaks.
+  She whips round: "Grant, babe, tell them!"
+- Whip to Clip B, Grant the Grout (about 9 s, his saved shower-corner frame): "Tell them? Babe, I'm MOULD, and even I'm
+  not getting in." (head fake: the other green one won't back her) "The sun burns off a third of your chlorine in an
+  hour. You're not a pool, you're a mosquito resort." Off-screen SPLASH. He gasps: "Wait… who just jumped in?!" (re-hook)
+- End card: "Next time: Barry the Switchboard…" (NYE blackout).
+Facts (NSW Health): about 35% of free chlorine can be destroyed every hour of strong sunlight on an outdoor pool with no
+stabiliser (health.nsw.gov.au stabiliser-cyanurate fact sheet); neglected pools can become a haven for mosquitoes
+(NSW Health mosquito fact sheet).
+Caption: "The Real House Breaks of Sydney, ep 3: Pauline the Pool 💚 / New Year's pool party. Pauline says she's organic.
+Grant says even mould won't get in. / The fact: strong summer sun can burn off about a third of an unstabilised pool's
+chlorine in an hour, and a neglected pool can become a mosquito breeding ground (NSW Health). / Team Pauline or Team Grant?
+The winners decide who's in the pool on New Year's Eve 👇 / #housedrama #realhousebreaks #sydney #easternsuburbs #pool #summer"
 
 ## Spend log
 
@@ -153,7 +174,7 @@ the plaster, and nobody believes it. Revealed at the reunion: **the Termite Trip
 | --- | --- | --- | --- |
 | 1 (pilot) | The Shower Grout | Talking-head pilot | Draft for Sun 20 Dec |
 | 2 | The Switchboard | 40-degree night, everyone runs everything, Grout mocks him, a sparky knocks | Draft for Sun 27 Dec |
-| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Next |
+| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Script sent to Jayden 18 Dec (see Pending scripts) |
 | 3b | New Year's Eve party | Thu 31 Dec. Pauline's NYE pool party: everyone's there, the drama peaks at midnight (fireworks, a blackout from Barry, Pauline goes greener). | Planned |
 | 4 | Harriet the Shower Drain | Hair episode (Jayden's idea): the glamour queen of the bathroom with a clog full of everyone's hair extensions. Catty about whose hair it is, the shower floods ankle-deep, Grant has to share his bathroom. | Planned |
 | 5 | Terry the Dripping Tap | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
