@@ -397,7 +397,18 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .score .note{font-size:12px;color:#6b6f80;margin-top:6px}
 .score .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.score .sh a{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--blue)}
 .score .tot b small{font-size:14px;color:#6b6f80;font-weight:700;margin-left:2px}
-.ct .chd + .score{margin-top:4px}
+.ct .fs{display:flex;align-items:center;gap:10px;margin:2px 14px 4px}
+.ct .fsn{background:var(--navy);color:var(--yel);font-weight:900;font-size:26px;line-height:1;border-radius:12px;padding:8px 10px}
+.ct .fsn small{font-size:13px;color:#fff;font-weight:700;margin-left:1px}
+.ct .fsw{font-weight:800;font-size:15px;color:var(--navy)}
+.ct .fsw em{font-style:normal;font-size:13px;font-weight:800;color:#1c6b33;background:#e3f4e7;border-radius:999px;padding:2px 8px;margin-left:6px}
+.ct .fsl{margin:4px 14px 8px;font-size:15px;color:var(--muted);line-height:1.35}
+.ct details.whys{margin:-4px 14px 8px}
+.ct details.whys>summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:16px;padding:6px 0;list-style:none}
+.ct details.whys>summary::-webkit-details-marker{display:none}
+.ct details.whys>summary::after{content:" ›";}
+.ct details.whys[open]>summary::after{content:" ⌄"}
+.ct details.whys .score{margin:4px 0 4px}
 .sc-row .na{font-size:12px;color:#8a8d99;font-style:italic}
 .sc-row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:13px;color:#4a5190;margin-top:6px}
 .sc-t{display:block;height:8px;border-radius:6px;background:#e1e4f6;overflow:hidden}
@@ -970,12 +981,15 @@ function pickLine(p) {
 }
 const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 // price only counts once we have real quotes; until then score out of what we can measure
-function scoreBox(p, pt, bar, head) {
+function fixScore(pt) {
   const priceKnown = Math.abs(pt.price - 12) > 0.01;
   const got = pt.reviews + pt.trust + pt.fit + (priceKnown ? pt.price : 0), max = priceKnown ? 100 : 80;
   const sc = Math.round((got / max) * 100);
-  const word = sc >= 85 ? 'Excellent' : sc >= 72 ? 'Very good' : sc >= 60 ? 'Good' : 'Fair';
-  return `<div class="score"><p class="sh">${head || 'Why we picked them'} <a href="/how-we-rank/" target="_blank" rel="noopener">How we score</a></p><div class="tot"><span>Fix Score <em>${word}</em></span><b>${sc}<small>/100</small></b></div>${bar('Customer reviews', pt.reviews, 30)}${bar('Licence and record', pt.trust, 25)}${bar('Does this job, close to you', pt.fit, 25)}${priceKnown ? bar('Fair pricing', pt.price, 20) : '<div class="sc-row"><span>Fair pricing</span><span class="na">Added once we have real quotes</span></div>'}${p.confirmed ? '' : '<p class="note">Licence and record points are added once we confirm their business.</p>'}</div>`;
+  return { sc, priceKnown, word: sc >= 85 ? 'Excellent' : sc >= 72 ? 'Very good' : sc >= 60 ? 'Good' : 'Fair' };
+}
+function scoreBox(p, pt, bar) {
+  const { priceKnown } = fixScore(pt);
+  return `<div class="score"><p class="sh">How the score adds up <a href="/how-we-rank/" target="_blank" rel="noopener">How we score</a></p>${bar('Customer reviews', pt.reviews, 30)}${bar('Licence and record', pt.trust, 25)}${bar('Does this job, close to you', pt.fit, 25)}${priceKnown ? bar('Fair pricing', pt.price, 20) : '<div class="sc-row"><span>Fair pricing</span><span class="na">Added once we have real quotes</span></div>'}${p.confirmed ? '' : '<p class="note">Licence and record points are added once we confirm their business.</p>'}</div>`;
 }
 // a Google review in the customer's own words, with their name and stars (required by Google)
 function gq(v, label, cls) {
@@ -1008,16 +1022,18 @@ function card(p, i) {
   const PLACE = ['1ST CHOICE', '2ND CHOICE', '3RD CHOICE', '4TH CHOICE', '5TH CHOICE'];
   const pt = p.parts, bar = (label, v, max) => `<div class="sc-row"><span>${label}</span><span class="sc-t"><span class="sc-f" style="width:${Math.max(4, Math.round((v / max) * 100))}%"></span></span></div>`;
   const nb = !!p.newcomer;
+  const fs = pt && p.score ? fixScore(pt) : null, line = cap(pickLine(p).split(', ').join(' · '));
   if (p.id) (state.pmap = state.pmap || {})[p.id] = p;
   const el = node('ct' + (sp ? ' sp' : nb ? ' nb' : i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
     <span class="rank" aria-label="${sp ? 'Sponsored' : nb ? 'New and local' : 'Number ' + (i + 1)}">${sp ? 'AD' : nb ? 'NEW' : i + 1}</span>
     <p class="place">${sp ? 'SPONSORED' : nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
-    <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(meta)}</div></div></div>
-    ${pt && p.score ? scoreBox(p, pt, bar, sp ? 'Why they can be shown' : nb ? 'Why they made the list' : PLACE[i] ? `Why they're number ${i + 1}` : '') : ''}
-    ${why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(fs && line ? (p.suburb ? p.suburb + kmAway(p.suburb) : '') : meta)}</div></div></div>
+    ${fs ? `<div class="fs"><span class="fsn">${fs.sc}<small>/100</small></span><span class="fsw">Fix Score <em>${fs.word}</em></span></div>` : ''}
+    ${fs && line ? `<p class="fsl">${esc(line)}</p>` : why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}${/^Licence/.test(p.caution) ? ' <a href="https://verify.licence.nsw.gov.au/" target="_blank" rel="noopener">Check a licence ↗</a>' : ''}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb || sp ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb || sp ? 0 : i + 1}" data-where="${sp ? 'card_sponsored' : nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
+    ${fs ? `<details class="whys"><summary>Why ${fs.sc}?</summary>${scoreBox(p, pt, bar)}</details>` : ''}
     <details class="more"><summary>Reviews and more about them</summary>
     ${saidRow(p)}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
