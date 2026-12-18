@@ -26,3 +26,17 @@ Schedule (17 Dec 2026, Jayden: stop the older tip reels, post the new ones):
 - The 17 older tip reels are Buffer drafts now (kept, not deleted).
 - Ep1 Sat 19 Dec, ep2 Mon 21, ep3 Wed 23, ep4 Sat 26, all 7pm on Instagram and TikTok.
 - Eps 5-10 get made on 22 Dec and start Mon 28 Dec (not 6 Jan), Mon/Wed/Sat 7pm.
+
+Season direction for eps 5-10 (Jayden, 18 Dec 2026): "so fun and exciting and full of drama".
+Goal right now is followers and views, not selling; promotion comes later once there's an audience.
+- Horror opening (the 3am sound), then the twist: the house problem is a reality-TV diva.
+- Recurring named characters (e.g. Termite Tina, Aircon Carol), a talking-to-camera confessional every episode,
+  "Previously on The 3am Sound..." opener, a cliffhanger last second teasing the next episode.
+- Housewives-style moments as story beats (dinner-party secret, diva meltdown, table screaming match, petty grudge,
+  uninvited guest, the reunion). Never real cast names, faces, catchphrases, clips or theme music.
+- Plan: 5 termites (dinner-party secret), 6 aircon (diva meltdown in a heatwave), 7 switchboard (fridge vs aircon
+  fight), 8 smoke-alarm chirp (the grudge), 9 possum in the ceiling (uninvited guest), 10 storm drip (the reunion).
+- One plain line of the real fix stays in each episode (facts checked).
+- End card for this phase: "Follow for episode N+1" with the logo; no "Got an issue?" sell. Captions end with a
+  question plus "Follow so you don't miss episode N+1".
+- Send Jayden a 3-frame preview of ep 5 before making the rest.
