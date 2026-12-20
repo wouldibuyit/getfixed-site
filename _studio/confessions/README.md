@@ -49,7 +49,7 @@ Planned order (one week each, 3 episodes a week):
 3. **Jokes per episode:** one big punchline vs a joke every line.
 4. **Ending:** cliffhanger vs a punchline that resolves (does the cliffhanger make people follow, or annoy them?).
 5. **Cast:** 2 housewives vs 3 in one fight.
-Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet; ep 1 posts Sun 20 Dec, ep 2 Sun 27 Dec, both made before the tests)_
+Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet; checked 20 Dec 2026: no episode has been sent yet. Ep 1 is still a Buffer draft for Sun 20 Dec 7pm, ep 2 a draft for Sun 27 Dec, both made before the tests)_
 Now testing: **1. Length** (from ep 3, Tue 29 Dec). Ep 3 = short. Alternate after that (ep 4 standard, ep 5 short, ep 6 standard), then pick the winner.
 
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
@@ -149,11 +149,22 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-_(none)_ Ep 3 (Pauline the Pool) approved by Jayden 18 Dec 2026 with the lesson cut (see storyline).
+Ep 3 (Pauline the Pool) approved by Jayden 18 Dec 2026 with the lesson cut (see storyline); not built yet (Gemini spend cap, see spend log).
+
+**Ep 4, New Year's Eve (Thu 31 Dec 2026, 7pm). Written 20 Dec 2026, sent to Jayden, waiting for his thumbs-up.**
+Premise: 10 minutes to midnight at Pauline's pool party, 400 fairy lights on one power board, and poor Barry has to hold on till the countdown; then Grant flicks on the exhaust fan.
+Test version: length = standard (3 clips, about 27 s). Est. cost US$2.30 (3 clips + 1 new image + transcripts).
+- Clip A, Pauline (new night frame: NYE pool, hundreds of fairy lights, a smoking power board on the pool edge, flamingo float, party hat): "Four hundred fairy lights, one power board, and a switchboard who's fifty-eight. What could possibly go wrong, darlings? Barry, you're coping, babe?"
+- Clip B, Barry (saved hallway frame, sweating, sparking, wonky party hat): "Coping? Pauline, you've plugged a pizza oven into me! Next to the POOL! I need a licensed sparky, not a disco! Grant, do NOT touch anything!"
+- Clip C, Grant (saved shower frame): "Relax, babe. I'm just putting the exhaust fan on for midnight. First time in eleven years." Click. Blackout, fireworks flash through the window, crowd outside "three, two, one…". A tiny whisper from inside the wall: "Happy New Year…" Grant: "…Who said that?!"
+- End card: Next time: Harriet…
+- Caption vote: "Team Barry or Team Pauline? Who's paying the sparky?"
+Facts: overloaded power boards are a fire risk, keep electrics away from water, electrical work only by a licensed electrician (Fire and Rescue NSW power boards page; nsw.gov.au Avoiding electrical accidents).
 
 ## Spend log
 
 - 16 Dec 2026: ep 2 built 3 times while the format was settled (2 + 4 + 1 clips), about US$5.25.
+- 18 and 20 Dec 2026: ep 3 build failed both times before anything was made: "Spend cap breached" on the Gemini API project (Google Cloud project 689717500976). US$0. Jayden needs to raise the cap before anything can be built.
 
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
@@ -164,8 +175,8 @@ the plaster, and nobody believes it. Revealed at the reunion: **the Termite Trip
 | --- | --- | --- | --- |
 | 1 (pilot) | The Shower Grout | Talking-head pilot | Draft for Sun 20 Dec |
 | 2 | The Switchboard | 40-degree night, everyone runs everything, Grout mocks him, a sparky knocks | Draft for Sun 27 Dec |
-| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Approved 18 Dec, building for Tue 29 Dec. Short (2 clips). Pauline: "Who's jumping in at my New Year's party, darlings? I'm not green… I'm ORGANIC. Grant, babe, tell them!" Grant: "Tell them? Babe, I'm mould, and even I'm not getting in. That frog's already written his will. He's leaving everything to the mosquitoes." SPLASH. "Wait… who just jumped in?!" |
-| 3b | New Year's Eve party | Thu 31 Dec. Pauline's NYE pool party: everyone's there, the drama peaks at midnight (fireworks, a blackout from Barry, Pauline goes greener). | Planned |
+| 3 | Pauline the Pool | Tue 29 Dec. The new girl arrives and announces a New Year's pool party. Green, glamorous, proud of it ("I'm not green, darling, I'm organic"). Grant the Grout is NOT happy to share the title of greenest in the house; a glass of pool water gets thrown. | Approved 18 Dec; build blocked by the Gemini spend cap (20 Dec). Short (2 clips). Pauline: "Who's jumping in at my New Year's party, darlings? I'm not green… I'm ORGANIC. Grant, babe, tell them!" Grant: "Tell them? Babe, I'm mould, and even I'm not getting in. That frog's already written his will. He's leaving everything to the mosquitoes." SPLASH. "Wait… who just jumped in?!" |
+| 4 | New Year's Eve party | Thu 31 Dec. Pauline's NYE pool party: 400 fairy lights on one power board, Barry holds on till midnight, Grant flicks on the exhaust fan, blackout, a whisper from the walls. | Script sent 20 Dec, waiting for Jayden |
 | 4 | Harriet the Shower Drain | Hair episode (Jayden's idea): the glamour queen of the bathroom with a clog full of everyone's hair extensions. Catty about whose hair it is, the shower floods ankle-deep, Grant has to share his bathroom. | Planned |
 | 5 | Terry the Dripping Tap | The crier. Can't stop, apologises to everyone at the New Year's lunch, swears he heard whispering in the walls. Nobody believes him. | Planned |
 | 6 | Gazza the Gutter | The laid-back surfer ex. Hasn't been cleaned since 2019; turns up to the girls' lunch, a storm hits, the ceiling drips on Pauline's hair. | Planned |
