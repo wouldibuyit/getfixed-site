@@ -1,0 +1,19 @@
+{
+ "jobs": [
+  {
+   "id": "scene_driveway",
+   "type": "image",
+   "refs": ["_studio/veo/out/veo-test-1/drip_sheet.png"],
+   "prompt": "The same 3D water-droplet character Drip from the reference (glossy translucent blue water body, big eyes, navy arms, white round gloves) holding a yellow pressure washer wand, standing on a filthy blackened concrete driveway covered in moss and grime in front of a sunny Sydney Federation-style house with a red brick wall and a frangipani tree. Half the driveway is already blasted clean bright grey in a sharp stripe, the other half is dark and dirty. Drip looks proud and cheeky at the camera. Vertical 9:16 framing, character lower-centre, low camera angle. Premium 3D animated feature-film style, bright summer light, glossy water material, 4k detail. No text, no logos, no people."
+  },
+  {
+   "id": "clip1",
+   "type": "video",
+   "image": "_studio/veo/out/drip-w53-pressure/scene_driveway.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated short, feature-film quality. The cute water-droplet character blasts the filthy dark driveway with the pressure washer in one long satisfying sweep, a bright clean stripe appearing instantly through the black grime, spray mist sparkling in the sun. He turns to the camera, wiggles his eyebrows and blows on the nozzle like a cowboy. Slow low-angle camera track along the clean stripe. Sound: powerful pressure-washer hiss and spray, a cheeky 'ding'. No dialogue, no text on screen.",
+   "negative": "text, subtitles, logos, watermark, distorted face, extra limbs, people"
+  }
+ ]
+}
