@@ -1,0 +1,18 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "A1": "Forty degrees in Penrith... and the aircon is blowing... dust?!",
+  "A2": "Step one. Switch it off at the wall.",
+  "A3": "Lift the front cover. Slide the filters out.",
+  "A4": "Ew. Is that... a cat?!",
+  "A5": "Vacuum it, or rinse it under the tap. Then let it dry completely, in the shade.",
+  "A6": "Click it back in. Daikin says: clean it monthly in peak summer.",
+  "A7": "Still blowing warm? In Sydney, a repair is usually a hundred and fifty to eight hundred. Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

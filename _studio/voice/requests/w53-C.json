@@ -1,0 +1,17 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "C1": "The postie can't find this house in Randwick.",
+  "C2": "Because the hedge ate it.",
+  "C3": "Snap it...",
+  "C4": "Fixed!",
+  "C5": "Wait... is that the cricket ball from twenty-nineteen?",
+  "C6": "Fair price for a hedge trim in Sydney? Usually a hundred to four-fifty. Most jobs, about two-twenty."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

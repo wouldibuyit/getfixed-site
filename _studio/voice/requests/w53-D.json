@@ -1,0 +1,21 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "D1": "Summer at home in New South Wales. Legal... or not?",
+  "D2": "Backyard fireworks for New Year's?",
+  "D3": "Illegal without a licence. Fines up to twenty-seven and a half thousand dollars. Plus jail.",
+  "D4": "Propping the pool gate open for the party?",
+  "D5": "Illegal. It has to self-close and latch. Every time.",
+  "D6": "Regassing your own aircon?",
+  "D7": "Illegal without a refrigerant licence. Up to nineteen thousand eight hundred.",
+  "D8": "Cleaning your own aircon filters?",
+  "D9": "Totally legal. Do it monthly in summer.",
+  "D10": "Not sure? Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

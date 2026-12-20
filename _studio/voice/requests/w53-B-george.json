@@ -1,0 +1,13 @@
+{
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "lines": {
+  "B2": "Aircon repair? Fifteen thousand.",
+  "B3": "The oven? Ten thousand."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

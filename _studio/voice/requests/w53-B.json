@@ -1,0 +1,16 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "B1": "Where did all your money go?",
+  "B4": "That's what TikToker Tabitha says she was quoted. Then... her dad got involved.",
+  "B5": "Ten thousand... to eight hundred?!",
+  "B6": "In Sydney, an aircon repair is usually one-fifty to eight hundred. An oven, one-twenty to four-fifty.",
+  "B7": "Know the fair price before they quote. Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}
