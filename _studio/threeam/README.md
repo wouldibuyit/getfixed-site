@@ -40,3 +40,13 @@ Goal right now is followers and views, not selling; promotion comes later once t
 - End card for this phase: "Follow for episode N+1" with the logo; no "Got an issue?" sell. Captions end with a
   question plus "Follow so you don't miss episode N+1".
 - Send Jayden a 3-frame preview of ep 5 before making the rest.
+
+Run of 22 Dec 2026 (scheduled task):
+- Views so far: ep1 IG 123 / TikTok 280, ep2 IG 95 / TikTok 88. Average watch only 1.7-5.8 s of 17-19 s, so the
+  first second must hook: open on the loudest moment or the character's face with the hook text on frame 1, keep it
+  to about 12-15 s, and put the payoff earlier.
+- Termite facts checked: soldier termites bang their heads on tunnel walls as an alarm and others relay it (J Exp
+  Biol 2013, Hager and Kirchner); Sydney swarming peaks in spring into early summer and humid summer storms trigger
+  flights. Fix line: "Don't spray them. Get a licensed termite inspection."
+- Ep5 preview frames requested (requests/3am-sound-05.json) but Google's spend cap on the Gemini project is reached,
+  so nothing was generated. Waiting on Jayden to raise the cap or say to wait.
