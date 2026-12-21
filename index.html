@@ -759,8 +759,12 @@ function flushT() {
   try { if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return; } catch {}
   fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
 }
+// open the site once with ?me=1 to mark this browser as ours, so our own testing is left out of tradie counts (?me=0 undoes it)
+(() => { const m = new URLSearchParams(location.search).get('me'); if (m === '1') store.set('me', '1'); if (m === '0') store.set('me', ''); })();
+const ME = store.get('me') === '1';
 function track(ev, o = {}) {
   const sub = $('suburb') && $('suburb').value;
+  if (ME) o.props = { ...(o.props || {}), me: true };
   if (SRC || REF) o.props = { ...(o.props || {}), ...(SRC ? { src: SRC } : {}), ...(REF && ev === 'page_view' ? { ref: REF } : {}) };
   tq.push({ ev, problem_id: o.problem_id ?? state.jobId ?? null, suburb: o.suburb ?? (sub && sub !== 'other' ? sub : null), tradie_id: o.tradie_id || null, rank: Number.isInteger(o.rank) ? o.rank : null, props: o.props || {} });
   clearTimeout(tt); tt = setTimeout(flushT, o.now ? 0 : 800);
