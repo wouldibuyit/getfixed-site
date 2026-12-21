@@ -1,0 +1,22 @@
+{
+ "jobs": [
+  {
+   "id": "ep5_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark hallway wall inside an old Bondi weatherboard house at 3am: painted timber skirting board and a hairline crack in the plaster, a single shaft of cold blue moonlight across the wall, fine sawdust-like frass on the floor below the skirting. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no creatures, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep5_frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Vertical 9:16 Pixar-quality 3D animated film still. Inside the hollowed-out timber of a house wall, a tiny lavish candle-lit dinner party: a long table carved from wood with tiny wine glasses and a sawdust feast. At the head of the table, an original cartoon termite character, Tina: pale cream body, big expressive eyes, oversized gold hoop earrings, a sparkly sequinned mini-dress and a dramatic feathered wrap, mid-gasp with one hand on her chest, as other small cartoon worker termites lean in to gossip. Warm golden glamorous light against dark wood tunnels. Funny reality-TV drama mood, glossy, cinematic, shallow depth of field. Original character design, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep5_frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Vertical 9:16 Pixar-quality 3D animated film still framed like a reality-TV talking-head confessional interview. The same original cartoon termite character Tina: pale cream body, big expressive eyes with long lashes, oversized gold hoop earrings, sparkly sequinned dress and feathered wrap, sitting on a tiny velvet armchair inside a wooden tunnel decorated like a glamorous lounge, a little vase of flowers and a soft lamp behind her. She looks straight into the camera with one eyebrow raised and a smug, knowing smile, centred in the lower two thirds of the frame. Glossy soft key light, bokeh background. Original character design, not based on any real person or existing character. No text, no logos."
+  }
+ ]
+}
