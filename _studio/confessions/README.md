@@ -151,7 +151,7 @@ Scripts waiting for Jayden's thumbs-up (each episode's script is approved before
 
 Ep 3 (Pauline the Pool) approved by Jayden 18 Dec 2026 with the lesson cut (see storyline); not built yet (Gemini spend cap, see spend log).
 
-**Ep 4, New Year's Eve (Thu 31 Dec 2026, 7pm). Written 20 Dec 2026, sent to Jayden, waiting for his thumbs-up.**
+**Ep 4, New Year's Eve (Thu 31 Dec 2026, 7pm). Written 20 Dec 2026, sent to Jayden, re-sent 22 Dec 2026, waiting for his thumbs-up.**
 Premise: 10 minutes to midnight at Pauline's pool party, 400 fairy lights on one power board, and poor Barry has to hold on till the countdown; then Grant flicks on the exhaust fan.
 Test version: length = standard (3 clips, about 27 s). Est. cost US$2.30 (3 clips + 1 new image + transcripts).
 - Clip A, Pauline (new night frame: NYE pool, hundreds of fairy lights, a smoking power board on the pool edge, flamingo float, party hat): "Four hundred fairy lights, one power board, and a switchboard who's fifty-eight. What could possibly go wrong, darlings? Barry, you're coping, babe?"
@@ -164,7 +164,7 @@ Facts: overloaded power boards are a fire risk, keep electrics away from water, 
 ## Spend log
 
 - 16 Dec 2026: ep 2 built 3 times while the format was settled (2 + 4 + 1 clips), about US$5.25.
-- 18 and 20 Dec 2026: ep 3 build failed both times before anything was made: "Spend cap breached" on the Gemini API project (Google Cloud project 689717500976). US$0. Jayden needs to raise the cap before anything can be built.
+- 18 and 20 Dec 2026: ep 3 build failed both times before anything was made: "Spend cap breached" on the Gemini API project (Google Cloud project 689717500976). US$0. Jayden needs to raise the cap before anything can be built. Still capped 22 Dec 2026 (3am Sound run failed 10:21am).
 
 ## Season 1 storyline (Summer in the Eastern Suburbs)
 
