@@ -237,4 +237,4 @@ Cost: about US$2.25 an episode with 3 lip-synced clips (about US$0.75 each; imag
 The episodes had never posted (they sat as Buffer drafts). Now scheduled on Instagram @getfixed_au:
 ep 1 Shower Grout Wed 23 Dec 6pm, ep 2 Barry the Switchboard Fri 25 Dec 6pm. Then every 2 days at 6pm
 (ep 3 Pauline the Pool Sun 27 Dec, ep 4 Tue 29 Dec ...) once each is finished. On days the 3am Sound also posts,
-House Breaks goes at 6pm and the 3am Sound at 6:30pm. TikTok restarts on the new account @getfixedau once it is connected in Buffer.
+both still go at 6pm (Jayden: "Always 6pm"). TikTok restarts on the new account @getfixedau once it is connected in Buffer.
