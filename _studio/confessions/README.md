@@ -238,3 +238,15 @@ The episodes had never posted (they sat as Buffer drafts). Now scheduled on Inst
 ep 1 Shower Grout Wed 23 Dec 6pm, ep 2 Barry the Switchboard Fri 25 Dec 6pm. Then every 2 days at 6pm
 (ep 3 Pauline the Pool Sun 27 Dec, ep 4 Tue 29 Dec ...) once each is finished. On days the 3am Sound also posts,
 both still go at 6pm (Jayden: "Always 6pm"). TikTok restarts on the new account @getfixedau once it is connected in Buffer.
+
+## Jayden, 23 Dec 2026 (latest; these override anything above)
+- Every video follows these rules from now on, including the new cast (Tina the Termite, Carol the Aircon, Frank the
+  Fridge, Sharon the Smoke Alarm, Pete the Possum, Gloria the Gutter; sheets in out/3am-sound-05..10/sheet_*.png,
+  episodes in requests/hb-NN-*.json, made by hb_s1b.py). The 3am Sound format (facts on screen) is retired.
+- About 30 s, the exact housewives format: one continuous catty argument, each clip answers the last by name,
+  one set per episode, the same voice for each character every time (VOICE in hb_s1b.py), smooth like a TV show.
+  Every episode is about a house problem Get Fixed can fix.
+- Last slide (endcard.py): bold "Got a problem?", the official logo, "www.getfixed.com.au". No neon "Next time"
+  line (hard to read). Strong and straight to the point.
+- Always post at 6pm. Keep costs down: reuse saved sets and characters, mix up the cast every week, and check
+  what gets traction (views, follows, shares) before spending more. Six new-cast episodes cost about US$14 once.
