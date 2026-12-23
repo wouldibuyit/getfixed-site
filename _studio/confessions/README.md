@@ -232,3 +232,9 @@ a house), the Aircon (unserviced, coughing, still thinks it's 2010).
    (reel, isAiGenerated true) and TikTok (isAiGenerated true). Drafts only: Jayden approves.
 
 Cost: about US$2.25 an episode with 3 lip-synced clips (about US$0.75 each; images and transcripts cost cents).
+
+## Posting (Jayden, 23 Dec 2026): every 2 days on Instagram, 8pm
+The episodes had never posted (they sat as Buffer drafts). Now scheduled on Instagram @getfixed_au:
+ep 1 Shower Grout Wed 23 Dec 8pm, ep 2 Barry the Switchboard Fri 25 Dec 8pm. Then every 2 days at 8pm
+(ep 3 Pauline the Pool Sun 27 Dec, ep 4 Tue 29 Dec ...) once each is finished. 8pm so it doesn't clash with
+the 3am Sound at 6pm. TikTok restarts on the new account @getfixedau once it is connected in Buffer.
