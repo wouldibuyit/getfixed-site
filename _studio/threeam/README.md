@@ -3,7 +3,7 @@
 Horror-trailer shorts: a night sound in a Bondi-area home, the reveal, one plain explanation, then the end card
 "Got an issue? GET FIXED / Find it. Snap it. Fix it. / getfixed.com.au". 17-20 s. No selling until the end card.
 
-Posting (Jayden, 17 Dec 2026): Mon/Wed/Sat 7pm, the days House Breaks of Sydney (Sun/Tue/Thu) isn't on.
+Posting (Jayden, 17 Dec 2026; time moved to 6pm on 23 Dec): Mon/Wed/Sat 6pm, the days House Breaks of Sydney (Sun/Tue/Thu) isn't on.
 Target Bondi and the Eastern Suburbs: suburb in the timecode, Bondi question in the caption, Bondi hashtags, location tag.
 
 Jayden's rules: it's summer in Sydney, so lead with summer problems, and cover every trade, not just plumbing.
@@ -25,7 +25,7 @@ Next ideas (summer, every trade; check each fact before use):
 Schedule (17 Dec 2026, Jayden: stop the older tip reels, post the new ones):
 - The 17 older tip reels are Buffer drafts now (kept, not deleted).
 - Ep1 Sat 19 Dec, ep2 Mon 21, ep3 Wed 23, ep4 Sat 26, all 7pm on Instagram and TikTok.
-- Eps 5-10 get made on 22 Dec and start Mon 28 Dec (not 6 Jan), Mon/Wed/Sat 7pm.
+- Eps 5-10 start Mon 28 Dec (not 6 Jan), Mon/Wed/Sat 6pm. Ep3 and ep4 moved to 6pm on 23 Dec.
 
 Season direction for eps 5-10 (Jayden, 18 Dec 2026): "so fun and exciting and full of drama".
 Goal right now is followers and views, not selling; promotion comes later once there's an audience.
