@@ -1,0 +1,76 @@
+{
+ "jobs": [
+  {
+   "id": "sheet_gloria",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Character design sheet for a 3D animated comedy series: Gutter Gloria, an original cartoon metal roof gutter with a face: wearing a gown made of wet brown leaves and twigs, a tiara of gum leaves, mascara streaks, overflowing with water. Full body, front three-quarter view, standing in a glamorous pose on a clean pale background. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep10_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark Maroubra hallway during a summer thunderstorm: water dripping from a brown stain in the white ceiling into a metal bucket on the timber floor, rain on the window, a flash of lightning. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no creatures, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep10_frame_b2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-10/sheet_gloria.png",
+    "_studio/veo/out/3am-sound-05/sheet_tina.png",
+    "_studio/veo/out/3am-sound-06/sheet_carol.png",
+    "_studio/veo/out/3am-sound-07/sheet_frank.png",
+    "_studio/veo/out/3am-sound-08/sheet_sharon.png",
+    "_studio/veo/out/3am-sound-09/sheet_pete.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheets for exact character designs. A glossy reality-TV reunion stage: plush couches in a semicircle with Termite Tina, an original cartoon termite: pale cream body, big expressive eyes with long lashes, two long antennae, oversized gold hoop earrings, a sparkly sequinned mini-dress and a dramatic RED feathered wrap, Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms, Frank the Fridge, an original cartoon retro mint-green fridge with a face on the door: chrome handle moustache, thick gold chain, cocky grin, little cartoon arms, Smokey Sharon, an original cartoon round white ceiling smoke alarm with a face: oversized white sunglasses pushed up, a tiny blinking red light like a beauty spot, perfectly drawn brows, a petty side-eye and Possum Pete, an original cartoon brushtail possum: grey fur, bushy black tail, big shiny eyes, a burgundy velvet blazer, a cheeky grin all in their best outfits, big flower arrangements, and water dripping from the ceiling onto the coffee table in the middle. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep10_frame_c2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-10/sheet_gloria.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheet for the exact character design. A reality-TV talking-head confessional framed in vertical 9:16: Gutter Gloria, an original cartoon metal roof gutter with a face: wearing a gown made of wet brown leaves and twigs, a tiara of gum leaves, mascara streaks, overflowing with water in a jewel-toned navy set with soft beauty lighting, dripping, a tear rolling down, looking straight at the camera, centred in the lower two thirds. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep10_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-10/ep10_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, static camera on the bucket. Thunder rumbles, rain hammers the roof, then drip... plink... drip... plink into the bucket, faster and faster. Lightning flashes. No music, no dialogue.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, people, ghost, monster, face"
+  },
+  {
+   "id": "ep10_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-10/ep10_frame_b2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV reunion. A drip lands on the coffee table. Everyone freezes. Tina shrieks lip-synced, in a dramatic Australian reality-TV accent: \"Who is LEAKING?!\" All the cast slowly look up at the ceiling together. Thunder. No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep10_clip_c",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-10/ep10_frame_c2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV confessional. Gloria sniffs, water spilling over her edge, looks into the camera and says lip-synced, in a dramatic Australian reality-TV accent: \"Nobody has cleaned me since 2019.\" She flicks a wet leaf away. \"So yes. I overflowed.\" Static camera, slow push-in, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep10_clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-10/ep10_clip_b.mp4"
+  },
+  {
+   "id": "ep10_clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-10/ep10_clip_c.mp4"
+  }
+ ]
+}

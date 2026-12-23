@@ -1,0 +1,72 @@
+{
+ "jobs": [
+  {
+   "id": "sheet_frank",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Character design sheet for a 3D animated comedy series: Frank the Fridge, an original cartoon retro mint-green fridge with a face on the door: chrome handle moustache, thick gold chain, cocky grin, little cartoon arms. Full body, front three-quarter view, standing in a glamorous pose on a clean pale background. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep7_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark Randwick hallway at night: a small cupboard door slightly open on an old electrical switchboard, a faint glow inside, the hallway light above flickering, cold blue moonlight. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no creatures, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep7_frame_b2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-07/sheet_frank.png",
+    "_studio/veo/out/3am-sound-06/sheet_carol.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheets for exact character designs. A dramatic reality-TV dinner table fight in a glossy kitchen at night: Frank the Fridge, an original cartoon retro mint-green fridge with a face on the door: chrome handle moustache, thick gold chain, cocky grin, little cartoon arms on one side and Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms on the other, both shouting across a table set with cocktails, tiny electric sparks crackling between them in the air, a cartoon switchboard in the background glowing. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep7_frame_c2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-07/sheet_frank.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheet for the exact character design. A reality-TV talking-head confessional framed in vertical 9:16: Frank the Fridge, an original cartoon retro mint-green fridge with a face on the door: chrome handle moustache, thick gold chain, cocky grin, little cartoon arms in a moody jewel-toned purple set with soft beauty lighting, adjusting his gold chain, looking straight at the camera with wide nervous eyes, centred in the lower two thirds. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep7_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-07/ep7_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, static camera on the switchboard cupboard. A low electric buzz rises, the hallway light flickers, a tiny crackle and spark of light inside the cupboard. The buzz gets louder. No music, no dialogue.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, people, ghost, monster, face"
+  },
+  {
+   "id": "ep7_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-07/ep7_frame_b2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV table fight. Frank slams the table and yells lip-synced, in a dramatic Australian reality-TV accent: \"I keep the prosecco COLD, Carol!\" Carol shrieks back lip-synced, in a dramatic Australian reality-TV accent: \"And I keep everyone ALIVE!\" Sparks crackle between them and the lights flicker. No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep7_clip_c",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-07/ep7_frame_c2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV confessional. Frank adjusts his gold chain, looks into the camera and says lip-synced, in a dramatic Australian reality-TV accent: \"Then the switchboard started buzzing.\" He swallows nervously. \"Never a good sign, babe.\" The lights flicker behind him. Static camera, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep7_clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-07/ep7_clip_b.mp4"
+  },
+  {
+   "id": "ep7_clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-07/ep7_clip_c.mp4"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "jobs": [
+  {
+   "id": "sheet_carol",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Character design sheet for a 3D animated comedy series: Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms. Full body, front three-quarter view, standing in a glamorous pose on a clean pale background. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep6_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark Coogee bedroom on a hot summer night: a wall-mounted split-system air conditioner high on the wall, a slow trail of water running down the painted wall below it into a puddle on the timber floor, sheer curtains, cold blue moonlight. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no creatures, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep6_frame_b2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-06/sheet_carol.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheets for exact character designs. A glamorous lounge set at night during a heatwave: Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms on the wall having a full diva meltdown, water streaming from her vents like tears with mascara-style streaks, while a tiny cartoon desk fan friend fans her and a cartoon thermometer reads very hot. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep6_frame_c2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-06/sheet_carol.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheet for the exact character design. A reality-TV talking-head confessional framed in vertical 9:16: Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms mounted on a jewel-toned teal wall with soft beauty lighting, dabbing her vents with a tiny tissue, composed again, looking straight at the camera, centred in the lower two thirds. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep6_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-06/ep6_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, very slow push-in on the air conditioner. A low rattle from the unit, then drip... drip... drip, loud in the silence, water running down the wall. The rattle stops. One heavy drip. No music, no dialogue.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, people, ghost, monster, face"
+  },
+  {
+   "id": "ep6_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-06/ep6_frame_b2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV meltdown. Carol sobs, water pouring from her vents like tears, and wails lip-synced, in a dramatic Australian reality-TV accent: \"Forty degrees, and NOBODY cleaned my filters?!\" She flings a tiny towel. The desk fan gasps. No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep6_clip_c",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-06/ep6_frame_c2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV confessional. Carol dabs her vent with a tissue, looks straight at the camera and says lip-synced, in a dramatic Australian reality-TV accent: \"I am NOT crying. My drain line is blocked.\" Beat. \"There's a difference.\" Static camera, slow push-in, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep6_clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-06/ep6_clip_b.mp4"
+  },
+  {
+   "id": "ep6_clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-06/ep6_clip_c.mp4"
+  }
+ ]
+}

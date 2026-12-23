@@ -1,0 +1,73 @@
+{
+ "jobs": [
+  {
+   "id": "sheet_pete",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Character design sheet for a 3D animated comedy series: Possum Pete, an original cartoon brushtail possum: grey fur, bushy black tail, big shiny eyes, a burgundy velvet blazer, a cheeky grin. Full body, front three-quarter view, standing in a glamorous pose on a clean pale background. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep9_frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "prompt": "Cinematic film still, vertical 9:16. A dark Clovelly living room at night seen from the couch, looking up at a white plaster ceiling with a small water-stain-free access hatch, a still ceiling fan, cold blue moonlight. Horror-trailer mood like a modern A24 film: deep shadows, film grain, anamorphic lens, shallow depth of field, eerie stillness. No people, no creatures, no text, no logos, no readable numbers."
+  },
+  {
+   "id": "ep9_frame_b2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-09/sheet_pete.png",
+    "_studio/veo/out/3am-sound-05/sheet_tina.png",
+    "_studio/veo/out/3am-sound-06/sheet_carol.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheets for exact character designs. A glamorous party in a roof space lit with fairy lights: Termite Tina, an original cartoon termite: pale cream body, big expressive eyes with long lashes, two long antennae, oversized gold hoop earrings, a sparkly sequinned mini-dress and a dramatic RED feathered wrap and Aircon Carol, an original cartoon wall-mounted split-system air conditioner with a face on its front panel: glossy white body, huge false eyelashes, glossy pink lips, a pearl necklace draped over the top, little cartoon arms holding cocktails turn in shock as Possum Pete, an original cartoon brushtail possum: grey fur, bushy black tail, big shiny eyes, a burgundy velvet blazer, a cheeky grin drops in through a gap in the roof holding a bottle of champagne, mid-pop. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep9_frame_c2",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-09/sheet_pete.png"
+   ],
+   "prompt": "Vertical 9:16. Use the attached character sheet for the exact character design. A reality-TV talking-head confessional framed in vertical 9:16: Possum Pete, an original cartoon brushtail possum: grey fur, bushy black tail, big shiny eyes, a burgundy velvet blazer, a cheeky grin lounging in a tiny velvet armchair in a jewel-toned emerald set, soft beauty lighting, champagne flute in hand, looking straight at the camera with a cheeky grin, centred in the lower two thirds. Pixar-quality 3D animated film still, glossy, cinematic soft light, shallow depth of field. Funny reality-TV drama mood. Original character designs, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "ep9_clip_a",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-09/ep9_frame_a.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "Photoreal horror film, very slow push-in on the ceiling. Heavy thumps run across the ceiling from one side to the other, then scratching, then a loud hiss and a thud. Dust falls from the hatch. No music, no dialogue.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, people, ghost, monster, face"
+  },
+  {
+   "id": "ep9_clip_b",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-09/ep9_frame_b2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV party. Pete drops in through the roof gap and pops a champagne bottle. Tina gasps lip-synced, in a dramatic Australian reality-TV accent: \"Who invited HIM?!\" Pete grins lip-synced, in a dramatic Australian reality-TV accent: \"Nobody, love. I found the gap.\" Carol drips in shock. No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep9_clip_c",
+   "type": "video",
+   "image": "_studio/veo/out/3am-sound-09/ep9_frame_c2.png",
+   "resolution": "720p",
+   "model": "gemini-omni-1.2-flash",
+   "prompt": "3D animated reality-TV confessional. Pete swirls his champagne, looks into the camera and says lip-synced, in a dramatic Australian reality-TV accent: \"I'm protected, darling.\" He winks. \"You can't just kick me out.\" Static camera, slow push-in, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people"
+  },
+  {
+   "id": "ep9_clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-09/ep9_clip_b.mp4"
+  },
+  {
+   "id": "ep9_clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/3am-sound-09/ep9_clip_c.mp4"
+  }
+ ]
+}
