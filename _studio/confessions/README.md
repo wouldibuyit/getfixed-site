@@ -250,3 +250,11 @@ both still go at 6pm (Jayden: "Always 6pm"). TikTok restarts on the new account 
   line (hard to read). Strong and straight to the point.
 - Always post at 6pm. Keep costs down: reuse saved sets and characters, mix up the cast every week, and check
   what gets traction (views, follows, shares) before spending more. Six new-cast episodes cost about US$14 once.
+
+## Scheduled (23 Dec 2026, Jayden approved): Instagram @getfixed_au + TikTok @getfixedau, 6pm, every 2 days
+ep 1 Shower Grout (posted Wed 23 Dec) · ep 2 Barry (Fri 25 Dec, caption is story + vote only) · ep 3 Tina the Termite (Sun 27 Dec)
+· ep 4 Carol the Aircon (Tue 29 Dec) · ep 5 Frank the Fridge (Thu 31 Dec) · ep 6 Sharon the Smoke Alarm (Sat 2 Jan)
+· ep 7 Pete the Possum (Mon 4 Jan) · ep 8 Gloria the Gutter (Wed 6 Jan). Pauline the Pool and the NYE party move to after ep 8.
+Finished files: episodes/new-cast/*.mp4. The old 3am Sound eps still scheduled were moved back to Buffer drafts.
+Next: check views, follows and shares per episode before making more, then make the next batch from saved sets and
+characters (cheapest), changing the cast mix each week.
