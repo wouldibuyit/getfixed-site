@@ -50,3 +50,7 @@ Run of 22 Dec 2026 (scheduled task):
   flights. Fix line: "Don't spray them. Get a licensed termite inspection."
 - Ep5 preview frames requested (requests/3am-sound-05.json) but Google's spend cap on the Gemini project is reached,
   so nothing was generated. Waiting on Jayden to raise the cap or say to wait.
+
+TikTok restart (23 Dec 2026): Buffer's TikTok is now @getfixedau (channel 6b2b6f2901be4a856cc2a9ae); the old
+@user3960011865070 channel was disconnected. Catch-up on TikTok, all 6pm: Wed 23 ep1 + House Breaks ep1, Thu 24 ep2,
+Fri 25 House Breaks ep2 + ep3, Sat 26 ep4. From Mon 28 Dec TikTok and Instagram run the same schedule, always 6pm.
