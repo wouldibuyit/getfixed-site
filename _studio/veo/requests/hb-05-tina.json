@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-05/sheet_tina.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Tina the Termite: pale cream termite with big lashy eyes, two long antennae, gold hoop earrings, sparkly sequinned mini-dress, red feathered wrap). Tina stands at the head of a lavish candle-lit dinner table carved from timber inside a house wall cavity, tiny wine glasses, a sawdust feast, little termite guests, raising her glass to camera. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-06/sheet_carol.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Carol the Aircon: glossy white wall-mounted split-system air conditioner with a face on its front panel, huge false lashes, pink lips, pearl necklace, little arms). Carol is mounted high on a bedroom wall at night, water dripping from her vents, glaring down at a small hole in the skirting board below where warm candlelight glows out. Medium close-up, the character centred in the lower two thirds, looking down to the left. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-05/sheet_tina.png",
+    "_studio/veo/out/hb-05-tina/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Tina the Termite: pale cream termite with big lashy eyes, two long antennae, gold hoop earrings, sparkly sequinned mini-dress, red feathered wrap). Same set, lighting and camera style as the second attached image. Tina at the same candle-lit dinner table inside the wall cavity, a hand on her chest, guests behind her. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-05-tina/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Tina the Termite speaks in a breathy, posh Eastern Suburbs Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Tina raises her glass and says: \"Welcome to my dinner party, darlings! Everything is locally sourced... from the skirting board.\" She looks off to the right and smirks: \"Carol, babe, you look parched.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-05-tina/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Carol the Aircon speaks in a dramatic, teary, high-pitched Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen down to the left. The camera does a slow push-in. Carol, dripping, snaps: \"Parched? Tina, I am DRIPPING, because someone chewed through my wall!\" She leans in: \"We hear you crunching at 3am, babe. All of us.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-05-tina/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Tina the Termite speaks in a breathy, posh Eastern Suburbs Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Tina flicks her wrap: \"That's called fine dining, Carol.\" Then two heavy thuds come from inside the wall, thud thud. Everyone freezes. Tina whispers: \"...That wasn't me. Who's banging?!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-05-tina/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-05-tina/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-05-tina/clip_c.mp4"
+  }
+ ]
+}

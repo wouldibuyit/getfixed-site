@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-08/sheet_sharon.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Sharon the Smoke Alarm: round white ceiling smoke alarm with a face, oversized white sunglasses pushed up, a tiny red light like a beauty spot). Sharon on a dark bedroom ceiling at 3am, moonlight through venetian blinds, her red light glowing, a petty glare. Medium close-up, the character centred in the lower two thirds, looking up and to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-09/sheet_pete.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Pete the Possum: grey brushtail possum, bushy black tail, burgundy velvet blazer, cheeky grin). Pete lounging in a dusty roof cavity above a ceiling at night, on pink insulation batts, a tiny lamp, wearing his velvet blazer. Medium close-up, the character centred in the lower two thirds, looking down. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-08/sheet_sharon.png",
+    "_studio/veo/out/hb-08-sharon/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Sharon the Smoke Alarm: round white ceiling smoke alarm with a face, oversized white sunglasses pushed up, a tiny red light like a beauty spot). Same set, lighting and camera style as the second attached image. Sharon on the same dark bedroom ceiling, sunglasses pushed up, smug. Medium close-up, the character centred in the lower two thirds, looking up and to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-08-sharon/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Sharon the Smoke Alarm speaks in a sharp, petty, nasal Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen up and to the right. The camera does a slow push-in. Sharon lets out a sharp CHIRP and says: \"That's for forgetting my battery.\" Another sharp CHIRP: \"That's for my birthday.\" She glares up: \"Pete, are you even listening?\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-08-sharon/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Pete the Possum speaks in a cheeky, smooth, larrikin Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen down. The camera does a slow push-in. Pete groans and sits up: \"Listening? Sharon, you chirp every forty seconds like a jealous ex!\" He points down: \"Some of us work nights!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-08-sharon/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Sharon the Smoke Alarm speaks in a sharp, petty, nasal Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen up and to the right. The camera does a slow push-in. Sharon, smug: \"Work? Pete, you live in the ROOF. Rent-free.\" Then a loud scratching runs across the ceiling. Sharon freezes: \"...And who is THAT?\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-08-sharon/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-08-sharon/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-08-sharon/clip_c.mp4"
+  }
+ ]
+}

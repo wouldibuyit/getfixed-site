@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-07/sheet_frank.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Frank the Fridge: retro mint-green fridge with a face on the door, chrome handle moustache, thick gold chain, little arms). Frank in a Sydney kitchen at night, the oven glowing on, the lights flickering, looking toward the hallway. Medium close-up, the character centred in the lower two thirds, looking to the left. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/confessions-02-switchboard/switchboard_sheet.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Barry the Switchboard: cream-painted 1970s metal switchboard, the hinged door is his face with bulging anxious eyes and bushy brows, sweat drops, white ceramic fuses under his chin, tangled-wire hair that sparks, stubby arms). Barry in a dark timber hallway at night, sweating, sparks crackling from his wire hair, lights flickering. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-07/sheet_frank.png",
+    "_studio/veo/out/hb-07-frank/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Frank the Fridge: retro mint-green fridge with a face on the door, chrome handle moustache, thick gold chain, little arms). Same set, lighting and camera style as the second attached image. Frank in the same kitchen, hand on his chest, offended, the lights flickering. Medium close-up, the character centred in the lower two thirds, looking to the left. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-07-frank/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Frank the Fridge speaks in a deep, cocky, laid-back Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Frank, casual: \"Carol's on, the oven's on, the pool pump's on...\" He squints to the left: \"Barry, babe, you're sparking. Need a minute?\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-07-frank/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Barry the Switchboard speaks in a frazzled, fast, breathless Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Barry, frantic, sparks flying: \"A minute? Frank, I'm fifty-eight!\" He points to the right: \"I need a licensed sparky, not a FRIDGE in a gold chain!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-07-frank/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Frank the Fridge speaks in a deep, cocky, laid-back Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Frank, offended: \"Rude. I keep the prosecco cold, Barry. What do YOU do?\" Then a loud clunk and the whole house goes black, only his fridge light glowing. Long beat. Frank, small: \"...Okay. That.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-07-frank/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-07-frank/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-07-frank/clip_c.mp4"
+  }
+ ]
+}

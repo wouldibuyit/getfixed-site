@@ -1,0 +1,74 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-10/sheet_gloria.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Gloria the Gutter: metal roof gutter with a face, gown of wet brown leaves and twigs, gum-leaf tiara, mascara streaks). Gloria on the roofline of a Sydney house in a night thunderstorm, overflowing with water, leaves spilling, lightning behind. Medium close-up, the character centred in the lower two thirds, looking down. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-08/sheet_sharon.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Sharon the Smoke Alarm: round white ceiling smoke alarm with a face, oversized white sunglasses pushed up, a tiny red light like a beauty spot). Sharon on a bedroom ceiling at night, water dripping around her from a brown stain, her sunglasses wet. Medium close-up, the character centred in the lower two thirds, looking up. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-10/sheet_gloria.png",
+    "_studio/veo/out/hb-10-gloria/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Gloria the Gutter: metal roof gutter with a face, gown of wet brown leaves and twigs, gum-leaf tiara, mascara streaks). Same set, lighting and camera style as the second attached image. Gloria on the same roofline in the storm, flicking a wet leaf off her gown. Medium close-up, the character centred in the lower two thirds, looking down. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-10-gloria/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Gloria the Gutter speaks in a husky, theatrical, weepy Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen down. The camera does a slow push-in. Gloria wails over the rain: \"Six YEARS nobody's cleaned me, and NOW there's a storm, suddenly I'm the problem?\" She glares down: \"Sharon, stop chirping!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-10-gloria/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Sharon the Smoke Alarm speaks in a sharp, petty, nasal Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen up. The camera does a slow push-in. Sharon, furious, dripping: \"I'm not chirping, Gloria, I'm WARNING!\" She shakes water off: \"You're full of leaves and you're pouring into the roof!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-10-gloria/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Gloria the Gutter speaks in a husky, theatrical, weepy Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen down. The camera does a slow push-in. Gloria, grand: \"I'm not overflowing, Sharon. I'm EXPRESSING myself.\" A drip, then gasps from everyone inside. Gloria peers down: \"...Wait. Who invited the termites?\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-10-gloria/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-10-gloria/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-10-gloria/clip_c.mp4"
+  }
+ ]
+}

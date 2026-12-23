@@ -1,0 +1,75 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-09/sheet_pete.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Pete the Possum: grey brushtail possum, bushy black tail, burgundy velvet blazer, cheeky grin). Pete dropping into a glamorous party in a roof space lit with fairy lights, holding a bottle of champagne mid-pop. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-05/sheet_tina.png",
+    "_studio/veo/out/hb-09-pete/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Tina the Termite: pale cream termite with big lashy eyes, two long antennae, gold hoop earrings, sparkly sequinned mini-dress, red feathered wrap). Same set, lighting and camera style as the second attached image. Tina at the same roof-space party under fairy lights, cocktail in hand, outraged. Medium close-up, the character centred in the lower two thirds, looking to the left. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/3am-sound-09/sheet_pete.png",
+    "_studio/veo/out/hb-09-pete/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Pete the Possum: grey brushtail possum, bushy black tail, burgundy velvet blazer, cheeky grin). Same set, lighting and camera style as the second attached image. Pete at the same fairy-lit roof party, smoothing his velvet blazer. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-09-pete/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Pete the Possum speaks in a cheeky, smooth, larrikin Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Pete pops the champagne: \"Surprise, darlings! Did someone order a party animal?\" He looks right and grins: \"Tina, love, you look... nibbled.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-09-pete/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Tina the Termite speaks in a breathy, posh Eastern Suburbs Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Tina gasps: \"Nibbled?! Pete, nobody invited you!\" She jabs a finger: \"You squeezed through a gap in the eaves wearing a BLAZER.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-09-pete/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Pete the Possum speaks in a cheeky, smooth, larrikin Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Pete, smooth: \"It's velvet, Tina. And I'm protected, darling.\" Then heavy rain starts hammering the roof and water drips onto the dance floor. Pete looks up: \"...Why is it raining INSIDE?\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-09-pete/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-09-pete/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-09-pete/clip_c.mp4"
+  }
+ ]
+}
