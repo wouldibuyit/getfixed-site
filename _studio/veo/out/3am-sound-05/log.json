@@ -10,5 +10,40 @@
  {
   "id": "ep5_frame_c",
   "ok": true
+ },
+ {
+  "id": "sheet_tina",
+  "ok": true
+ },
+ {
+  "id": "ep5_frame_b2",
+  "ok": true
+ },
+ {
+  "id": "ep5_frame_c2",
+  "ok": true
+ },
+ {
+  "id": "ep5_clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep5_clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep5_clip_c",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep5_clip_b_words",
+  "ok": true
+ },
+ {
+  "id": "ep5_clip_c_words",
+  "ok": true
  }
 ]

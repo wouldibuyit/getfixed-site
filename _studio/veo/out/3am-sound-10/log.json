@@ -1,0 +1,41 @@
+[
+ {
+  "id": "sheet_gloria",
+  "ok": true
+ },
+ {
+  "id": "ep10_frame_a",
+  "ok": true
+ },
+ {
+  "id": "ep10_frame_b2",
+  "ok": true
+ },
+ {
+  "id": "ep10_frame_c2",
+  "ok": true
+ },
+ {
+  "id": "ep10_clip_a",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep10_clip_b",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep10_clip_c",
+  "ok": true,
+  "model": "gemini-omni-1.2-flash"
+ },
+ {
+  "id": "ep10_clip_b_words",
+  "ok": true
+ },
+ {
+  "id": "ep10_clip_c_words",
+  "ok": true
+ }
+]

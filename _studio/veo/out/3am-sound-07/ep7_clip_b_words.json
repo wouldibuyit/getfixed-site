@@ -1,0 +1,22 @@
+[
+  {
+    "start": 1.0,
+    "end": 2.1,
+    "text": "I keep the Prosecco"
+  },
+  {
+    "start": 2.1,
+    "end": 3.1,
+    "text": "cold, Carol!"
+  },
+  {
+    "start": 3.5,
+    "end": 4.6,
+    "text": "And I keep"
+  },
+  {
+    "start": 4.6,
+    "end": 5.7,
+    "text": "everyone alive!"
+  }
+]
