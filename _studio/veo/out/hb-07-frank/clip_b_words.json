@@ -1,0 +1,27 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.84,
+    "text": "A minute,"
+  },
+  {
+    "start": 0.84,
+    "end": 1.68,
+    "text": "Frank,"
+  },
+  {
+    "start": 1.68,
+    "end": 3.0,
+    "text": "I'm 58!"
+  },
+  {
+    "start": 3.0,
+    "end": 4.5,
+    "text": "I need a licensed sparky,"
+  },
+  {
+    "start": 4.5,
+    "end": 7.12,
+    "text": "not a fridge in a gold chain!"
+  }
+]
