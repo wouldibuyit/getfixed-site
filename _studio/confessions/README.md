@@ -50,6 +50,7 @@ Planned order (one week each, 3 episodes a week):
 4. **Ending:** cliffhanger vs a punchline that resolves (does the cliffhanger make people follow, or annoy them?).
 5. **Cast:** 2 housewives vs 3 in one fight.
 Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet; checked 20 Dec 2026: no episode has been sent yet. Ep 1 is still a Buffer draft for Sun 20 Dec 7pm, ep 2 a draft for Sun 27 Dec, both made before the tests)_
+25 Dec 2026 (Buffer, sent posts): ep 1 Shower Grout (Wed 23 Dec): Instagram 178 views, 154 reach, 7.2 s avg watch, 0 shares/comments/saves, follows not reported; TikTok @getfixedau 0 views so far (new account; metrics may lag). Best Instagram reel to date (3am Sound reels 116 to 148 views, 4.5 to 5.8 s; law reel 125 views, 7.9 s). No vote comments yet, so no team has won. Ep 2 posts tonight.
 Now testing: **1. Length** (from ep 3, Tue 29 Dec). Ep 3 = short. Alternate after that (ep 4 standard, ep 5 short, ep 6 standard), then pick the winner.
 
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
@@ -148,6 +149,19 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 ## Pending scripts
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
+
+**Ep 9, Pauline the Pool (Fri 8 Jan 2027, 6pm). Written 25 Dec 2026, sent to Jayden, waiting for his thumbs-up. Nothing spent yet.**
+Premise: Pauline the Pool (the green new girl) throws a summer pool party and asks Grant the Grout, who lives in the mouldy outdoor shower beside her, to back her up. He doesn't.
+One set: the backyard pool of an old Eastern Suburbs house with the tiled outdoor shower beside it. 3 clips, about 27 s + end card. Reuses Jayden's approved ep 3 lines (18 Dec), "New Year's" changed to "pool party".
+Reused: Grant the Grout sheet (`out/confessions-01-grout/grout_sheet.png`; ep 1 is the best Instagram episode so far). New: Pauline's sheet (designed 18 Dec, never built) and 3 frames. Est. US$2.40 (3 clips about US$2.25 + 4 images + transcripts).
+- Clip A, Pauline (murky green pool, string lights, pink flamingo float with a frog on it, cocktail): "Welcome to my pool party, darlings! I'm not green... I'm ORGANIC." Looks right: "Grant, babe, tell them how gorgeous I look!"
+- Clip B, Grant (lounging in the grout of the tiled outdoor shower beside the same pool): "Gorgeous? Pauline, babe, I'm mould, and even I'm not getting in." Leans in: "Your frog's already written his will."
+- Clip C, Pauline (same pool, hand on chest): "He's leaving everything to the mosquitoes, Grant. It's called an ECOSYSTEM." A huge SPLASH off screen, the frog's jaw drops. Pauline: "...Wait. Who just jumped in?!"
+- End card: endcard.py (Got a problem? + logo + www.getfixed.com.au).
+- Caption: "The Real House Breaks of Sydney, ep 9: Pauline the Pool 🐸" / "Pauline's throwing a pool party. She's not green, she's organic. Grant the Grout is not getting in." / "Team Pauline or Team Grant? 👇" / #housedrama #realhousebreaks #sydney #bondi #easternsuburbs #pool
+- New voices for VOICE in hb_s1b.py: pauline "a posh, purring, sing-song Australian woman's voice" (as designed 18 Dec); grant "a smug, slow, drawling Australian man's voice" (as in ep 1).
+
+Older scripts below were superseded by Jayden's 23 Dec rules (Pauline and the NYE party moved to after ep 8; NYE has passed by then), so they are not re-sent.
 
 Ep 3 (Pauline the Pool) approved by Jayden 18 Dec 2026 with the lesson cut (see storyline); not built yet (Gemini spend cap, see spend log).
 
