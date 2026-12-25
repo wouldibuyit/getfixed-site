@@ -936,7 +936,7 @@ function reasons(p, mode) {
   const yrs = w.map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean);
   if (yrs) out.push(`${yrs[1]} years in the trade`);
   if (w.some((x) => /mention this kind of job/.test(x))) out.push('Customers mention doing this exact job');
-  if (p.newcomer) out.push('Newer business: fewer reviews so far, but passed every check');
+  if (p.newcomer) out.push('Rising local: a smaller local business with excellent reviews, checked like the rest');
   if (/Fair on price/.test(h)) out.push('Charges a fair price for this job');
   else if (/Well under/.test(h)) out.push('Cheaper than most, so ask what is included');
   if (mode === 'fastest' && h && !/★/.test(h)) out.push(h);
@@ -1029,8 +1029,8 @@ function card(p, i) {
   const fs = pt && p.score ? fixScore(pt) : null, line = cap(pickLine(p).split(', ').join(' · '));
   if (p.id) (state.pmap = state.pmap || {})[p.id] = p;
   const el = node('ct' + (sp ? ' sp' : nb ? ' nb' : i === 0 ? ' first' : '') + (p.confirmed ? '' : ' unc'), `
-    <span class="rank" aria-label="${sp ? 'Sponsored' : nb ? 'New and local' : 'Number ' + (i + 1)}">${sp ? 'AD' : nb ? 'NEW' : i + 1}</span>
-    <p class="place">${sp ? 'SPONSORED' : nb ? 'NEW AND LOCAL' : PLACE[i] || ''}</p>
+    <span class="rank" aria-label="${sp ? 'Sponsored' : nb ? 'Rising local' : 'Number ' + (i + 1)}">${sp ? 'AD' : nb ? '★' : i + 1}</span>
+    <p class="place">${sp ? 'SPONSORED' : nb ? 'RISING LOCAL · CHECKED LIKE THE REST' : PLACE[i] || ''}</p>
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(fs && line ? (p.suburb ? p.suburb + kmAway(p.suburb) : '') : meta)}</div></div></div>
     ${fs ? `<div class="fs"><span class="fsn">${fs.sc}<small>/100</small></span><span class="fsw">Fix Score <em>${fs.word}</em></span></div>` : ''}
     ${fs && line ? `<p class="fsl">${esc(line)}</p>` : why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
