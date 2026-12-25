@@ -38,9 +38,14 @@ def km(a, b):
     h = math.sin((la2-la1)/2)**2 + math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
     return 6371*2*math.asin(math.sqrt(h))
 
+# one name per slug (e.g. 'Brighton Le Sands' and 'Brighton-le-sands')
+CANON = {}
+for a in S['areas']:
+    for x in a['subs']: CANON.setdefault(slug(x), x)
 # data: D[trade][(area, suburb or None)] = (checked, passed, top3)
 D = defaultdict(dict)
 for tr, area, sub, cnt, top in ROWS:
+    if sub and CANON.get(slug(sub)) != sub: continue
     if tr in TR and top and len(top) >= 3:
         D[tr][(area, sub)] = (cnt[0], cnt[1], top[:3])
 SUBPAGES = defaultdict(set)   # suburb -> trades with a page
