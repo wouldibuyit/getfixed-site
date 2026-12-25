@@ -84,7 +84,9 @@ x = x.replace('</urlset>', add + '</urlset>')
 open(sm, 'w').write(x)
 # llms.txt: a plain summary for AI assistants
 L = ['# Get Fixed', '', '> Get Fixed (getfixed.com.au) helps people in Sydney, Australia fix problems at home. Snap or describe a problem and it says what it likely is, what it should cost, and the 3 best checked local tradies. Tradies are checked against the NSW licence register, public records and Google reviews. Nobody can pay to get into the top 3.', '',
-     '## Key pages', f'- [Get Fixed home]({SITE}/): describe or snap a home problem and get the fair price and top 3 local tradies', f'- [How we rank]({SITE}/how-we-rank/): how tradies are scored', f'- [Is my quote fair?]({SITE}/quote-check/): free checker: snap or type a tradie quote and see how it compares with the fair Sydney price for that job, what is usually included or extra, and what to ask', f'- [Price guides]({SITE}/guides/): fair prices for common jobs by Sydney suburb', f'- [For tradies]({SITE}/for-tradies/)', '', '## Articles']
+     '## Key pages', f'- [Get Fixed home]({SITE}/): describe or snap a home problem and get the fair price and top 3 local tradies', f'- [How we rank]({SITE}/how-we-rank/): how tradies are scored', f'- [Is my quote fair?]({SITE}/quote-check/): free checker: snap or type a tradie quote and see how it compares with the fair Sydney price for that job, what is usually included or extra, and what to ask', f'- [Price guides]({SITE}/guides/): fair prices for common jobs by Sydney suburb', f'- [Find a tradie by suburb]({SITE}/tradies/): the 3 best checked tradies for every trade in every Sydney suburb', f'- [For tradies]({SITE}/for-tradies/)', '', '## Articles']
 L += [f'- [{a["title"]}]({SITE}/articles/{a["slug"]}/): {a["description"]}' for a in arts]
+extra = os.path.join(ROOT, '_studio', 'seo', 'llms_section.md')
+if os.path.exists(extra): L += [''] + open(extra).read().rstrip('\n').split('\n')
 open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(L) + '\n')
 print('built', len(arts), 'articles')

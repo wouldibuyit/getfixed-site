@@ -1,0 +1,40 @@
+## Best tradies by suburb
+- [Find the best tradie near you](https://getfixed.com.au/tradies/): the 3 best checked local tradies for each trade, suburb by suburb across Sydney, ranked on reviews, NSW licence, business record and distance. Nobody pays to rank. Updated 25 December 2026.
+- [Best plumbers in Sydney](https://getfixed.com.au/plumbers/): top 3 checked plumbers for each Sydney region and suburb
+- [Best electricians in Sydney](https://getfixed.com.au/electricians/): top 3 checked electricians for each Sydney region and suburb
+- [Best builders in Sydney](https://getfixed.com.au/builders/): top 3 checked builders for each Sydney region and suburb
+- [Best roofers in Sydney](https://getfixed.com.au/roofers/): top 3 checked roofers for each Sydney region and suburb
+- [Best carpenters in Sydney](https://getfixed.com.au/carpenters/): top 3 checked carpenters for each Sydney region and suburb
+- [Best painters in Sydney](https://getfixed.com.au/painters/): top 3 checked painters for each Sydney region and suburb
+- [Best handymen in Sydney](https://getfixed.com.au/handymen/): top 3 checked handymen for each Sydney region and suburb
+- [Best landscapers in Sydney](https://getfixed.com.au/landscapers/): top 3 checked landscapers for each Sydney region and suburb
+- [Best gardeners in Sydney](https://getfixed.com.au/gardeners/): top 3 checked gardeners for each Sydney region and suburb
+- [Best arborists in Sydney](https://getfixed.com.au/arborists/): top 3 checked arborists for each Sydney region and suburb
+- [Best air conditioning technicians in Sydney](https://getfixed.com.au/air-conditioning/): top 3 checked air conditioning technicians for each Sydney region and suburb
+- [Best locksmiths in Sydney](https://getfixed.com.au/locksmiths/): top 3 checked locksmiths for each Sydney region and suburb
+- [Best gas fitters in Sydney](https://getfixed.com.au/gas-fitters/): top 3 checked gas fitters for each Sydney region and suburb
+- [Best waterproofers in Sydney](https://getfixed.com.au/waterproofers/): top 3 checked waterproofers for each Sydney region and suburb
+- [Best glaziers in Sydney](https://getfixed.com.au/glaziers/): top 3 checked glaziers for each Sydney region and suburb
+- [Best cleaners in Sydney](https://getfixed.com.au/cleaners/): top 3 checked cleaners for each Sydney region and suburb
+- [Best removalists in Sydney](https://getfixed.com.au/removalists/): top 3 checked removalists for each Sydney region and suburb
+- [Best rubbish removal services in Sydney](https://getfixed.com.au/rubbish-removal/): top 3 checked rubbish removal services for each Sydney region and suburb
+- [Best pool technicians in Sydney](https://getfixed.com.au/pool-services/): top 3 checked pool technicians for each Sydney region and suburb
+- [Best garage door technicians in Sydney](https://getfixed.com.au/garage-doors/): top 3 checked garage door technicians for each Sydney region and suburb
+- [Best fencers in Sydney](https://getfixed.com.au/fencers/): top 3 checked fencers for each Sydney region and suburb
+- [Best gutter cleaners in Sydney](https://getfixed.com.au/gutter-cleaning/): top 3 checked gutter cleaners for each Sydney region and suburb
+- [Best appliance technicians in Sydney](https://getfixed.com.au/appliance-repairs/): top 3 checked appliance technicians for each Sydney region and suburb
+- [Best TV installers in Sydney](https://getfixed.com.au/tv-installers/): top 3 checked TV installers for each Sydney region and suburb
+- [Best home audio specialists in Sydney](https://getfixed.com.au/home-audio/): top 3 checked home audio specialists for each Sydney region and suburb
+- [Best antenna technicians in Sydney](https://getfixed.com.au/antenna-installers/): top 3 checked antenna technicians for each Sydney region and suburb
+- [Best floor sanders in Sydney](https://getfixed.com.au/floor-sanding/): top 3 checked floor sanders for each Sydney region and suburb
+- [Best plasterers in Sydney](https://getfixed.com.au/plasterers/): top 3 checked plasterers for each Sydney region and suburb
+- [Best mould specialists in Sydney](https://getfixed.com.au/mould-removal/): top 3 checked mould specialists for each Sydney region and suburb
+- [Best blinds and curtains specialists in Sydney](https://getfixed.com.au/blinds-and-curtains/): top 3 checked blinds and curtains specialists for each Sydney region and suburb
+- [Best kitchen installers in Sydney](https://getfixed.com.au/kitchen-installers/): top 3 checked kitchen installers for each Sydney region and suburb
+- [Best stonemasons in Sydney](https://getfixed.com.au/stonemasons/): top 3 checked stonemasons for each Sydney region and suburb
+- [Best irrigation specialists in Sydney](https://getfixed.com.au/irrigation/): top 3 checked irrigation specialists for each Sydney region and suburb
+- [Best pavers in Sydney](https://getfixed.com.au/pavers/): top 3 checked pavers for each Sydney region and suburb
+- [Best pool safety certifiers in Sydney](https://getfixed.com.au/pool-safety-certifiers/): top 3 checked pool safety certifiers for each Sydney region and suburb
+- [Best interior designers in Sydney](https://getfixed.com.au/interior-designers/): top 3 checked interior designers for each Sydney region and suburb
+- [Best architects in Sydney](https://getfixed.com.au/architects/): top 3 checked architects for each Sydney region and suburb
+- [Best draftspeople in Sydney](https://getfixed.com.au/draftspeople/): top 3 checked draftspeople for each Sydney region and suburb
