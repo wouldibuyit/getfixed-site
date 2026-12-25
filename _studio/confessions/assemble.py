@@ -60,6 +60,21 @@ def question(text,path):
     for l in lines:
         d.text((W/2,y),l,font=f,fill='white',anchor='ma',stroke_width=7,stroke_fill='black'); y+=60
     im.save(path)
+def hook(text,path):
+    # first-frame hook: big, readable with sound off, top third (never the bottom 200px)
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=F(900,60)
+    words=text.upper().split(); lines=[];ln=''
+    for w in words:
+        t=(ln+' '+w).strip()
+        if d.textlength(t,font=f)<=620: ln=t
+        else: lines.append(ln); ln=w
+    lines.append(ln); y0=170; lh=72
+    bw=max(d.textlength(l,font=f) for l in lines)+56
+    d.rounded_rectangle((W/2-bw/2,y0-18,W/2+bw/2,y0+lh*len(lines)+4),radius=22,fill=YEL)
+    y=y0
+    for l in lines:
+        d.text((W/2,y),l,font=f,fill=NAVY,anchor='ma'); y+=lh
+    im.save(path)
 def lower(path,label=None):
     # one small tag, top-left: "BARRY · THE SWITCHBOARD" (from "BARRY THE SWITCHBOARD, 58")
     label=(label or LABEL).split(',')[0]; name,_,role=label.partition(' THE ')
@@ -89,7 +104,9 @@ for c,cut,lab,st in CUTS:
             p=f'{c}_{i}_{k}.png'; cap(w['text'],p,k); ov.append((p,t0,t1)); t0=t1
     if c==CUTS[0][0]:
         if OPEN: st=st+OPEN_S  # the opener carries this clip's first seconds of audio
-        ov.insert(0,('lower.png',st,st+2.4))
+        hs=float(os.environ.get('HOOK_S','2.6')) if os.environ.get('HOOK') else 0
+        ov.insert(0,('lower.png',st+hs,st+hs+2.4))
+        if os.environ.get('HOOK'): hook(os.environ['HOOK'],'hook.png'); ov.insert(1,('hook.png',st,st+float(os.environ.get('HOOK_S','2.6'))))
         if os.environ.get('QUESTION'): question(os.environ['QUESTION'],'question.png'); ov.insert(1,('question.png',st,st+3.4))
     elif lab: lower(f'lower_{c}.png',lab); ov.insert(0,(f'lower_{c}.png',st,st+2.6))
     inputs=['-i',D+c+'.mp4']; fc=''; last='[0:v]'

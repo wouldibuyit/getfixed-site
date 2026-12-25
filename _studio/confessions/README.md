@@ -272,3 +272,9 @@ ep 1 Shower Grout (posted Wed 23 Dec) · ep 2 Barry (Fri 25 Dec, caption is stor
 Finished files: episodes/new-cast/*.mp4. The old 3am Sound eps still scheduled were moved back to Buffer drafts.
 Next: check views, follows and shares per episode before making more, then make the next batch from saved sets and
 characters (cheapest), changing the cast mix each week.
+
+## Re-cut, 25 Dec 2026 (Jayden approved)
+Instagram viewers left after 4–7 s, so episodes 3–8 were re-cut with no neon opener: the first line starts straight away,
+with a big yellow hook caption at the top for the first 2.6 s (HOOK env in assemble.py; the name tag shows after it).
+Files: episodes/new-cast-v2/. Builder: recut_v2.py. Use this format for new episodes too.
+TikTok (new account, 0 views): Jayden posts episodes himself from the phone app for now, with a trending sound; Buffer TikTok posts moved to drafts.
