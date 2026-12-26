@@ -278,3 +278,6 @@ Instagram viewers left after 4–7 s, so episodes 3–8 were re-cut with no neon
 with a big yellow hook caption at the top for the first 2.6 s (HOOK env in assemble.py; the name tag shows after it).
 Files: episodes/new-cast-v2/. Builder: recut_v2.py. Use this format for new episodes too.
 TikTok (new account, 0 views): Jayden posts episodes himself from the phone app for now, with a trending sound; Buffer TikTok posts moved to drafts.
+
+## End card, 26 Dec 2026 (Jayden)
+The final card on ALL videos: "Need a tradie?" / "Snap it on Get Fixed, free!" + official logo + www.getfixed.com.au (endcard.py). Episodes 3-8 rebuilt with it.
