@@ -484,6 +484,8 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ratebox h2{font-size:clamp(28px,6vw,40px);line-height:1.05}
 .ratebox .rpick{display:grid;gap:10px}
 .ratebox .pk{background:var(--blue);color:#fff}
+.ratebox .rqopts{display:grid;gap:10px}
+.ratebox .rqstep{font-weight:800;color:var(--muted,#4A5190);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0}
 .ratebox .stars{display:flex;gap:6px}
 .ratebox .stars button{border:0;background:none;font-size:46px;line-height:1;color:#D8D2C4;cursor:pointer;padding:0 2px}
 .ratebox .stars button.on{color:#F5B400}
@@ -785,10 +787,12 @@ document.addEventListener('click', (e) => {
 // views
 const VIEWS = ['home', 'fix', 'how', 'tradies', 'soon', 'privacy', 'rate'];
 function show(v) {
-  if (v && v.startsWith('rate/')) { state.rate = v.split('/').slice(1); v = 'rate'; }
+  if (v && v.startsWith('rate/')) { state.rate = v.split('/').slice(1); state.rq = null; v = 'rate'; }
+  else if (v && v.startsWith('rq/')) { state.rq = v.split('/').slice(1); v = 'rate'; }
   else if (v === 'rate') v = 'home';
   if (!VIEWS.includes(v)) v = 'home';
-  if (v === 'rate' && typeof renderRate === 'function') renderRate();
+  if (v === 'rate' && state.rq && typeof renderRq === 'function') renderRq();
+  else if (v === 'rate' && typeof renderRate === 'function') renderRate();
   if (typeof track === 'function') track('page_view', { props: { view: v } });
   if ((v === 'fix' && !state.chatOn) || (v === 'soon' && !state.job)) v = 'home';
   VIEWS.forEach((x) => $('v-' + x).classList.toggle('hide', x !== v));
@@ -846,6 +850,50 @@ async function reopenLast(L) {
   const stop = typing();
   try { state.deepP = results('value', true).catch(() => null); const r = await results('value'); stop(); await narrate(r, null, `Welcome back. Here's <b>${esc(lower(L.problem))}</b> again, freshly checked:`); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
+}
+// star link from the quote check-in email: the star saves straight away, then 3 one-tap questions
+async function renderRq() {
+  const box = $('rateBox'), [tok, first] = state.rq || [];
+  box.innerHTML = '<p class="ld">Loading…</p>';
+  let info;
+  const send = (body) => call('gf-api', { action: 'qrate', token: tok, ...body });
+  try { info = await call('gf-api', { action: 'qrate_info', token: tok }); }
+  catch (e) { box.innerHTML = `<h2>Hmm.</h2><p class="lead">${esc(e.message)}</p><a class="btn y" href="#home">Go to Get Fixed</a>`; return; }
+  const thanks = (msg) => { box.innerHTML = `<h2>Thanks!</h2><p class="lead">${msg}</p><a class="btn y" href="#home">Fix something else</a>`; };
+  if (info.done) return thanks("We've already got your answers for this job.");
+  if (first === '0') {
+    try { await send({ not_used: true }); track('rq_not_used'); } catch (e) { /* still thank them */ }
+    return thanks('Thanks for letting us know. It helps us pick better next time.');
+  }
+  const steps = [];
+  const ask = (n, q, opts, key) => new Promise((res) => {
+    box.innerHTML = `<p class="rqstep">Question ${n} of 3</p><h2>${q}</h2><div class="rqopts">${opts.map(([v, l], i) => `<button type="button" class="btn full ${i ? 'ghost' : 'pk'}" data-i="${i}">${esc(l)}</button>`).join('')}</div><p class="err hide" id="rqErr"></p>`;
+    box.querySelectorAll('.rqopts button').forEach((b) => b.onclick = async () => {
+      box.querySelectorAll('.rqopts button').forEach((x) => x.disabled = true);
+      const v = opts[+b.dataset.i][0];
+      try { await send({ [key]: v }); res(v); }
+      catch (e) { $('rqErr').textContent = e.message; $('rqErr').classList.remove('hide'); box.querySelectorAll('.rqopts button').forEach((x) => x.disabled = false); }
+    });
+  });
+  let stars = +first || info.stars || 0;
+  if (stars >= 1 && stars <= 5 && !info.stars) {
+    try { await send({ stars }); track('rq_stars', { props: { stars } }); } catch (e) { stars = 0; }
+  }
+  if (!stars) {
+    stars = await new Promise((res) => {
+      box.innerHTML = `<h2>How did ${esc(info.tradie)} go?</h2><p class="lead">Tap a star.</p><div class="stars" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}</div>`;
+      box.querySelectorAll('.stars button').forEach((b) => b.onclick = async () => { const n = +b.dataset.n; try { await send({ stars: n }); track('rq_stars', { props: { stars: n } }); res(n); } catch (e) { /* tap again */ } });
+    });
+  }
+  await ask(1, `Did ${esc(info.tradie)} turn up when they said?`, [['on_time', 'On time'], ['late', 'Late'], ['no_show', "Didn't show"]], 'on_time');
+  const p = info.price;
+  const r = (n) => Math.round(n / 10) * 10;
+  const paid = p ? [[r(p.low * 0.8), `Under ${money(p.low)}`], [r((p.low + p.typical) / 2), `${money(p.low)}–${money(p.typical)}`], [r((p.typical + p.high) / 2), `${money(p.typical)}–${money(p.high)}`], [r(p.high * 1.25), `Over ${money(p.high)}`], [0, "Didn't go ahead"]]
+    : [[200, 'Under $300'], [450, '$300–$600'], [800, '$600–$1,000'], [1500, 'Over $1,000'], [0, "Didn't go ahead"]];
+  await ask(2, 'Roughly what did you pay?', paid, 'paid');
+  await ask(3, `Would you use ${esc(info.tradie)} again?`, [[true, 'Yes'], [false, 'No']], 'again');
+  track('rq_done', { props: { stars } });
+  thanks('Your answers help the next person find a good tradie.');
 }
 // rating page, from the check-in email: who did you use, and how did they go?
 async function renderRate() {
