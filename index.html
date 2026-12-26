@@ -163,7 +163,8 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .jcard .jd{font-size:14px;color:var(--muted);line-height:1.35}
 .jcard .jp{font-size:14px;color:var(--muted);margin-top:2px}.jcard .jp b{color:var(--blue);font-size:16px;font-weight:900}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.qcpromo{padding:8px 0 0}.qcpromo a{display:block;background:#FFD23F;color:#0E1660;border-radius:20px;padding:20px 22px;text-decoration:none}.qcpromo b{display:block;font-stretch:125%;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}.qcpromo span{display:block;font-size:17px;margin:8px 0 10px}.qcpromo i{font-style:normal;font-weight:900}</style>
+.qcpromo{padding:8px 0 0}.qcpromo a{display:block;background:#FFD23F;color:#0E1660;border-radius:20px;padding:20px 22px;text-decoration:none}.qcpromo b{display:block;font-stretch:125%;font-weight:900;font-size:24px;text-transform:uppercase;line-height:1}.qcpromo span{display:block;font-size:17px;margin:8px 0 10px}.qcpromo i{font-style:normal;font-weight:900}.hint{opacity:.75;font-weight:500}
+</style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"></head>
 <body>
 
@@ -1051,7 +1052,7 @@ function card(p, i) {
 function sidePanel(r) {
   const j = r.job, m = state.diag && state.diag.match && state.diag.match.id === j.id ? state.diag.match : null, sub = $('suburb').value;
   $('sideIn').innerHTML = `<h2>YOUR ANSWER</h2>
-  <div class="sa sa1"><small>The problem</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
+  <div class="sa sa1"><small>${m && m.confidence !== 'high' && !state.fromList ? 'Most likely' : 'The problem'}</small><b>${esc(j.problem)}</b>${m && m.what_it_is ? `<p>${esc(m.what_it_is.split(/(?<=\.)\s/)[0])}</p>` : ''}</div>
   ${j.price ? `<div class="sa sa2"><small>Fair price in ${esc(sub)}</small><b>${money(j.price.low)}–${money(j.price.high)}</b><p>Most pay about ${money(j.price.typical)}</p></div>` : ''}
   <div class="sa sa3"><small>Who to call</small><b>${esc(cap(an(lower(j.first ? j.first.label : j.trade))))}</b>${j.first && j.first.why ? `<p>${esc(j.first.why)}</p>` : ''}</div>
   ${(r.picks || []).filter((p) => !p.newcomer && !p.sponsored).slice(0, 3).map((p, i) => `<div class="srow"><span class="sn">${i + 1}</span><div><b>${esc(p.name)}</b><span class="m">${esc(p.confirmed ? (p.reviews ? `${Number(p.rating).toFixed(1)} ★ (${p.reviews})` : 'Licensed') : (/^Licence/.test(p.caution || '') ? 'Licence not yet checked' : 'Still being checked'))}</span></div>${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${i + 1}" data-where="side">Call</a>` : ''}</div>`).join('')}
@@ -1067,8 +1068,15 @@ async function narrate(r, m, intro) {
   const j = r.job, sub = $('suburb').value;
   state.job = j; state.last = r;
   if (intro) await say(intro);
-  if (m) {
+  const unsure = m && !state.fromList && m.confidence !== 'high' && (state.alts || []).some((a) => a.id !== j.id);
+  if (m && unsure) {
+    await say(`<b>Not 100% sure from this, but it's most likely: ${esc(lower(j.problem))}.</b>${m.what_it_is ? ' ' + esc(m.what_it_is) : ''}`);
+    const others = state.alts.filter((a) => a.id !== j.id).slice(0, 2);
+    await say(`<b>It could also be:</b><br>${others.map((a) => `• ${esc(a.problem)}${a.hint ? ` <span class="hint">(${esc(a.hint)})</span>` : ''}`).join('<br>')}${m.unsure_line ? `<br><br>${esc(m.unsure_line)}` : ''}`);
+  } else if (m) {
     await say(`<b>${esc(j.problem)}.</b>${m.what_it_is ? ' ' + esc(m.what_it_is) : ''}`);
+    const hinted = state.fromList ? [] : (state.alts || []).filter((a) => a.id !== j.id && a.hint).slice(0, 3);
+    if (hinted.length) await say(`<b>What's causing it? It could be:</b><br>${hinted.map((a) => `• ${esc(a.problem)} <span class="hint">(${esc(a.hint)})</span>`).join('<br>')}`);
   } else if (!intro) {
     await say(`Righto: <b>${esc(j.problem)}</b>.`);
   }
@@ -1076,9 +1084,9 @@ async function narrate(r, m, intro) {
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
   if (j.first) {
     const nx = j.then ? `<br><br><b>Then, if needed: ${esc(an(lower(j.then.label)))}.</b> ${j.then.why ? esc(j.then.why) : ''}` : '';
-    await say(`Based on this, your first call is <b>${esc(an(lower(j.first.label)))}</b>.${j.first.why ? ' ' + esc(j.first.why) : ''}${nx}`);
+    await say(`${unsure ? 'Not sure? Start here: your best first call is' : 'Based on this, your first call is'} <b>${esc(an(lower(j.first.label)))}</b>.${j.first.why ? ' ' + esc(j.first.why) : ''}${unsure ? ' They can confirm what it is when they look.' : ''}${nx}`);
   }
-  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), 'Not quite right? It could also be:');
+  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Sounds more like one of these? Tap to switch:' : 'Not quite right? It could also be:');
   if (!r.in_area) {
     track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney for now, so I can't check tradies near you yet.${j.price ? ` In Sydney this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
