@@ -150,14 +150,15 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-**Ep 9, Pauline the Pool (Fri 8 Jan 2027, 6pm). Written 25 Dec 2026, sent to Jayden, waiting for his thumbs-up. Nothing spent yet.**
+**Ep 9, Pauline the Pool (Fri 8 Jan 2027, 6pm). Written 25 Dec 2026, sent to Jayden; re-sent 27 Dec 2026 (no answer yet, slot still free in Buffer), waiting for his thumbs-up. Nothing spent yet.**
+Hook caption (top, first 2.6 s, recut_v2 format, no opener): "The pool is green. She calls it organic."
 Premise: Pauline the Pool (the green new girl) throws a summer pool party and asks Grant the Grout, who lives in the mouldy outdoor shower beside her, to back her up. He doesn't.
 One set: the backyard pool of an old Eastern Suburbs house with the tiled outdoor shower beside it. 3 clips, about 27 s + end card. Reuses Jayden's approved ep 3 lines (18 Dec), "New Year's" changed to "pool party".
 Reused: Grant the Grout sheet (`out/confessions-01-grout/grout_sheet.png`; ep 1 is the best Instagram episode so far). New: Pauline's sheet (designed 18 Dec, never built) and 3 frames. Est. US$2.40 (3 clips about US$2.25 + 4 images + transcripts).
 - Clip A, Pauline (murky green pool, string lights, pink flamingo float with a frog on it, cocktail): "Welcome to my pool party, darlings! I'm not green... I'm ORGANIC." Looks right: "Grant, babe, tell them how gorgeous I look!"
 - Clip B, Grant (lounging in the grout of the tiled outdoor shower beside the same pool): "Gorgeous? Pauline, babe, I'm mould, and even I'm not getting in." Leans in: "Your frog's already written his will."
 - Clip C, Pauline (same pool, hand on chest): "He's leaving everything to the mosquitoes, Grant. It's called an ECOSYSTEM." A huge SPLASH off screen, the frog's jaw drops. Pauline: "...Wait. Who just jumped in?!"
-- End card: endcard.py (Got a problem? + logo + www.getfixed.com.au).
+- End card: endcard.py ("Need a tradie?" / "Snap it on Get Fixed, free!" + logo + www.getfixed.com.au).
 - Caption: "The Real House Breaks of Sydney, ep 9: Pauline the Pool 🐸" / "Pauline's throwing a pool party. She's not green, she's organic. Grant the Grout is not getting in." / "Team Pauline or Team Grant? 👇" / #housedrama #realhousebreaks #sydney #bondi #easternsuburbs #pool
 - New voices for VOICE in hb_s1b.py: pauline "a posh, purring, sing-song Australian woman's voice" (as designed 18 Dec); grant "a smug, slow, drawling Australian man's voice" (as in ep 1).
 
