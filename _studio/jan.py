@@ -177,10 +177,10 @@ def a8(c,t):  # wait, what?
     if t>0.6: pop_text(c,"GOT IT, BOSS!",W/2,280,96,YEL,t,0.6,rot=-0.04)
 def a9(c,t):
     talk(False); endcard(c,t,"KNOW THE FAIR PRICE.","SNAP IT."); pop_text(c,"$1,200 OR $200?",W/2,250,96,YEL,t,0.2)
-REEL_A=dict(name='jan-A-boss-vs-new-guy-dripping-tap',scenes=[
+REEL_A=dict(tempo=1.1,name='jan-A-boss-vs-new-guy-dripping-tap',scenes=[
     (1.3,a0,WHITE,None,None),(1.5,a1,WHITE,'jan-A-kev/K1','kev'),(1.2,a2,WHITE,'jan-A/D1','drip'),(1.4,a3,WHITE,'jan-A-kev/K2','kev'),
     (1.4,a4,WHITE,'jan-A/D2','drip'),(2.6,a5,WHITE,'jan-A-kev/K3','kev'),(1.4,a6,WHITE,'jan-A/D3','drip'),(1.2,a7,WHITE,'jan-A-kev/K4','kev'),
-    (2.0,a8,WHITE,'jan-A/D4','drip'),(2.2,a9,NAVY,None,None)],
+    (2.0,a8,WHITE,'jan-A/D4','drip'),(1.9,a9,NAVY,None,None)],
     sfx={0:[(0.05,'whoosh'),(0.3,'scratch')],1:[(0.1,'pop')],2:[(0.2,'chime')],3:[(0.3,'boing')],4:[(0.6,'stamp')],5:[(0.4,'pop'),(1.5,'whoosh')],6:[(0.2,'boing')],7:[(0.2,'swish')],8:[(0.0,'bounce'),(0.9,'stamp')],9:[(0.2,'chime')]})
 
 # ---------------- Reel B: Fix It in 60, sliding door track ----------------
@@ -263,9 +263,9 @@ def b6(c,t):
     pricetag(c,W/2,680,1.0,t,0.8,"$150–$600")
     strip(c,"Sliding door repair, Sydney price guide","$150–$600",t,1.4)
 def b7(c,t): talk(False); endcard(c,t,"STUCK DOOR?","SNAP IT."); pop_text(c,"IS YOURS FULL OF SAND?",W/2,250,72,YEL,t,0.2)
-REEL_B=dict(name='jan-B-fix-it-in-60-sliding-door',scenes=[
+REEL_B=dict(tempo=1.25,name='jan-B-fix-it-in-60-sliding-door',scenes=[
     (3.6,b0,WHITE,'jan-B/B1','drip'),(2.4,b1,WHITE,'jan-B/B2','drip'),(1.8,b2,WHITE,'jan-B/B3','drip'),(3.4,b3,WHITE,'jan-B/B4','drip'),
-    (2.6,b4,WHITE,'jan-B/B5','drip'),(1.6,b5,WHITE,'jan-B/B6','drip'),(5.4,b6,NAVY,'jan-B/B7','drip'),(2.2,b7,NAVY,None,None)],
+    (2.6,b4,WHITE,'jan-B/B5','drip'),(1.6,b5,WHITE,'jan-B/B6','drip'),(5.4,b6,NAVY,'jan-B/B7','drip'),(1.9,b7,NAVY,None,None)],
     sfx={0:[(0.05,'slide'),(0.7,'ding'),(1.2,'creak'),(2.4,'whoosh')],1:[(0.0,'vacuum')],2:[(0.3,'chime')],3:[(0.0,'trim')],4:[(0.3,'spray')],5:[(0.1,'slide'),(0.62,'ding')],6:[(0.8,'pop'),(1.4,'whoosh')],7:[(0.2,'chime')]})
 
 # ---------------- Reel C: Quoted vs Fair, $20,000 vs $0 ----------------
@@ -351,9 +351,9 @@ def c6(c,t):
     strip(c,"Blocked drain, fair price in Sydney","$200–$750",t,2.2)
 def c7(c,t):
     talk(False); endcard(c,t,"GOT A BIG QUOTE?","SNAP IT."); pop_text(c,"WOULD YOU HAVE DUG?",W/2,250,80,YEL,t,0.2)
-REEL_C=dict(name='jan-C-quoted-vs-fair-20000-drain',scenes=[
+REEL_C=dict(tempo=1.25,name='jan-C-quoted-vs-fair-20000-drain',scenes=[
     (2.4,c0,WHITE,'jan-C/C1','drip'),(2.8,c1,WHITE,'jan-C/C2','drip'),(3.0,c2,NAVY,'jan-C/C3','drip'),(3.0,c3,WHITE,'jan-C/C4','drip'),
-    (3.6,c4,NAVY,'jan-C/C5','drip'),(3.6,c5,WHITE,'jan-C/C6','drip'),(5.4,c6,NAVY,'jan-C/C7','drip'),(2.2,c7,NAVY,None,None)],
+    (3.6,c4,NAVY,'jan-C/C5','drip'),(3.6,c5,WHITE,'jan-C/C6','drip'),(5.4,c6,NAVY,'jan-C/C7','drip'),(1.9,c7,NAVY,None,None)],
     sfx={0:[(0.05,'chime'),(0.45,'swish'),(0.65,'ding')],1:[(0.2,'slide')],2:[(0.1,'whoosh')],3:[(0.8,'burp')],4:[(0.0,'tap'),(1.3,'stamp')],5:[(0.3,'burp'),(0.9,'boing')],6:[(0.25,'pop'),(2.2,'whoosh')],7:[(0.2,'chime')]})
 
 # ---------------- Reel D: Snap It. Fixed. floor sanding ----------------
@@ -425,9 +425,9 @@ def d5(c,t):
     pricetag(c,W/2,640,1.0,t,0.5,"$600–$2,000"); tag(c,"Most: about $1,000",W/2,890,t,1.1,col=WHITE,fg=NAVY,size=44)
     strip(c,"Sand + polish one room, fair price in Sydney","$600–$2,000",t,1.8)
 def d6(c,t): talk(False); endcard(c,t,"FLOORS LOOKING TIRED?","SNAP IT."); pop_text(c,"POLISH IT OR CARPET IT?",W/2,250,72,YEL,t,0.2)
-REEL_D=dict(name='jan-D-snap-it-fixed-floor-sanding',scenes=[
+REEL_D=dict(tempo=1.15,name='jan-D-snap-it-fixed-floor-sanding',scenes=[
     (2.6,d0,WHITE,'jan-D/F1','drip'),(2.4,d1,WHITE,'jan-D/F2','drip'),(1.2,d2,WHITE,None,None),(2.6,d3,WHITE,'jan-D/F3','drip'),
-    (2.0,d4,WHITE,'jan-D/F4','drip'),(5.6,d5,NAVY,'jan-D/F5','drip'),(2.2,d6,NAVY,None,None)],
+    (2.0,d4,WHITE,'jan-D/F4','drip'),(5.6,d5,NAVY,'jan-D/F5','drip'),(1.9,d6,NAVY,None,None)],
     sfx={0:[(0.0,'vacuum'),(1.6,'ding')],1:[(0.4,'scratch')],2:[(0.5,'shutter')],3:[(0.0,'swish'),(0.8,'swish'),(1.6,'swish'),(1.8,'ding')],4:[(0.0,'slide'),(1.0,'stamp'),(1.05,'boing')],5:[(0.5,'pop'),(1.8,'whoosh')],6:[(0.2,'chime')]})
 REELS={'A':REEL_A,'B':REEL_B,'C':REEL_C,'D':REEL_D}
 
@@ -438,9 +438,13 @@ def build(key,mode):
     for _,_,_,v,_ in sc:
         if v: lines[v]=json.load(open(os.path.join(HERE,'voice','requests',v.split('/')[0]+'.json')))['lines'][v.split('/')[1]]
     paths={i:os.path.join(V,v+'.mp3') for i,(_,_,_,v,_) in enumerate(sc) if v and os.path.exists(os.path.join(V,v+'.mp3'))}
+    tempo=R.get('tempo',1.0); os.makedirs('/tmp/janvo',exist_ok=True)
+    for i,p0 in list(paths.items()):  # trim silences and tighten the pace (pitch kept)
+        q=f"/tmp/janvo/{key}_{i}.wav"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",p0,"-af",f"silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={tempo}",q],check=True); paths[i]=q
     vd={i:w53.dur(p) for i,p in paths.items()}
     base=[(d,f,b) for d,f,b,_,_ in sc]
-    if paths: base=fit(base,vd,pad=0.4)
+    if paths: base=fit(base,vd,pad=0.3)
     starts=[];T=0
     for d,_,_ in base: starts.append(T); T+=d
     evs=[(starts[i]+0.15,vd.get(i,base[i][0]*0.8),w53.caption_words(lines[v])) for i,(_,_,_,v,_) in enumerate(sc) if v]
@@ -478,7 +482,7 @@ def build(key,mode):
         o.save(f'{OUTD}/st_jan_{key}.png'); print(key,'stills',round(T,1),'s'); return
     out=f"{OUTD}/{R['name']}.mp4"; tmp=out.replace('.mp4','_v.tmp.mp4')
     p=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","bgra","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",tmp],stdin=subprocess.PIPE)
-    for k in range(int(round(T*FPS))): p.stdin.write(bytes(frame(scenes,starts,k/FPS,True).get_data()))
+    for k in range(int(round(T*FPS))): p.stdin.write(bytes(frame(scenes,starts,k/FPS,False).get_data()))
     p.stdin.close(); p.wait()
     wav=out.replace('.mp4','.wav'); w53.mix(T,starts,paths,R['sfx'],wav)
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",tmp,"-i",wav,"-map","0:v","-map","1:a","-c:v","copy","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",out],check=True)
