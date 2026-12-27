@@ -37,5 +37,17 @@
  {
   "id": "clip_c_words",
   "ok": true
+ },
+ {
+  "id": "clip_a_words_pro",
+  "ok": true
+ },
+ {
+  "id": "clip_b_words_pro",
+  "ok": true
+ },
+ {
+  "id": "clip_c_words_pro",
+  "ok": true
  }
 ]
