@@ -1,32 +1,32 @@
 [
-  {
-    "start": 0.0,
-    "end": 1.1,
-    "text": "Welcome to my"
-  },
-  {
-    "start": 1.1,
-    "end": 2.9,
-    "text": "pool party, darlings."
-  },
-  {
-    "start": 2.9,
-    "end": 4.2,
-    "text": "I'm not green,"
-  },
-  {
-    "start": 4.2,
-    "end": 5.7,
-    "text": "I'm organic."
-  },
-  {
-    "start": 6.5,
-    "end": 7.7,
-    "text": "Grant, babe,"
-  },
-  {
-    "start": 7.7,
-    "end": 9.6,
-    "text": "tell them how gorgeous I look."
-  }
+ {
+  "start": 1.3,
+  "end": 2.25,
+  "text": "Welcome to my"
+ },
+ {
+  "start": 2.25,
+  "end": 3.3,
+  "text": "pool party, darlings!"
+ },
+ {
+  "start": 3.65,
+  "end": 4.55,
+  "text": "I'm not green..."
+ },
+ {
+  "start": 4.85,
+  "end": 5.75,
+  "text": "I'm ORGANIC."
+ },
+ {
+  "start": 6.4,
+  "end": 7.35,
+  "text": "Grant, babe,"
+ },
+ {
+  "start": 7.35,
+  "end": 9.5,
+  "text": "tell them how gorgeous I look!"
+ }
 ]
