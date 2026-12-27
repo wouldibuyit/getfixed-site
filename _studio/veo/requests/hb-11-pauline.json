@@ -45,7 +45,7 @@
    "model": "gemini-omni-1.2-flash",
    "resolution": "720p",
    "image": "_studio/veo/out/hb-11-pauline/frame_b.png",
-   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Grant the Grout speaks in a smug, slow, drawling Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Grant raises one eyebrow and drawls: \"Gorgeous? Pauline, babe, I'm mould, and even I'm not getting in.\" He leans in: \"Your frog's already written his will.\" No music.",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Grant the Grout speaks in a smug, slow, drawling Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Grant raises one eyebrow and drawls: \"Gorgeous? Pauline, babe... I'm MOULD. And even I'm not getting in.\" (He must clearly say the words \"I'm MOULD\", stressed, with a pause after them.) He leans in: \"Your frog's already written his will.\" No music.",
    "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
   },
   {
