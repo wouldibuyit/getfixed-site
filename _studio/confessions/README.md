@@ -150,7 +150,7 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-**Ep 9, Pauline the Pool (Fri 8 Jan 2027, 6pm). Written 25 Dec 2026, sent to Jayden; re-sent 27 Dec 2026 (no answer yet, slot still free in Buffer), waiting for his thumbs-up. Nothing spent yet.**
+**Ep 9, Pauline the Pool (Fri 8 Jan 2027, 6pm). Written 25 Dec 2026, sent to Jayden; re-sent 27 Dec 2026. APPROVED by Jayden 27 Dec 2026 ("Yes okay"); building as hb-11-pauline.**
 Hook caption (top, first 2.6 s, recut_v2 format, no opener): "The pool is green. She calls it organic."
 Premise: Pauline the Pool (the green new girl) throws a summer pool party and asks Grant the Grout, who lives in the mouldy outdoor shower beside her, to back her up. He doesn't.
 One set: the backyard pool of an old Eastern Suburbs house with the tiled outdoor shower beside it. 3 clips, about 27 s + end card. Reuses Jayden's approved ep 3 lines (18 Dec), "New Year's" changed to "pool party".

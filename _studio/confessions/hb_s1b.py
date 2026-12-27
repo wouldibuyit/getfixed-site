@@ -1,12 +1,13 @@
 """The Real House Breaks of Sydney: six episodes with the new cast (scripts approved by Jayden, 23 Dec 2026).
 One set per episode, fixed voice per character, shot/reverse-shot. Writes ../veo/requests/hb-NN-<slug>.json."""
-import json, os
+import json, os, sys
 
 H = os.path.dirname(os.path.abspath(__file__))
 O = '_studio/veo/out'
 S2 = lambda n, k: f'{O}/3am-sound-{n:02d}/sheet_{k}.png'
 SHEET = {'tina': S2(5, 'tina'), 'carol': S2(6, 'carol'), 'frank': S2(7, 'frank'), 'sharon': S2(8, 'sharon'),
-         'pete': S2(9, 'pete'), 'gloria': S2(10, 'gloria'), 'barry': f'{O}/confessions-02-switchboard/switchboard_sheet.png'}
+         'pete': S2(9, 'pete'), 'gloria': S2(10, 'gloria'), 'barry': f'{O}/confessions-02-switchboard/switchboard_sheet.png',
+         'pauline': f'{O}/real-house-breaks-03-pool/pool_sheet.png', 'grant': f'{O}/confessions-01-grout/grout_sheet.png'}
 LOOK = {
  'tina': 'Tina the Termite: pale cream termite with big lashy eyes, two long antennae, gold hoop earrings, sparkly sequinned mini-dress, red feathered wrap',
  'carol': 'Carol the Aircon: glossy white wall-mounted split-system air conditioner with a face on its front panel, huge false lashes, pink lips, pearl necklace, little arms',
@@ -16,6 +17,9 @@ LOOK = {
  'gloria': 'Gloria the Gutter: metal roof gutter with a face, gown of wet brown leaves and twigs, gum-leaf tiara, mascara streaks',
  'barry': "Barry the Switchboard: cream-painted 1970s metal switchboard, the hinged door is his face with bulging anxious eyes and bushy brows, "
           "sweat drops, white ceramic fuses under his chin, tangled-wire hair that sparks, stubby arms",
+ 'pauline': 'Pauline the Pool: glamorous character made of translucent green pool water rising waist-up, gum leaves floating inside, white pool-tile belt, '
+            'long lashes, glossy red lips, wavy water hair with sunglasses pushed up, pearl necklace, cocktail with a paper umbrella',
+ 'grant': 'Grant the Grout: smug fuzzy dark-green mould blob with heavy-lidded eyes and thick brows, little arms and legs, lounging',
 }
 VOICE = {
  'tina': "a breathy, posh Eastern Suburbs Australian woman's voice",
@@ -25,6 +29,8 @@ VOICE = {
  'sharon': "a sharp, petty, nasal Australian woman's voice",
  'pete': "a cheeky, smooth, larrikin Australian man's voice",
  'gloria': "a husky, theatrical, weepy Australian woman's voice",
+ 'pauline': "a posh, purring, sing-song Australian woman's voice",
+ 'grant': "a smug, slow, drawling Australian man's voice",
 }
 STYLE = ('Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. '
          'Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos.')
@@ -87,12 +93,23 @@ EPS = [
  ]),
 ]
 
+# Ep 9 (approved by Jayden 27 Dec 2026). Set: the backyard pool with the tiled outdoor shower beside it.
+EPS.append(('11-pauline', 'pauline', 'the backyard pool party', [
+  ('pauline', 'Pauline rising waist-up out of a murky bright-green backyard swimming pool of an old Sydney Eastern Suburbs house on a sunny summer afternoon, '
+              'string lights, pink and gold balloons, a frangipani tree, an inflatable pink flamingo float beside her with a small green frog sitting on it', 'to the right',
+   'Pauline raises her cocktail and says: "Welcome to my pool party, darlings! I\'m not green... I\'m ORGANIC." She looks off to the right and beams: "Grant, babe, tell them how gorgeous I look!"'),
+  ('grant', 'Grant lounging in the grimy grout of a white-tiled outdoor shower beside the same murky green backyard pool, the pool, string lights and the pink flamingo float visible behind him, sunny afternoon', 'to the left',
+   'Grant raises one eyebrow and drawls: "Gorgeous? Pauline, babe, I\'m mould, and even I\'m not getting in." He leans in: "Your frog\'s already written his will."'),
+  ('pauline', 'Pauline in the same murky green pool, a hand on her chest, the pink flamingo float with the little frog beside her', 'to the right',
+   'Pauline, hand on chest: "He\'s leaving everything to the mosquitoes, Grant. It\'s called an ECOSYSTEM." Then a huge SPLASH off screen and the little frog\'s jaw drops. Pauline gasps: "...Wait. Who just jumped in?!"'),
+]))
+
 
 def request(slug, star, place, clips):
     d = f'{O}/hb-{slug}'; j = []
     for i, (who, frame, side, line) in enumerate(clips):
         c = 'abc'[i]
-        same = i == 2 or (i == 1 and slug in ('06-carol', '09-pete'))
+        same = i == 2 or (i == 1 and slug in ('06-carol', '09-pete', '11-pauline'))
         refs = [SHEET[who]] + ([f'{d}/frame_a.png'] if same else [])
         j.append(dict(id=f'frame_{c}', type='image', aspect='9:16', refs=refs,
                       prompt=f'Use the attached character sheet for the exact character design ({LOOK[who]}). '
@@ -109,5 +126,6 @@ def request(slug, star, place, clips):
 
 if __name__ == '__main__':
     for slug, star, place, clips in EPS:
+        if sys.argv[1:] and slug not in sys.argv[1:]: continue
         p = os.path.join(H, '..', 'veo', 'requests', f'hb-{slug}.json')
         json.dump({'jobs': request(slug, star, place, clips)}, open(p, 'w'), indent=1, ensure_ascii=False); print(p)

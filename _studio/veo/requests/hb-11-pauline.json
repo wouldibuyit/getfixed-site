@@ -1,0 +1,76 @@
+{
+ "jobs": [
+  {
+   "id": "frame_a",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/real-house-breaks-03-pool/pool_sheet.png",
+    "_studio/veo/out/real-house-breaks-03-pool/scene_frame.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Pauline the Pool: glamorous character made of translucent green pool water rising waist-up, gum leaves floating inside, white pool-tile belt, long lashes, glossy red lips, wavy water hair with sunglasses pushed up, pearl necklace, cocktail with a paper umbrella). Same backyard and pool party set-up as the second attached image, but the pool water is murky bright green. Pauline rising waist-up out of a murky bright-green backyard swimming pool of an old Sydney Eastern Suburbs house on a sunny summer afternoon, string lights, pink and gold balloons, a frangipani tree, an inflatable pink flamingo float beside her with a small green frog sitting on it. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_b",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/confessions-01-grout/grout_sheet.png",
+    "_studio/veo/out/hb-11-pauline/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Grant the Grout: smug fuzzy dark-green mould blob with heavy-lidded eyes and thick brows, little arms and legs, lounging). Same set, lighting and camera style as the second attached image. Grant lounging in the grimy grout of a white-tiled outdoor shower beside the same murky green backyard pool, the pool, string lights and the pink flamingo float visible behind him, sunny afternoon. Medium close-up, the character centred in the lower two thirds, looking to the left. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "frame_c",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/real-house-breaks-03-pool/pool_sheet.png",
+    "_studio/veo/out/hb-11-pauline/frame_a.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design (Pauline the Pool: glamorous character made of translucent green pool water rising waist-up, gum leaves floating inside, white pool-tile belt, long lashes, glossy red lips, wavy water hair with sunglasses pushed up, pearl necklace, cocktail with a paper umbrella). Same set, lighting and camera style as the second attached image. Pauline in the same murky green pool, a hand on her chest, the pink flamingo float with the little frog beside her. Medium close-up, the character centred in the lower two thirds, looking to the right. Pixar-quality 3D animated film still, vertical 9:16, glossy reality-TV comedy, cinematic soft light, shallow depth of field. Original character designs from the attached sheet, not based on any real person or existing character. No text, no logos."
+  },
+  {
+   "id": "clip_a",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-11-pauline/frame_a.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Pauline the Pool speaks in a posh, purring, sing-song Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Pauline raises her cocktail and says: \"Welcome to my pool party, darlings! I'm not green... I'm ORGANIC.\" She looks off to the right and beams: \"Grant, babe, tell them how gorgeous I look!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_b",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-11-pauline/frame_b.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Grant the Grout speaks in a smug, slow, drawling Australian man's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the left. The camera does a slow push-in. Grant raises one eyebrow and drawls: \"Gorgeous? Pauline, babe, I'm mould, and even I'm not getting in.\" He leans in: \"Your frog's already written his will.\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_c",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/hb-11-pauline/frame_c.png",
+   "prompt": "3D animated reality-TV comedy, Pixar quality, like a housewives show. Pauline the Pool speaks in a posh, purring, sing-song Australian woman's voice, lip-synced, with big catty expressions and hand gestures, talking to someone off screen to the right. The camera does a slow push-in. Pauline, hand on chest: \"He's leaving everything to the mosquitoes, Grant. It's called an ECOSYSTEM.\" Then a huge SPLASH off screen and the little frog's jaw drops. Pauline gasps: \"...Wait. Who just jumped in?!\" No music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, a second talking face"
+  },
+  {
+   "id": "clip_a_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-11-pauline/clip_a.mp4"
+  },
+  {
+   "id": "clip_b_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-11-pauline/clip_b.mp4"
+  },
+  {
+   "id": "clip_c_words",
+   "type": "transcribe",
+   "media": "_studio/veo/out/hb-11-pauline/clip_c.mp4"
+  }
+ ]
+}
