@@ -75,19 +75,19 @@
   {
    "id": "clip_a_words_pro",
    "type": "transcribe",
-   "model": "gemini-2.5-pro",
+   "model": "gemini-pro-latest",
    "media": "_studio/veo/out/hb-11-pauline/clip_a.mp4"
   },
   {
    "id": "clip_b_words_pro",
    "type": "transcribe",
-   "model": "gemini-2.5-pro",
+   "model": "gemini-pro-latest",
    "media": "_studio/veo/out/hb-11-pauline/clip_b.mp4"
   },
   {
    "id": "clip_c_words_pro",
    "type": "transcribe",
-   "model": "gemini-2.5-pro",
+   "model": "gemini-pro-latest",
    "media": "_studio/veo/out/hb-11-pauline/clip_c.mp4"
   }
  ]
