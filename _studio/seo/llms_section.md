@@ -1,5 +1,5 @@
 ## Best tradies by suburb
-- [Find the best tradie near you](https://getfixed.com.au/tradies/): the 3 best checked local tradies for each trade, suburb by suburb across Sydney, ranked on reviews, NSW licence, business record and distance. Nobody pays to rank. Updated 25 December 2026.
+- [Find the best tradie near you](https://getfixed.com.au/tradies/): the 3 best checked local tradies for each trade, suburb by suburb across Sydney, ranked on reviews, NSW licence, business record and distance. Nobody pays to rank. Updated 27 December 2026.
 - [Best plumbers in Sydney](https://getfixed.com.au/plumbers/): top 3 checked plumbers for each Sydney region and suburb
 - [Best electricians in Sydney](https://getfixed.com.au/electricians/): top 3 checked electricians for each Sydney region and suburb
 - [Best builders in Sydney](https://getfixed.com.au/builders/): top 3 checked builders for each Sydney region and suburb
