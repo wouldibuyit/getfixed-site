@@ -277,3 +277,6 @@ The final card on ALL videos: "Need a tradie?" / "Snap it on Get Fixed, free!" +
 
 ## Ep 9 built, 27 Dec 2026
 Pauline the Pool vs Grant the Grout, pool party (hb-11-pauline, approved by Jayden 27 Dec). 28.5 s, no opener, hook "The pool is green. She calls it organic.", new end card. File: episodes/new-cast-v2/ep09-pauline-the-pool.mp4. Buffer drafts for Fri 8 Jan 2027 6pm on Instagram and TikTok, waiting for Jayden. Captions were retimed by hand against the audio (the Gemini transcripts started about 1 s early). Next free slot: Sun 10 Jan 2027.
+
+## TikTok, 27 Dec 2026
+Buffer TikTok posts of eps 1 and 2 got 0 views. From ep 3 (Tina, posted 27 Dec by Jayden from the app with a trending sound) Jayden posts TikTok himself; Buffer TikTok posts stay drafts for reference. Ep 9 TikTok is a draft; Jayden posts it Fri 8 Jan. Compare native-post views with eps 1 and 2.
