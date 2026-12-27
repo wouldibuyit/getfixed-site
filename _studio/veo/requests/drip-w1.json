@@ -1,0 +1,183 @@
+{
+ "jobs": [
+  {
+   "id": "a_kev",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [],
+   "prompt": "An original 3D cartoon character: Kev, a burly, grumpy old Australian plumber boss in his 50s with a big grey moustache, sun-weathered face, navy work shirt with a hi-vis orange stripe, holding a clipboard, standing in a bright renovated Coogee kitchen next to a chrome kitchen tap that is dripping. Medium close-up, he is centred in the lower two thirds, deadpan unimpressed expression, looking slightly left of camera. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names. Not based on any real person."
+  },
+  {
+   "id": "a_drip",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png",
+    "_studio/veo/out/drip-w1/a_kev.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Drip is the nervous new apprentice on his first day: an oversized orange hi-vis vest that hangs off him and a yellow hard hat that is far too big and slips over one eye. Same bright Coogee kitchen and dripping chrome tap as the second attached image. Medium close-up, Drip centred in the lower two thirds, an eager, over-confident grin, looking slightly right of camera. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "a_plunger",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png",
+    "_studio/veo/out/drip-w1/a_drip.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Drip, in the same oversized orange hi-vis vest, proudly giving a thumbs up with a red rubber sink plunger stuck firmly on top of his head by its suction cup, the handle pointing straight up. Same Coogee kitchen as the second attached image. Medium shot, Drip centred in the lower two thirds. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "a_clip_kev",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/a_kev.png",
+   "prompt": "3D animated comedy, Pixar quality. The grumpy plumber boss Kev talks gruffly to someone off screen to the left, mouth moving as he speaks, then stops and gives a long, slow, completely deadpan unimpressed stare, one eyebrow slowly rising, a single blink. The tap behind him drips. Slow camera push-in. Silent, no dialogue audio, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "a_clip_drip",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/a_drip.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip the water-drop apprentice talks eagerly to someone off screen to the right, mouth moving, gesturing big with his gloved hands, the too-big hard hat slipping over his eye; then he freezes, a bead of sweat runs down, and he gives a sheepish shrug with an awkward grin. Quick handheld camera moves. Silent, no dialogue audio, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "a_clip_plunger",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/a_plunger.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip hops proudly into frame toward the camera with the red plunger stuck on his head, gives a big thumbs up, then tries to pull the plunger off with both hands, it won't come off, and it pops off with a wobble and he spins around dizzy. Camera whip-pans in, then holds. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "b_door",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Drip straining with all his might, squashed against the handle of a heavy sliding glass door in a sunny Bondi Beach apartment, the door is stuck, sand visible in the aluminium track, ocean and blue sky through the glass. Medium shot, Drip in the lower two thirds, face scrunched with effort. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "b_glide",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png",
+    "_studio/veo/out/drip-w1/b_door.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Same sunny Bondi apartment and sliding glass door as the second attached image, now open: Drip slides the big glass door open with just one gloved finger, effortless, wearing tiny sunglasses, a cool confident smile, sea breeze. Medium shot, Drip in the lower two thirds. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "b_track",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [],
+   "prompt": "Photorealistic macro close-up of the bottom aluminium track of a sliding glass door in a Bondi Beach apartment, packed with beach sand, a few dry leaves, grit, hair and a small lost gold hoop earring, a vacuum cleaner crevice nozzle entering from the right. Bright natural daylight, shallow depth of field, vertical 9:16, realistic smartphone-quality footage look. No text, no logos, no people."
+  },
+  {
+   "id": "b_clip_door",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/b_door.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip pushes and pulls the stuck sliding glass door with all his strength, it grinds and judders only a few centimetres, sand crunching in the track, he squashes and stretches with effort, then collapses flat on the floor like a puddle and reforms with a frustrated huff. Camera shakes slightly with each shove. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "b_clip_glide",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/b_glide.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip slides the big glass door open with one finger, it glides silently and smoothly all the way, then he slides it shut again with a flick, lowers his tiny sunglasses and winks at the camera. Smooth dolly move. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "b_clip_track",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/b_track.png",
+   "prompt": "Realistic close-up footage. A vacuum crevice nozzle slides slowly along the sliding door track sucking up all the sand, leaves and grit in one satisfying pass, revealing clean shiny aluminium, and the small gold earring rattles and stops just before the nozzle. Slow tracking camera following the nozzle. Natural daylight. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "c_quote",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Drip in a sunny backyard of a brick house in south-west Sydney, standing on a timber alfresco deck, holding a very long paper quote that unrolls all the way across the deck and down the steps, his eyes huge and jaw dropped in shock. A small backyard pool behind him, blue. Medium shot, Drip in the lower two thirds. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names. The paper has no readable writing."
+  },
+  {
+   "id": "c_pool",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png",
+    "_studio/veo/out/drip-w1/c_quote.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Same backyard, alfresco deck and pool as the second attached image. Drip floating by the edge of the pool, relieved, wiping his brow with a glove and smiling. Medium shot, Drip in the lower two thirds, the pool visible beside him. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "c_clip_quote",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/c_quote.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip unrolls the very long paper quote, it keeps unrolling down the steps, his eyes get bigger and bigger, his jaw drops to the floor, he wobbles and nearly faints, then looks straight at camera in disbelief. Fast push-in on his face. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "c_clip_pool",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/c_pool.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip wipes his brow with relief and smiles, then a gurgling sound: behind him the pool water slowly turns murky brown, bubbles rise, he turns around, sees it, pinches where his nose would be and his eyes water, horrified, and leans back away from the pool. Camera slowly pulls back to reveal the pool. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "d_floor",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [],
+   "prompt": "Photorealistic shot inside an old Victorian terrace house in Paddington, Sydney: a long hallway of worn, scratched, grey old timber floorboards, half of the floor already sanded back to fresh pale honey-coloured timber in a clean straight stripe, a professional drum floor sander sitting on the line between old and new, morning sun through a leadlight front door. Low camera angle near the floor, vertical 9:16, realistic smartphone-quality footage look. No text, no logos, no people visible except a pair of work boots at the sander."
+  },
+  {
+   "id": "d_socks",
+   "type": "image",
+   "aspect": "9:16",
+   "refs": [
+    "_studio/veo/out/veo-test-1/drip_sheet.png",
+    "_studio/veo/out/drip-w1/d_floor.png"
+   ],
+   "prompt": "Use the attached character sheet for the exact character design of Drip: a friendly 3D water-droplet mascot, glossy translucent blue water, big white eyes with navy pupils, small dark eyebrows, smiling navy mouth, thin navy arms with white round cartoon gloves, no legs (he floats or hops). Same proportions as the sheet. Drip wearing tiny white socks, sliding joyfully along a long, freshly polished, glossy honey-coloured timber hallway floor of an old Paddington terrace house, arms out wide like he's surfing, morning sun through a leadlight front door reflecting on the shiny floor. Low camera angle, Drip in the lower middle. Premium 3D animated feature-film style (like a modern Pixar or Illumination short), glossy translucent water material with subsurface light on Drip, cinematic soft light, shallow depth of field, rich colour. Vertical 9:16. No text, no logos, no brand names."
+  },
+  {
+   "id": "d_clip_floor",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/d_floor.png",
+   "prompt": "Realistic satisfying footage. The drum floor sander pushes slowly forward across the old grey scratched floorboards, leaving a perfectly clean stripe of fresh honey-coloured timber behind it, fine dust lifting, very satisfying reveal. Low camera slowly tracking alongside the sander. Natural light. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  },
+  {
+   "id": "d_clip_socks",
+   "type": "video",
+   "model": "gemini-omni-1.2-flash",
+   "resolution": "720p",
+   "image": "_studio/veo/out/drip-w1/d_socks.png",
+   "prompt": "3D animated comedy, Pixar quality. Drip slides fast along the glossy polished timber hallway in his tiny socks, arms out, spins in a full circle, leaves a little sparkle of reflection, then skids to a stop right in front of the camera and grins. Camera tracks backwards in front of him. Silent, no music.",
+   "negative": "text, subtitles, captions, logos, watermark, music, real people, distorted face, extra limbs"
+  }
+ ]
+}

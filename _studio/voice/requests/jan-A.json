@@ -1,0 +1,15 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "D1": "Twelve hundred dollars!",
+  "D2": "Plus... a vibe fee?",
+  "D3": "So twelve hundred's a... no?",
+  "D4": "Got it, boss!"
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

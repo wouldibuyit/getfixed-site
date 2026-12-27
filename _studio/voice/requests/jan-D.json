@@ -1,0 +1,16 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "F1": "A hundred years of grime... gone in one pass.",
+  "F2": "This Paddington hallway was grey and scratched.",
+  "F3": "Sanded back to bare timber. Then three coats.",
+  "F4": "Wheeeee!",
+  "F5": "Sanding one room in Sydney, about twenty square metres? Usually six hundred to two thousand. Most, around a thousand."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

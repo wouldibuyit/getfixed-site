@@ -1,0 +1,18 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "B1": "Sliding door stuck? It's probably not broken. It's full of Bondi.",
+  "B2": "Step one. Vacuum the track, right into the corners.",
+  "B3": "Wait... is that an earring?!",
+  "B4": "Step two. Warm soapy water and an old toothbrush. Scrub, rinse, and dry.",
+  "B5": "Step three. A little silicone spray, made for door tracks.",
+  "B6": "One finger. Smooth.",
+  "B7": "Still sticking? The rollers might be worn. In Sydney, that fix is usually one-fifty to six hundred. Snap it on Get Fixed."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

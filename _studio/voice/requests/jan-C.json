@@ -1,0 +1,18 @@
+{
+ "voice": "IKne3meq5aSn9XLyUdCD",
+ "lines": {
+  "C1": "Twenty thousand dollars... for a blocked drain?!",
+  "C2": "A Sydney homeowner was about to rip up his whole alfresco.",
+  "C3": "Then plumber Luca Leonardi, from Nardi Plumbing, took a look.",
+  "C4": "The blockage wasn't in his pipes. It was in Sydney Water's main.",
+  "C5": "Sydney Water fixed it in about fifteen minutes. Luca says the owner paid nothing.",
+  "C6": "Oh... and the sewage went in the pool. Sydney Water covered that too.",
+  "C7": "A normal blocked drain in Sydney? Usually two hundred to seven-fifty. Get a second opinion before anyone digs."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}

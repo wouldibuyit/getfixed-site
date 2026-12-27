@@ -1,0 +1,15 @@
+{
+ "voice": "JBFqnCBsd6RMkjVDRZzb",
+ "lines": {
+  "K1": "New guy. Dripping tap in Coogee. What do we quote?",
+  "K2": "...For a tap washer?",
+  "K3": "Mate. In Sydney, that's usually one-fifty to three-fifty.",
+  "K4": "Go get the plunger."
+ },
+ "settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.7,
+  "use_speaker_boost": true
+ }
+}
