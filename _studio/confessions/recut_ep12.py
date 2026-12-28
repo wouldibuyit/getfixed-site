@@ -4,8 +4,8 @@ R='/home/claude/gf-repo'; O=R+'/_studio/veo/out'
 def ts(v):
     v=str(v); p=v.split(':'); return float(p[0])*60+float(p[1]) if len(p)>1 else float(p[0])
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
-EPS=[('01-grout','confessions-01-grout','GRANT THE GROUT',[('a',''),('b','')],"Your shower mould has a name. It's Grant."),
-     ('02-barry','confessions-02-switchboard-v2','BARRY THE SWITCHBOARD',[('a2z',''),('c','@GRANT THE GROUT'),('dz','')],"Aircon, oven AND kettle. Barry is NOT ok.")]
+EPS=[('01-grout','confessions-01-grout','GRANT THE GROUT',[('a',''),('b','')],"Scrubbed your shower and it came back? Meet Grant."),
+     ('02-barry','confessions-02-switchboard-v2','BARRY THE SWITCHBOARD',[('a2z',''),('c','@GRANT THE GROUT'),('dz','')],"Barry gave the house one warning. Nobody listened.")]
 for slug,req,name,clips,hook in EPS:
     d=f'{O}/{req}'; cuts=[]
     for c,lab in clips:

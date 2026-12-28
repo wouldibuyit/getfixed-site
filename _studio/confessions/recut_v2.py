@@ -5,11 +5,11 @@ def ts(v):
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
 NAME={'tina':'TINA THE TERMITE','carol':'CAROL THE AIRCON','frank':'FRANK THE FRIDGE','barry':'BARRY THE SWITCHBOARD','sharon':'SHARON THE SMOKE ALARM','pete':'PETE THE POSSUM','gloria':'GLORIA THE GUTTER'}
 EPS=[('05-tina',['tina','carol','tina'],'The termite is hosting dinner. In your wall.'),
-     ('06-carol',['carol','frank','carol'],'40 degrees and the aircon is sobbing'),
-     ('07-frank',['frank','barry','frank'],"Everything's on. The switchboard is NOT ok."),
-     ('08-sharon',['sharon','pete','sharon'],'3am. The smoke alarm has beef.'),
-     ('09-pete',['pete','tina','pete'],'The possum crashed the party. In velvet.'),
-     ('10-gloria',['gloria','sharon','gloria'],'Six years uncleaned. One storm. Chaos.')]
+     ('06-carol',['carol','frank','carol'],'Carol held it together for 9 summers. Until tonight.'),
+     ('07-frank',['frank','barry','frank'],"This is what your house says when everything's on."),
+     ('08-sharon',['sharon','pete','sharon'],"It's 3am. Sharon has something to say. To everyone."),
+     ('09-pete',['pete','tina','pete'],"That noise in your roof? He has a name. And a robe."),
+     ('10-gloria',['gloria','sharon','gloria'],"Six years without a clean. Tonight, she gets revenge.")]
 only=sys.argv[1:] 
 for slug,sp,hook in EPS:
     if only and slug not in only: continue
