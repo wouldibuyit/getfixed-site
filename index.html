@@ -406,8 +406,8 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .fsw{font-weight:800;font-size:15px;color:var(--navy)}
 .ct .fsw em{font-style:normal;font-size:13px;font-weight:800;color:#1c6b33;background:#e3f4e7;border-radius:999px;padding:2px 8px;margin-left:6px}
 .ct .fsl{margin:4px 14px 8px;font-size:15px;color:var(--muted);line-height:1.35}
-.ct details.whys{margin:-4px 14px 8px}
-.ct details.whys>summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:16px;padding:6px 0;list-style:none}
+.ct details.whys{margin:2px 14px 14px}
+.ct details.whys>summary{cursor:pointer;font-weight:900;color:var(--navy);background:#FFE58A;border-radius:999px;font-size:15px;padding:9px 16px;list-style:none;display:inline-block}
 .ct details.whys>summary::-webkit-details-marker{display:none}
 .ct details.whys>summary::after{content:" ›";}
 .ct details.whys[open]>summary::after{content:" ⌄"}
@@ -1089,7 +1089,7 @@ function card(p, i) {
     ${p.caution ? `<p class="cau">${esc(p.caution)}${/^Licence/.test(p.caution) ? ' <a href="https://verify.licence.nsw.gov.au/" target="_blank" rel="noopener">Check a licence ↗</a>' : ''}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb || sp ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb || sp ? 0 : i + 1}" data-where="${sp ? 'card_sponsored' : nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
-    ${fs ? `<details class="whys"><summary>Why ${fs.sc}?</summary>${scoreBox(p, pt, bar)}</details>` : ''}
+    ${fs ? `<details class="whys"><summary>How it scored ${fs.sc}</summary>${scoreBox(p, pt, bar)}</details>` : ''}
     <details class="more"><summary>Reviews and more about them</summary>
     ${saidRow(p)}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
@@ -1120,24 +1120,15 @@ async function narrate(r, m, intro) {
   state.job = j; state.last = r;
   if (intro) await say(intro);
   const unsure = m && !state.fromList && m.confidence !== 'high' && (state.alts || []).some((a) => a.id !== j.id);
-  if (m && unsure) {
-    await say(`<b>Not 100% sure from this, but it's most likely: ${esc(lower(j.problem))}.</b>${m.what_it_is ? ' ' + esc(m.what_it_is) : ''}`);
-    const others = state.alts.filter((a) => a.id !== j.id).slice(0, 2);
-    await say(`<b>It could also be:</b><br>${others.map((a) => `• ${esc(a.problem)}${a.hint ? ` <span class="hint">(${esc(a.hint)})</span>` : ''}`).join('<br>')}${m.unsure_line ? `<br><br>${esc(m.unsure_line)}` : ''}`);
-  } else if (m) {
-    await say(`<b>${esc(j.problem)}.</b>${m.what_it_is ? ' ' + esc(m.what_it_is) : ''}`);
-    const hinted = state.fromList ? [] : (state.alts || []).filter((a) => a.id !== j.id && a.hint).slice(0, 3);
-    if (hinted.length) await say(`<b>What's causing it? It could be:</b><br>${hinted.map((a) => `• ${esc(a.problem)} <span class="hint">(${esc(a.hint)})</span>`).join('<br>')}`);
-  } else if (!intro) {
-    await say(`Righto: <b>${esc(j.problem)}</b>.`);
-  }
+  const firstCall = j.first ? ` Call <b>${esc(an(lower(j.first.label)))}</b>${unsure ? ' to confirm it' : ''}.` : '';
+  const thenCall = j.then ? ` Then, if needed, ${esc(an(lower(j.then.label)))}.` : '';
+  if (m && unsure) await say(`<b>Most likely: ${esc(lower(j.problem))}.</b>${firstCall}${thenCall}`);
+  else if (m) await say(`<b>${esc(j.problem)}.</b>${firstCall}${thenCall}`);
+  else if (!intro) await say(`Righto: <b>${esc(j.problem)}</b>.${firstCall}${thenCall}`);
+  else if (j.first) await say(firstCall.trim() + thenCall);
   if (m && m.urgent) await say('This one needs attention today.', 'warn');
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
-  if (j.first) {
-    const nx = j.then ? `<br><br><b>Then, if needed: ${esc(an(lower(j.then.label)))}.</b> ${j.then.why ? esc(j.then.why) : ''}` : '';
-    await say(`${unsure ? 'Not sure? Start here: your best first call is' : 'Based on this, your first call is'} <b>${esc(an(lower(j.first.label)))}</b>.${j.first.why ? ' ' + esc(j.first.why) : ''}${unsure ? ' They can confirm what it is when they look.' : ''}${nx}`);
-  }
-  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Sounds more like one of these? Tap to switch:' : 'Not quite right? It could also be:');
+  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Or is it one of these?' : 'Not quite right? Tap one:');
   if (!r.in_area) {
     track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney for now, so I can't check tradies near you yet.${j.price ? ` In Sydney this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
