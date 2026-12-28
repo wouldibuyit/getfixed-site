@@ -406,6 +406,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .fsw{font-weight:800;font-size:15px;color:var(--navy)}
 .ct .fsw em{font-style:normal;font-size:13px;font-weight:800;color:#1c6b33;background:#e3f4e7;border-radius:999px;padding:2px 8px;margin-left:6px}
 .ct .fsl{margin:4px 14px 8px;font-size:15px;color:var(--muted);line-height:1.35}
+.ct .fch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 14px 4px}
+.ct .fc{display:inline-flex;align-items:center;gap:5px;background:#EEF0FD;color:var(--navy);border-radius:999px;padding:6px 11px 6px 9px;font-size:14px;font-weight:700;line-height:1}
+.ct .fc b{font-weight:900}.ct .fc-sh svg{color:var(--blue)}.ct .fc-ok{background:#E3F4E7;color:#1c5c2e}.ct .fc-ok svg{color:#1c6b33}.ct .fc-st{background:#FFF4CC}
 .ct .spn2{margin:6px 14px 4px;background:var(--navy);border-radius:18px;padding:14px 16px 12px;color:#fff}
 .ct .sp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .ct .sp-n{font-size:52px;font-weight:900;color:var(--yel);line-height:.9;letter-spacing:-.02em}.ct .sp-n small{font-size:16px;color:#fff;margin-left:2px;letter-spacing:0}
@@ -1037,6 +1040,15 @@ function chips(list, label) { const c = node('chips', label ? `<span class="lbl2
 const noLic = (j) => /^none/i.test((j && j.licence) || '');
 const tradePlural = (j) => { if (!j.first) return 'tradies'; let w = j.first.label.split(/ or /)[0].trim(); if (!/(er|or|ist|ian|man)$/i.test(w)) w = w.split(/ and /)[0].trim(); const t = /^[A-Z]{2}/.test(w) ? w : lower(w); return /s$/.test(t) ? t : t.replace(/y$/, 'ie') + 's'; };
 function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
+function factChips(p) {
+  const I = { sh: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>', st: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#F5B400" d="m12 2 3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg>', ok: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>' };
+  const c = [];
+  if (yearsOf(p)) c.push(['sh', `Licensed ${yearsOf(p)} yrs`]); else if (p.licence) c.push(['sh', 'Licence checked']);
+  if (p.reviews > 0) c.push(['st', `<b>${Number(p.rating).toFixed(1)}</b> · ${p.reviews} reviews`]);
+  if ((p.why || []).some((x) => /mention this kind of job/.test(x))) c.push(['ok', 'Does this exact job']);
+  else if (p.confirmed && (p.why || []).some((x) => /No serious record/.test(x))) c.push(['ok', 'No serious complaints']);
+  return c.length ? `<div class="fch">${c.map(([k, t]) => `<span class="fc fc-${k}">${I[k]}${t}</span>`).join('')}</div>` : '';
+}
 function pickLine(p) {
   const bits = [];
   if (yearsOf(p)) bits.push(`licensed ${yearsOf(p)} years`); else if (p.licence) bits.push('licence checked');
@@ -1102,7 +1114,7 @@ function card(p, i) {
     <p class="place">${sp ? 'SPONSORED' : nb ? 'RISING LOCAL · CHECKED LIKE THE REST' : PLACE[i] || ''}</p>
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(fs && line ? (p.suburb ? p.suburb + kmAway(p.suburb) : '') : meta)}</div></div></div>
     ${fs ? scorePanel(p, pt, fs) : ''}
-    ${fs && line ? `<p class="fsl">${esc(line)}</p>` : why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${fs && line ? factChips(p) : why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}${/^Licence/.test(p.caution) ? ' <a href="https://verify.licence.nsw.gov.au/" target="_blank" rel="noopener">Check a licence ↗</a>' : ''}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb || sp ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb || sp ? 0 : i + 1}" data-where="${sp ? 'card_sponsored' : nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
