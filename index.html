@@ -1122,8 +1122,10 @@ async function narrate(r, m, intro) {
   const unsure = m && !state.fromList && m.confidence !== 'high' && (state.alts || []).some((a) => a.id !== j.id);
   const firstCall = j.first ? ` Call <b>${esc(an(lower(j.first.label)))}</b>${unsure ? ' to confirm it' : ''}.` : '';
   const thenCall = j.then ? ` Then, if needed, ${esc(an(lower(j.then.label)))}.` : '';
-  if (m && unsure) await say(`<b>Most likely: ${esc(lower(j.problem))}.</b>${firstCall}${thenCall}`);
-  else if (m) await say(`<b>${esc(j.problem)}.</b>${firstCall}${thenCall}`);
+  const brief = (t) => { t = String(t || '').trim(); if (!t) return ''; const ss = t.match(/[^.!?]+[.!?]+/g) || [t]; let o = ss[0]; if (ss[1] && (o + ss[1]).length <= 170) o += ss[1]; return ' ' + esc(o.trim()); };
+  const what = m ? brief(m.what_it_is) : '';
+  if (m && unsure) await say(`<b>Most likely: ${esc(lower(j.problem))}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
+  else if (m) await say(`<b>${esc(j.problem)}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
   else if (!intro) await say(`Righto: <b>${esc(j.problem)}</b>.${firstCall}${thenCall}`);
   else if (j.first) await say(firstCall.trim() + thenCall);
   if (m && m.urgent) await say('This one needs attention today.', 'warn');
