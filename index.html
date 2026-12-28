@@ -328,7 +328,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <p class="kick">THE FIX SCORE</p>
 <h2>Nobody can pay <em>for the top 3.</em></h2>
 <p class="lede">Every tradie is scored out of 100 on the same four things. The top 3 win. That's it.</p>
-<div class="fs"><div><b>30</b><span>Reviews</span><small>Rating, how many, how recent</small></div><div><b>25</b><span>Legit</span><small>Licence, record, years going</small></div><div><b>25</b><span>Fit</span><small>Right trade, close by, quick</small></div><div><b>20</b><span>Price</span><small>What reviewers say they paid</small></div></div>
+<div class="fs"><div><b>30</b><span>Reviews</span><small>Rating, how many, how recent</small></div><div><b>25</b><span>Trust</span><small>Licence, record, years going</small></div><div><b>25</b><span>Match</span><small>Right trade, close by, quick</small></div><div><b>20</b><span>Price</span><small>What reviewers say they paid</small></div></div>
 <a class="more" href="/how-we-rank/">See exactly how we rank →</a>
 </div></div>
 <div class="sec"><div class="wrap">
@@ -406,6 +406,16 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .fsw{font-weight:800;font-size:15px;color:var(--navy)}
 .ct .fsw em{font-style:normal;font-size:13px;font-weight:800;color:#1c6b33;background:#e3f4e7;border-radius:999px;padding:2px 8px;margin-left:6px}
 .ct .fsl{margin:4px 14px 8px;font-size:15px;color:var(--muted);line-height:1.35}
+.ct .spn2{margin:6px 14px 4px;background:var(--navy);border-radius:18px;padding:14px 16px 12px;color:#fff}
+.ct .sp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.ct .sp-n{font-size:52px;font-weight:900;color:var(--yel);line-height:.9;letter-spacing:-.02em}.ct .sp-n small{font-size:16px;color:#fff;margin-left:2px;letter-spacing:0}
+.ct .sp-l{text-align:right;font-weight:900;font-size:14px;letter-spacing:.04em}.ct .sp-l em{display:block;font-style:normal;letter-spacing:0;background:#3DDC84;color:var(--navy);border-radius:999px;padding:3px 10px;margin-top:5px;font-size:14px}
+.ct .sp-g{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;margin-top:12px}
+.ct .sp-b span{display:flex;justify-content:space-between;font-size:13px;font-weight:800}.ct .sp-b b{color:var(--yel)}
+.ct .sp-b i{display:block;height:7px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}.ct .sp-b u{display:block;height:100%;background:var(--yel);border-radius:9px}
+.ct .sp-b.na b{color:#aab0e0;font-weight:700}
+.ct .sp-note{margin:10px 0 0;font-size:12px;color:#c9cdf2}
+.ct .sp-how{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#fff;opacity:.85;text-decoration:none}
 .ct details.whys{margin:2px 14px 14px}
 .ct details.whys>summary{cursor:pointer;font-weight:900;color:var(--navy);background:#FFE58A;border-radius:999px;font-size:15px;padding:9px 16px;list-style:none;display:inline-block}
 .ct details.whys>summary::-webkit-details-marker{display:none}
@@ -591,7 +601,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <div class="beat"><b>2</b><div><h3>We check their licence and record</h3><p>Their NSW Fair Trading licence (even if it's in the owner's name), any serious record, and whether they're a registered local business. Most don't make it past here.</p></div></div>
 <div class="beat"><b>3</b><div><h3>We read every review</h3><p>Google's own AI reads all of their Google reviews, not just a few, and tells us what people say about price, turning up on time, the quality of the work and any repeat complaints.</p></div></div>
 <div class="beat"><b>4</b><div><h3>We score them out of 100</h3>
-<ul class="pts"><li>What customers say<span>30</span></li><li>Licence and record<span>25</span></li><li>Does this job, nearby<span>25</span></li><li>Fair pricing<span>20</span></li></ul></div></div>
+<ul class="pts"><li>Reviews<span>30</span></li><li>Trust<span>25</span></li><li>Match<span>25</span></li><li>Price<span>20</span></li></ul></div></div>
 <div class="beat last"><b>5</b><div><h3>You get the top 3, and why</h3><p>Every pick shows the reasons behind it. Nobody can pay to get into the top 3.</p></div></div>
 </div>
 <div class="funnel">
@@ -1043,6 +1053,12 @@ function fixScore(pt) {
   const sc = Math.round((got / max) * 100);
   return { sc, priceKnown, word: sc >= 85 ? 'Excellent' : sc >= 72 ? 'Very good' : sc >= 60 ? 'Good' : 'Fair' };
 }
+function scorePanel(p, pt, fs) {
+  const r = (v, max, label) => { const n = Math.max(0, Math.min(max, Math.round(v))); return `<div class="sp-b"><span>${label}<b>${n}/${max}</b></span><i><u style="width:${Math.max(4, Math.round((n / max) * 100))}%"></u></i></div>`; };
+  return `<div class="spn2"><div class="sp-top"><div class="sp-n">${fs.sc}<small>/100</small></div><div class="sp-l">FIX SCORE<em>${fs.word}</em></div></div>
+    <div class="sp-g">${r(pt.reviews, 30, 'Reviews')}${r(pt.trust, 25, 'Trust')}${r(pt.fit, 25, 'Match')}${fs.priceKnown ? r(pt.price, 20, 'Price') : '<div class="sp-b na"><span>Price<b>soon</b></span><i></i></div>'}</div>
+    ${p.confirmed ? '' : '<p class="sp-note">Trust points are added once we confirm their business.</p>'}<a class="sp-how" href="/how-we-rank/" target="_blank" rel="noopener">How we score ›</a></div>`;
+}
 function scoreBox(p, pt, bar) {
   const { priceKnown } = fixScore(pt);
   return `<div class="score"><p class="sh">How the score adds up <a href="/how-we-rank/" target="_blank" rel="noopener">How we score</a></p>${bar('Customer reviews', pt.reviews, 30)}${bar('Licence and record', pt.trust, 25)}${bar('Does this job, close to you', pt.fit, 25)}${priceKnown ? bar('Fair pricing', pt.price, 20) : '<div class="sc-row"><span>Fair pricing</span><span class="na">Added once we have real quotes</span></div>'}${p.confirmed ? '' : '<p class="note">Licence and record points are added once we confirm their business.</p>'}</div>`;
@@ -1084,12 +1100,11 @@ function card(p, i) {
     <span class="rank" aria-label="${sp ? 'Sponsored' : nb ? 'Rising local' : 'Number ' + (i + 1)}">${sp ? 'AD' : nb ? '★' : i + 1}</span>
     <p class="place">${sp ? 'SPONSORED' : nb ? 'RISING LOCAL · CHECKED LIKE THE REST' : PLACE[i] || ''}</p>
     <div class="chd"><div>${pick ? `<span class="tg">MY PICK · ${state.mode === 'experience' ? 'MOST EXPERIENCED' : state.mode === 'fastest' ? 'FASTEST' : 'BEST VALUE'}</span>` : !p.confirmed ? `<span class="tg">${/^Licence/.test(p.caution || '') ? 'LICENCE NOT YET CHECKED' : 'STILL BEING CHECKED'}</span>` : ''}<b class="nm">${esc(p.name)}</b><div class="meta">${esc(fs && line ? (p.suburb ? p.suburb + kmAway(p.suburb) : '') : meta)}</div></div></div>
-    ${fs ? `<div class="fs"><span class="fsn">${fs.sc}<small>/100</small></span><span class="fsw">Fix Score <em>${fs.word}</em></span></div>` : ''}
+    ${fs ? scorePanel(p, pt, fs) : ''}
     ${fs && line ? `<p class="fsl">${esc(line)}</p>` : why.length ? `<ul>${why.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${p.caution ? `<p class="cau">${esc(p.caution)}${/^Licence/.test(p.caution) ? ' <a href="https://verify.licence.nsw.gov.au/" target="_blank" rel="noopener">Check a licence ↗</a>' : ''}</p>` : ''}
     ${p.trusted ? `<p class="tr"><b>Trusted.</b> ${esc(p.disclosure || '')}</p>` : ''}
     <div class="acts">${p.id ? `<button type="button" class="qbtn${state.qok && state.qok.has(p.id) ? '' : ' hide'}" data-qid="${esc(p.id)}" data-rank="${nb || sp ? 0 : i + 1}">Get a free quote</button>` : ''}${p.phone ? `<a class="call up" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(p.id || '')}" data-rank="${nb || sp ? 0 : i + 1}" data-where="${sp ? 'card_sponsored' : nb ? 'card_new' : 'card'}">Call ${esc(p.phone)}</a>` : ''}</div>
-    ${fs ? `<details class="whys"><summary>How it scored ${fs.sc}</summary>${scoreBox(p, pt, bar)}</details>` : ''}
     <details class="more"><summary>Reviews and more about them</summary>
     ${saidRow(p)}
     ${p.gsum ? gsumHtml(p.gsum, p.reviews) : p.id && p.confirmed && p.reviews >= 5 ? `<div class="gsum" data-id="${esc(p.id)}" data-tid="${esc(p.id)}"><p class="sh">What all ${p.reviews} Google reviews say</p><p class="ld">Reading them now…</p></div>` : ''}
