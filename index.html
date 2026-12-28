@@ -488,6 +488,9 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct details.more > summary b{color:var(--navy)}
 .ct details.more .web{display:block;padding-bottom:14px}
 .sendbox{align-self:stretch;background:#fff;border-radius:18px;padding:16px;display:grid;gap:8px;border:2px solid var(--yel)}
+.fbox{align-self:stretch;background:#FFF4CC;border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.fbox .fbh{margin:0;font-weight:900;font-size:16px;color:var(--navy)}
+.fbb{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--yel);color:var(--navy);font:inherit;font-weight:900;font-size:17px;cursor:pointer}
 .sbshare{background:none;border:0;color:var(--blue,#1F2FC9);font:inherit;font-weight:800;font-size:15px;text-decoration:underline;padding:4px 0;cursor:pointer;justify-self:start}
 .sendbox .sbh{font-weight:900;font-size:18px;color:var(--navy)}
 .sendbox .sbs,.sendbox .sbf{font-size:14px;color:var(--muted);line-height:1.4}
@@ -1233,6 +1236,20 @@ function loadSummaries(box) {
     } catch { el.remove(); }
   });
 }
+// "Tell a neighbour": one tap to send Get Fixed to a friend
+async function shareGF(where) {
+  const url = location.origin + '/?s=friend';
+  const text = "Something broken? Get it fixed. Snap it or say it and Get Fixed tells you what it is, what it costs and the 3 best tradies. Free:";
+  track('share_friend', { props: { where } });
+  try { if (navigator.share) { await navigator.share({ title: 'Get Fixed', text, url }); return true; } } catch { return false; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); return 'copied'; } catch { location.href = 'sms:?&body=' + encodeURIComponent(text + ' ' + url); return true; }
+}
+function friendBox(where) {
+  const f = node('fbox', `<p class="fbh">Know someone with something broken?</p><button type="button" class="fbb">Send them Get Fixed</button>`);
+  const b = f.querySelector('.fbb');
+  b.addEventListener('click', async () => { const r = await shareGF(where); if (r === 'copied') b.textContent = 'Link copied. Paste it in a text.'; });
+  return f;
+}
 // "Email me my top 3": no account, just their email
 function sendBox(picks) {
   if (!picks.length) return node('hide', '');
@@ -1290,6 +1307,7 @@ async function showPicks(r, lead, nl) {
     else if (r.picks.some((p) => !p.confirmed)) await say("The ones marked “still being checked” are highly rated, but I haven't confirmed their business yet. Ask for their ABN or licence before they start.");
   }
   if (r.picks.length) add(sendBox(r.picks.filter((p) => p.confirmed && p.id).slice(0, 3)));
+  if (r.picks.length) add(friendBox('results'));
   add(node('fine', 'Nobody can pay to get into the top 3. Ratings from Google.'));
   chips([['Who has the most experience?', () => sortBy('experience')], ['Who can come fastest?', () => sortBy('fastest')], ['Can I fix it myself?', (t) => ask(t)], ['Start a new job', () => go('home')]]);
   return r.picks.length ? state.cardsEl : null;
@@ -1429,8 +1447,9 @@ function openQuote(id, rank) {
       <p class="fine">Free. No spam. We'll check in once to ask how it went. <a href="#privacy">Privacy</a></p>`;
     if (n === 4) sh.innerHTML = top(4) + `<div class="done"><div class="tick">✓</div><h3>Sent to <em>${esc(p.name)}</em></h3><p class="sub">They'll call or email you about a quote. We've emailed you a copy.</p>
       ${p.phone ? `<p class="sub" style="margin:0">Not heard back by tomorrow? Give them a call.</p><a class="call" href="tel:${esc(p.phone.replace(/\s/g, ''))}" data-tid="${esc(id)}" data-rank="${rank || 0}" data-where="quote_done">Call ${esc(p.phone)}</a>` : ''}
-      <button class="go" type="button" id="qfin" style="background:var(--navy)">Done</button></div>`;
+      <button class="go" type="button" id="qfin" style="background:var(--navy)">Done</button><button class="fbb" type="button" id="qfr" style="margin-top:10px">Tell a neighbour about Get Fixed</button></div>`;
     sh.querySelector('.qx').onclick = close;
+    const fr = sh.querySelector('#qfr'); if (fr) fr.onclick = async () => { const r = await shareGF('quote_done'); if (r === 'copied') fr.textContent = 'Link copied. Paste it in a text.'; };
     const bk = sh.querySelector('.qb'); if (bk) bk.onclick = () => { q.step--; render(); };
     if (n === 1) sh.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { q.timing = b.dataset.t; q.step = 2; track('quote_step', { tradie_id: id, props: { step: 1, timing: q.timing } }); render(); });
     if (n === 2) {
