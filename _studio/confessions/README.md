@@ -280,3 +280,13 @@ Pauline the Pool vs Grant the Grout, pool party (hb-11-pauline, approved by Jayd
 
 ## TikTok, 27 Dec 2026
 Buffer TikTok posts of eps 1 and 2 got 0 views. From ep 3 (Tina, posted 27 Dec by Jayden from the app with a trending sound) Jayden posts TikTok himself; Buffer TikTok posts stay drafts for reference. Ep 9 TikTok is a draft; Jayden posts it Fri 8 Jan. Compare native-post views with eps 1 and 2.
+
+## Hooks (Jayden, 28 Dec 2026; overrides anything above)
+Every episode opens with a big yellow hook caption (first 2.6 s) written in the show's voice, never as advice. Each hook uses at least one of these:
+- **Open loop:** start the story, hold back the payoff. "Carol held it together for 9 summers. Until tonight."
+- **About the viewer:** describe something they've lived. "Scrubbed your shower and it came back? Meet Grant."
+- **Stakes:** what ignoring it costs, as drama. "Six years without a clean. Tonight, she gets revenge."
+- **Unseen angle:** the familiar from a new side. "This is what your house says when everything's on."
+- **Curiosity gap:** "Barry gave the house one warning. Nobody listened."
+Keep it under about 55 characters (4 lines max in the box). No tips, no prices, no brand name in the hook.
+Re-cut 28 Dec: eps 1, 2, 4–8 got these hooks (recut_v2.py, recut_ep12.py); Instagram posts in Buffer swapped, TikTok files resent.
