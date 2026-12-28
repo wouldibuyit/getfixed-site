@@ -290,3 +290,12 @@ Every episode opens with a big yellow hook caption (first 2.6 s) written in the 
 - **Curiosity gap:** "Barry gave the house one warning. Nobody listened."
 Keep it under about 55 characters (4 lines max in the box). No tips, no prices, no brand name in the hook.
 Re-cut 28 Dec: eps 1, 2, 4–8 got these hooks (recut_v2.py, recut_ep12.py); Instagram posts in Buffer swapped, TikTok files resent.
+
+
+## Brand messaging (Jayden, 28 Dec 2026)
+
+Use this exact wording wherever Get Fixed describes itself (site, flyers, bios, captions, emails, end cards where there's room):
+
+Something broken?
+Get it fixed.
+Snap it or say it. We'll tell you what it is, what it costs and the 3 best tradies.
