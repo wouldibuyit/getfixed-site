@@ -55,6 +55,8 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .qs label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
 .qs .ok{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.4;margin:14px 0 4px}
 .qs .ok input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.qs .gg{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #dadce0;border-radius:16px;background:#fff;color:#1f1f1f;font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin:2px 0 6px}
+.qs .or{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 4px}
 .qs .go{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer}
 .qs .go:disabled{opacity:.6}
 .qs .rv{background:var(--soft);border-radius:18px;padding:14px;display:grid;gap:10px}
@@ -532,6 +534,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 <p class="lead">Short version: we only keep what we need to find you a good tradie, and we never sell it.</p>
 <div class="fineprint">
 <p><b>What we collect.</b> The problem you describe, any photo you add, your suburb, and your email if you ask us to send your top 3. If you ask a tradie for a quote, also your name, mobile, email and any note you add.</p>
+<p><b>Google.</b> If you tap “Fill in with Google”, Google gives us only your name and email, to fill in your quote request. We don't get your password or anything else from your Google account.</p>
 <p><b>Why.</b> To work out what's wrong, find the right local tradies, email you your results, and check in once after the job to ask how it went.</p>
 <p><b>Photos.</b> Your photo is used to work out the problem. We don't keep it. If you ask for a quote, it goes to that tradie with your request.</p>
 <p><b>Quote requests.</b> When you tap “Get a free quote” and tick the box, we send your name, mobile, email, suburb, job details and photo to the one tradie you picked, so they can contact you about a quote. Nobody else gets them. We keep a record of the request and check in once to ask whether they got back to you, which helps us rank tradies fairly.</p>
@@ -1391,6 +1394,7 @@ function openQuote(id, rank) {
     if (n === 1) sh.innerHTML = top(1) + `<p class="kick">FREE QUOTE · STEP 1 OF 3</p><h3>When do you need <em>${esc(first)}?</em></h3><p class="sub">${esc(j.problem || 'Your job')}${sub && sub !== 'other' ? ' in ' + esc(sub) : ''}</p>
       <div class="tchips">${TIMES.map(([k, l]) => `<button type="button" data-t="${k}" class="${q.timing === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
     if (n === 2) sh.innerHTML = top(2) + `<p class="kick">STEP 2 OF 3</p><h3>Where should they <em>reach you?</em></h3><p class="sub">Only ${esc(first)} gets these.</p>
+      ${q.email ? '' : '<button class="gg" type="button" id="qg"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Fill in with Google</button><p class="or">or type them in</p>'}
       <form novalidate><label for="qn">Your name</label><input class="in" id="qn" autocomplete="name" value="${esc(q.name)}" required>
       <label for="qp">Mobile</label><input class="in" id="qp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" value="${esc(q.phone)}" required>
       <label for="qe">Email</label><input class="in" id="qe" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="${esc(q.email)}" required>
@@ -1409,6 +1413,23 @@ function openQuote(id, rank) {
     const bk = sh.querySelector('.qb'); if (bk) bk.onclick = () => { q.step--; render(); };
     if (n === 1) sh.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { q.timing = b.dataset.t; q.step = 2; track('quote_step', { tradie_id: id, props: { step: 1, timing: q.timing } }); render(); });
     if (n === 2) {
+      const g = $('qg');
+      if (g) g.onclick = () => {
+        track('google_start', { tradie_id: id });
+        const back = location.origin + '/auth/';
+        const w = window.open('https://ingvyewtalnxpykkjwqm.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back), 'gfauth', 'width=480,height=640');
+        const onMsg = (e) => {
+          if (e.origin !== location.origin || !e.data || e.data.type !== 'gf-google') return;
+          window.removeEventListener('message', onMsg);
+          if (e.data.error) return;
+          q.name = q.name || e.data.name || ''; q.email = e.data.email || q.email;
+          store.set('qname', q.name); store.set('email', q.email);
+          track('google_done', { tradie_id: id });
+          render(); setTimeout(() => sh.querySelector(q.name ? '#qp' : '#qn').focus(), 100);
+        };
+        window.addEventListener('message', onMsg);
+        if (!w) location.href = 'https://ingvyewtalnxpykkjwqm.supabase.co/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
+      };
       const f = sh.querySelector('form'); setTimeout(() => (q.name ? sh.querySelector('#qp') : sh.querySelector('#qn')).focus(), 250);
       f.onsubmit = (e) => {
         e.preventDefault();

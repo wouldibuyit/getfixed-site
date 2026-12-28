@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Signing you in · Get Fixed</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#1B3FE0;color:#fff;text-align:center}p{font-size:18px;font-weight:700;padding:24px}</style>
+</head><body><p id="m">Signing you in…</p>
+<script>
+(async () => {
+  const KEY = 'sb_publishable_eEab81cxIN1L2MgnAu3L1g_EEG0uKa3';
+  const h = new URLSearchParams(location.hash.slice(1));
+  const tok = h.get('access_token');
+  const done = (d) => {
+    try { if (d) { localStorage.setItem('gf_qname', d.name || ''); localStorage.setItem('gf_email', d.email || ''); localStorage.setItem('gf_google', '1'); } } catch {}
+    if (window.opener && !window.opener.closed) { try { window.opener.postMessage({ type: 'gf-google', ...(d || { error: true }) }, location.origin); } catch {} window.close(); }
+    else location.replace('/');
+  };
+  if (!tok) { document.getElementById('m').textContent = 'Sign-in was cancelled.'; return setTimeout(() => done(null), 1200); }
+  history.replaceState(null, '', location.pathname);
+  try {
+    const r = await fetch('https://ingvyewtalnxpykkjwqm.supabase.co/auth/v1/user', { headers: { apikey: KEY, authorization: 'Bearer ' + tok } });
+    const u = await r.json();
+    const m = u.user_metadata || {};
+    done({ name: m.full_name || m.name || '', email: u.email || '' });
+  } catch { done(null); }
+})();
+</script></body></html>
