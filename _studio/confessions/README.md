@@ -52,6 +52,7 @@ Planned order (one week each, 3 episodes a week):
 Results log (date, episode, version, views, follows/1k, shares, avg watch %): _(none yet; checked 20 Dec 2026: no episode has been sent yet. Ep 1 is still a Buffer draft for Sun 20 Dec 7pm, ep 2 a draft for Sun 27 Dec, both made before the tests)_
 25 Dec 2026 (Buffer, sent posts): ep 1 Shower Grout (Wed 23 Dec): Instagram 178 views, 154 reach, 7.2 s avg watch, 0 shares/comments/saves, follows not reported; TikTok @getfixedau 0 views so far (new account; metrics may lag). Best Instagram reel to date (3am Sound reels 116 to 148 views, 4.5 to 5.8 s; law reel 125 views, 7.9 s). No vote comments yet, so no team has won. Ep 2 posts tonight.
 27 Dec 2026 (Buffer, sent): Instagram ep 1 Grout 182 views / 159 reach / 7.0 s avg watch; ep 2 Barry 157 / 146 / 5.4 s. 0 shares, comments, saves or follows on both. TikTok (Buffer posts) ep 1 and ep 2 0 views (avg watch 3.9 s / 4.3 s from a handful of plays). No team vote comments yet. Ep 3 Tina posts tonight. Grout (ep 1) is still the best episode, so ep 9 brings him back.
+29 Dec 2026 (Buffer, Instagram sent; TikTok channel no longer in Buffer, so no TikTok numbers): ep 1 Grout 182 views / 159 reach / 7.0 s avg watch; ep 2 Barry 158 / 147 / 5.3 s; ep 3 Tina 144 / 132 / 6.1 s (TikTok native: 10,866 views, 4.5 s, per LEARNINGS 28 Dec). 0 shares, comments and saves on all three; follows not reported. No team vote comments, so no winner. Hooks: eps 1-3 went out before the 28 Dec hook rules, so no hook style has results yet (ep 4 Carol, open loop, is the first, tonight). Ep 10 brings back the two leaders: Grant (best Instagram) and Tina (TikTok breakout).
 Now testing: **1. Length** (from ep 3, Tue 29 Dec). Ep 3 = short. Alternate after that (ep 4 standard, ep 5 short, ep 6 standard), then pick the winner.
 
 ## The story loop (every episode, all four steps; Jayden 17 Dec 2026, from the @addictive.storytelling reel)
@@ -151,7 +152,16 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-_(none waiting; ep 9 approved and built 27 Dec 2026)_
+**Ep 10, Tina the Termite vs Grant the Grout (Sun 10 Jan 2027, 6pm). Written 29 Dec 2026, sent to Jayden, waiting for his thumbs-up.**
+Premise: Tina has moved her dinner party into the bathroom wall, and she's thanking Grant for the leak that made the timber so soft.
+Set: the bathroom (Tina inside the wall cavity, Grant on the other side of the tiles). Reuses saved frames only, no new images:
+Tina `out/hb-05-tina/frame_a.png` (clips A and C), Grant `out/confessions-01-grout/conf_frame.png` (clip B). Request: hb-12-tina-grant.
+Hook (open loop + stakes, 51 chars): "Grant's been cracked for years. Now Tina's moved in."
+- Clip A, Tina (candle-lit dinner table in the wall cavity, glass raised): "Welcome back, darlings! I've moved dinner into the bathroom wall. The timber's so soft, it melts in your mouth." Looks right, sweetly: "Grant, babe, thank you for the leak."
+- Clip B, Grant (shower corner, heavy-lidded): "The leak? Tina, babe, I'm a little cracked. That's called character." Leans in: "And nobody eats my bathroom without asking."
+- Clip C, Tina (same table, hand on chest): "Character? Grant, your character is dripping on my dinner party!" Water starts trickling down the timber behind her, guests gasp. Tina looks up: "...Who just turned on the shower?!"
+- End card (endcard.py). Length about 28 s (3 clips). Est. cost US$2.30 (3 clips + transcripts, no images).
+- Caption: "The Real House Breaks of Sydney, ep 10: Tina the Termite 🍽️ / Tina's moved her dinner party into the bathroom wall, and she's thanking Grant for the leak. / Team Tina or Team Grant? 👇 / #housedrama #realhousebreaks #sydney #bronte #easternsuburbs #termites"
 
 Older scripts below were superseded by Jayden's 23 Dec rules (Pauline and the NYE party moved to after ep 8; NYE has passed by then), so they are not re-sent.
 
