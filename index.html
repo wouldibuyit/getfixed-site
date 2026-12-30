@@ -1176,9 +1176,12 @@ async function results(mode, deep) {
   const f = state.diag && state.diag.match && state.diag.match.id === state.jobId ? state.diag.match.first : null;
   return call('gf-api', { action: 'results', problem_id: state.jobId, suburb: sub === 'other' ? '' : sub, mode, deep: deep ? true : undefined, trade: f ? f.trade : undefined, why: f && f.why ? f.why : undefined });
 }
-async function narrate(r, m, intro) {
-  const j = r.job, sub = $('suburb').value;
-  state.job = j; state.last = r;
+async function narrate(rIn, m, intro) {
+  // rIn can be a promise: then the diagnosis shows straight away and the tradies load underneath
+  const sub = $('suburb').value, early = !!(rIn && typeof rIn.then === 'function');
+  let r = early ? null : rIn;
+  let j = r ? r.job : { id: m.id, problem: m.problem, first: m.first, then: m.then, trade: m.trade };
+  if (r) { state.job = j; state.last = r; }
   if (intro) await say(intro);
   const unsure = m && !state.fromList && m.confidence !== 'high' && (state.alts || []).some((a) => a.id !== j.id);
   const firstCall = j.first ? ` Call <b>${esc(an(lower(j.first.label)))}</b>${unsure ? ' to confirm it' : ''}.` : '';
@@ -1189,6 +1192,7 @@ async function narrate(r, m, intro) {
   else if (m) await say(`<b>${esc(j.problem)}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
   else if (!intro) await say(`Righto: <b>${esc(j.problem)}</b>.${firstCall}${thenCall}`);
   else if (j.first) await say(firstCall.trim() + thenCall);
+  if (early) { const stopT = typingSteps([[0, 'Checking local tradies…']]); try { r = await rIn; } finally { stopT(); } j = r.job; state.job = j; state.last = r; }
   if (m && m.urgent) await say('This one needs attention today.', 'warn');
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
   if (m && unsure && !state.fromList && m.ask && (m.ask.options || []).length >= 2) {
@@ -1410,7 +1414,7 @@ $('askForm').addEventListener('submit', async (e) => {
   if (state.photo) { const img = document.createElement('img'); img.className = 'b-pic'; img.alt = 'Your photo'; img.src = state.photo; add(img); }
   const sub = $('suburb').value;
   me([text || 'Here\'s a photo.', sub === 'other' ? '' : sub].filter(Boolean).join(' · '));
-  const stop = typingSteps([[2500, state.photo ? 'Looking at your photo…' : 'Working out what it is…'], [9000, 'Taking a closer look to be sure…'], [17000, 'Checking local tradies…']]);
+  const stop = typingSteps([[1500, state.photo ? 'Looking at your photo…' : 'Working out what it is…'], [8000, 'Taking a closer look to be sure…']]);
   try {
     state.photos = state.photo ? [state.photo] : []; state.lastText = text;
     state.diag = await call('gf-api', { action: 'diagnose', text, images: state.photos });
@@ -1420,8 +1424,9 @@ $('askForm').addEventListener('submit', async (e) => {
     state.jobId = state.diag.match.id;
     // the deep check (Gemini reading every Google review of the top 5) runs while the chat explains the problem and price
     state.deepP = results('value', true).catch(() => null);
-    const r = await results('value');
-    stop(); await narrate(r, state.diag.match);
+    const rP = results('value');
+    rP.catch(() => {});
+    stop(); await narrate(rP, state.diag.match);
   } catch (err) { stop(); await say(esc(err.message), 'warn'); chips([['Start again', () => go('home')]]); }
 });
 

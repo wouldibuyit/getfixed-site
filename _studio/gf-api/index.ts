@@ -381,10 +381,15 @@ Deno.serve(async (req) => {
       // hard daily cap across all users; past it we fall back to keyword matching
       const { data: okSpend } = okHit ? await sb.rpc("spend_ok", { p_service: "claude_diagnose" }) : { data: false };
       if (okHit && okSpend) {
-        // fast model first; only ask the stronger model when the first answer is unsure
+        // photos are hard: start the stronger model at the same time, so a second look costs no extra wait.
+        // words: the fast model is enough; when it's unsure, the one-tap question settles it.
+        const strongP = images.length ? aiDiagnose(text, images, cat.problems, MODEL).catch(() => null) : null;
         try { ai = await aiDiagnose(text, images, cat.problems, FAST); } catch { ai = null; }
         if (!ai || !ai.problem_id || ai.confidence === "low") {
-          try { const second = await aiDiagnose(text, images, cat.problems, MODEL); if (second.problem_id || !ai) ai = second; } catch { /* keep first */ }
+          let second: any = null;
+          if (strongP) second = await strongP;
+          else if (!ai || !ai.problem_id) { try { second = await aiDiagnose(text, images, cat.problems, MODEL); } catch { second = null; } }
+          if (second && (second.problem_id || !ai)) ai = second;
         }
       }
     }
