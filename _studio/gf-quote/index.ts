@@ -107,6 +107,26 @@ ${tel ? `<p style="margin:0;font-size:14px">That time doesn't suit? Call them on
     return json({ ok: !e, first, error: e ? "Saved, but we couldn't email them. Give them a call." : undefined });
   }
 
+  // after the job: the tradie tells us what it actually was (teaches the diagnosis)
+  if (b.action === "verdict_info" || b.action === "verdict") {
+    const t0 = tok(b.token);
+    const { data: q } = t0 ? await sb.from("quote_requests").select("id, problem_id, verdict_at").eq("reply_token", t0).single() : { data: null };
+    if (!q) return json({ error: "That link has expired." }, 404);
+    const { data: all } = await sb.from("problems").select("id, problem, trade_ids");
+    const me = (all ?? []).find((p) => p.id === q.problem_id);
+    if (b.action === "verdict_info") {
+      const mine = new Set(me?.trade_ids ?? []);
+      const near = (all ?? []).filter((p) => p.id !== q.problem_id && p.id !== "not-sure" && (p.trade_ids ?? []).some((t: string) => mine.has(t))).slice(0, 8).map((p) => ({ id: p.id, problem: p.problem }));
+      return json({ problem: me?.problem ?? "", done: !!q.verdict_at, near });
+    }
+    const same = b.same === true;
+    const actual = same ? q.problem_id : ((all ?? []).some((p) => p.id === b.actual_id) ? b.actual_id : null);
+    const note = String(b.note ?? "").trim().slice(0, 300) || null;
+    if (!same && !actual && !note) return json({ error: "Tap what it was, or type it." }, 400);
+    await sb.from("quote_requests").update({ verdict_same: same, actual_problem_id: actual, actual_note: note, verdict_at: new Date().toISOString() }).eq("id", q.id);
+    return json({ ok: true });
+  }
+
   // homeowner taps "Yes, book it"
   if (b.action === "confirm_info" || b.action === "confirm") {
     const c0 = tok(b.token);
@@ -122,7 +142,8 @@ ${tel ? `<p style="margin:0;font-size:14px">That time doesn't suit? Call them on
     const to = q.is_test ? [cfg?.[0]?.value || "hello@getfixed.com.au"] : [t?.email].filter(Boolean) as string[];
     if (to.length) await mail(to, `${q.is_test ? "[TEST] " : ""}Booked: ${first}, ${q.visit_slot}`, shell(`<p style="font-size:22px;font-weight:900;margin:0 0 6px">${esc(first)} said yes</p>
 <table style="border-collapse:collapse;font-size:16px">${row("Job", esc(job || "Their request"))}${row("When", esc(q.visit_slot))}${row("Call-out fee", esc(q.visit_fee || "Free"))}${q.suburb ? row("Suburb", esc(q.suburb)) : ""}</table>
-<p style="margin:16px 0 0">Call ${esc(first)} on <a href="tel:${q.phone}" style="color:#1F2FC9;font-weight:900">${prettyPhone(q.phone)}</a> for the address.</p>`), { reply_to: q.email });
+<p style="margin:16px 0 0">Call ${esc(first)} on <a href="tel:${q.phone}" style="color:#1F2FC9;font-weight:900">${prettyPhone(q.phone)}</a> for the address.</p>
+<p style="margin:16px 0 0;font-size:14px;color:#4A5190">After you've seen it: <a href="https://getfixed.com.au/r/?t=${q.reply_token}&a=verdict" style="color:#1F2FC9;font-weight:700">was it ${esc((job || "what we said").toLowerCase())}?</a> One tap helps us send you the right jobs.</p>`), { reply_to: q.email });
     return json({ ...out, booked: true });
   }
 
@@ -190,7 +211,7 @@ ${tel ? `<p style="margin:0;font-size:14px">That time doesn't suit? Call them on
 <tr><td style="padding:0 0 8px"><a href="https://getfixed.com.au/r/?t=${q.reply_token}&a=visit" style="display:block;background:#FFD23F;color:#0E1660;font-weight:900;font-size:17px;text-align:center;text-decoration:none;padding:14px;border-radius:12px">Book a time to see it</a></td></tr>
 <tr><td><a href="https://getfixed.com.au/r/?t=${q.reply_token}&a=decline" style="display:block;border:2px solid #C9C4B8;color:#4A5190;font-weight:800;font-size:16px;text-align:center;text-decoration:none;padding:12px;border-radius:12px">Can't take it</a></td></tr></table>
 <p style="margin:0 0 8px"><b>Quick replies rank higher.</b> We check in with ${esc(first)} in a few days to ask how it went.</p>
-<p style="margin:0;font-size:13px;color:#4A5190">They gave us permission to pass on their details for this job only. Free, no lead fees. <a href="https://getfixed.com.au/for-tradies/" style="color:#1F2FC9">See your Get Fixed score</a> · <a href="${FN}?stop=${q.id}" style="color:#4A5190">Stop getting requests</a></p>`);
+<p style="margin:0;font-size:13px;color:#4A5190">They gave us permission to pass on their details for this job only. Free, no lead fees. <a href="https://getfixed.com.au/r/?t=${q.reply_token}&a=verdict" style="color:#1F2FC9">After the job, tell us what it was</a> · <a href="https://getfixed.com.au/for-tradies/" style="color:#1F2FC9">See your Get Fixed score</a> · <a href="${FN}?stop=${q.id}" style="color:#4A5190">Stop getting requests</a></p>`);
 
   const notify = conf.lead_notify_email || "hello@getfixed.com.au";
   const toTradie = isTest ? [notify] : [t.email];

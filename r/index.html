@@ -110,6 +110,25 @@ async function homeowner(token) {
     doneView("You're booked in", `${esc(j.business)} is coming ${esc(j.slot)}. They'll call you for the address.`); };
 }
 
-if (q.get('t')) tradie(q.get('t'), q.get('a')); else if (q.get('c')) homeowner(q.get('c')); else failView('That link is missing something.');
+async function verdict(token) {
+  const j = await call({ action: 'verdict_info', token });
+  if (j.error) return failView(j.error);
+  if (j.done) return doneView('Thanks, already got it', 'That helps us send you the right jobs.');
+  const save = async (body, btn) => { if (btn) btn.disabled = true; const r = await call({ action: 'verdict', token, ...body }); if (r.error) { const er = document.getElementById('er'); er.textContent = r.error; er.classList.remove('hide'); if (btn) btn.disabled = false; return; } doneView('Thanks', 'That teaches Get Fixed to spot this job, so you get the right ones.'); };
+  app.innerHTML = `<div class="hd"><img src="${LOGO}" alt="Get Fixed"><div class="k">AFTER THE JOB</div><h1>Was it ${esc((j.problem || 'what we said').toLowerCase())}?</h1></div>
+    <div class="ft" style="margin-top:20px"><button class="btn g" id="yes">Yes, that's it</button><button class="btn o" id="no">No, it was something else</button><p class="err hide" id="er"></p></div>`;
+  document.getElementById('yes').onclick = (e) => save({ same: true }, e.currentTarget);
+  document.getElementById('no').onclick = () => {
+    let pick = null;
+    app.innerHTML = `<div class="hd"><img src="${LOGO}" alt="Get Fixed"><div class="k">AFTER THE JOB</div><h1>What was it?</h1></div>
+      <div class="bd"><div class="pills" id="nr">${(j.near || []).map((n) => `<button type="button" class="pill" data-id="${esc(n.id)}">${esc(n.problem)}</button>`).join('')}</div>
+      <label class="lbl" for="nt">Or in your words</label><textarea id="nt" rows="2" maxlength="300" placeholder="e.g. Tree roots in the pipe"></textarea></div>
+      <div class="ft"><button class="btn y" id="go">Send</button><p class="err hide" id="er"></p></div>`;
+    document.getElementById('nr').querySelectorAll('button').forEach((b) => b.onclick = () => { document.getElementById('nr').querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); pick = b.dataset.id; });
+    document.getElementById('go').onclick = (e) => save({ same: false, actual_id: pick, note: document.getElementById('nt').value }, e.currentTarget);
+  };
+}
+
+if (q.get('t') && q.get('a') === 'verdict') verdict(q.get('t')); else if (q.get('t')) tradie(q.get('t'), q.get('a')); else if (q.get('c')) homeowner(q.get('c')); else failView('That link is missing something.');
 })();
 </script></body></html>
