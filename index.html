@@ -1099,6 +1099,16 @@ function fixScore(pt) {
   const sc = Math.round((got / max) * 100);
   return { sc, priceKnown, word: sc >= 85 ? 'Excellent' : sc >= 72 ? 'Very good' : sc >= 60 ? 'Good' : 'Fair' };
 }
+// the top 3 always show in Fix Score order, so the numbers never look out of order (newcomer and sponsored stay after them)
+function orderByScore(r) {
+  if (!r || !Array.isArray(r.picks) || state.mode !== 'value') return r;
+  const shown = (p) => (p.parts && p.score ? fixScore(p.parts).sc : Number(p.score) || 0);
+  const top = r.picks.filter((p) => !p.newcomer && !p.sponsored), rest = r.picks.filter((p) => p.newcomer || p.sponsored);
+  top.sort((a, b) => shown(b) - shown(a) || (a.rank || 9) - (b.rank || 9));
+  top.forEach((p, i) => { p.rank = i + 1; });
+  r.picks = [...top, ...rest];
+  return r;
+}
 function scorePanel(p, pt, fs) {
   const word = (f) => f >= 0.85 ? 'Excellent' : f >= 0.72 ? 'Very good' : f >= 0.6 ? 'Good' : 'Fair';
   const r = (v, max, label) => { const n = Math.max(0, Math.min(max, Math.round(v))); return `<div class="sp-b"><span>${label}<b>${word(n / max)}</b></span><i><u style="width:${Math.max(4, Math.round((n / max) * 100))}%"></u></i></div>`; };
@@ -1180,7 +1190,7 @@ async function results(mode, deep) {
 async function narrate(rIn, m, intro) {
   // rIn can be a promise: then the diagnosis shows straight away and the tradies load underneath
   const sub = $('suburb').value, early = !!(rIn && typeof rIn.then === 'function');
-  let r = early ? null : rIn;
+  let r = early ? null : orderByScore(rIn);
   let j = r ? r.job : { id: m.id, problem: m.problem, first: m.first, then: m.then, trade: m.trade };
   if (r) { state.job = j; state.last = r; }
   if (intro) await say(intro);
@@ -1193,7 +1203,7 @@ async function narrate(rIn, m, intro) {
   else if (m) await say(`<b>${esc(j.problem)}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
   else if (!intro) await say(`Righto: <b>${esc(j.problem)}</b>.${firstCall}${thenCall}`);
   else if (j.first) await say(firstCall.trim() + thenCall);
-  if (early) { const stopT = typingSteps([[0, 'Checking local tradies…']]); try { r = await rIn; } finally { stopT(); } j = r.job; state.job = j; state.last = r; }
+  if (early) { const stopT = typingSteps([[0, 'Checking local tradies…']]); try { r = await rIn; } finally { stopT(); } orderByScore(r); j = r.job; state.job = j; state.last = r; }
   // one warning box at most: urgency and safety together
   const warn = [m && m.urgent ? '<b>Needs attention today.</b>' : '', j.safety ? `${m && m.urgent ? '' : '<b>Safety first:</b> '}${esc(j.safety)}.` : ''].filter(Boolean).join(' ');
   if (warn) await say(warn, 'warn');
@@ -1236,6 +1246,7 @@ async function narrate(rIn, m, intro) {
 }
 const PRICE_WORD = { 'great value': 'reviews say great value', fair: 'reviews say fairly priced', mixed: 'reviews are mixed on price', pricey: 'reviews say pricier than most' };
 function applyRerank(cardsEl, note, r, d, j, sub) {
+  orderByScore(d);
   const before = (r.picks || []).filter((p) => !p.newcomer && !p.sponsored).map((p) => p.id);
   const after = (d.picks || []).filter((p) => !p.newcomer && !p.sponsored);
   const moved = after.map((p) => p.id).join() !== before.join();
