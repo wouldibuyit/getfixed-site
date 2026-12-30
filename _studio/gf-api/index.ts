@@ -78,7 +78,7 @@ If the photo or words don't show a home problem, use "none". Don't guess beyond 
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": AKEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: 1000, messages: [{ role: "user", content }] }),
+    body: JSON.stringify({ model, max_tokens: 1800, messages: [{ role: "user", content }] }),
     signal: AbortSignal.timeout(20000),
   });
   if (!r.ok) throw new Error("ai " + r.status + " " + (await r.text()).slice(0, 200));
