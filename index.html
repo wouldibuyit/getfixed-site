@@ -1178,7 +1178,7 @@ async function narrate(r, m, intro) {
   const firstCall = j.first ? ` Call <b>${esc(an(lower(j.first.label)))}</b>${unsure ? ' to confirm it' : ''}.` : '';
   const thenCall = j.then ? ` Then, if needed, ${esc(an(lower(j.then.label)))}.` : '';
   const brief = (t) => { t = String(t || '').trim(); if (!t) return ''; const ss = t.match(/[^.!?]+[.!?]+/g) || [t]; let o = ss[0]; if (ss[1] && (o + ss[1]).length <= 170) o += ss[1]; return ' ' + esc(o.trim()); };
-  const what = m ? brief(m.what_it_is) : '';
+  const what = (m ? brief(m.what_it_is) : '') + (m && m.label_note ? `<br><br><b>From the label:</b> ${esc(m.label_note)}` : '');
   if (m && unsure) await say(`<b>Most likely: ${esc(lower(j.problem))}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
   else if (m) await say(`<b>${esc(j.problem)}.</b>${what}${firstCall ? '<br><br>' + firstCall.trim() + thenCall : ''}`);
   else if (!intro) await say(`Righto: <b>${esc(j.problem)}</b>.${firstCall}${thenCall}`);
@@ -1193,6 +1193,7 @@ async function narrate(r, m, intro) {
       else { me(o.label); switchJob({ id: o.id, problem: nameOf(o.id) }, true); }
     }]), m.ask.q);
   } else if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Or is it one of these?' : 'Not quite right? Tap one:');
+  if (m && unsure && !state.fromList && m.more_photo && (state.photos || []).length && state.photos.length < 3) chips([['Add another photo', () => addPhoto()]], m.more_photo);
   if (!r.in_area) {
     track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney for now, so I can't check tradies near you yet.${j.price ? ` In Sydney this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
@@ -1349,6 +1350,26 @@ async function sortBy(mode) {
   try { const r = await results(mode); stop(); state.last = r; await showPicks(r, mode === 'experience' ? 'Sorted by experience.' : "Sorted by who usually comes quickest. Most tradies haven't told me their wait times yet, so treat this as a guide."); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
 }
+// a second (or third) photo when the first one isn't enough: diagnose again with all of them
+function shrink(f) { return createImageBitmap(f).then((bmp) => { const k = Math.min(1, 800 / Math.max(bmp.width, bmp.height)); const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.75); }); }
+function addPhoto() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'environment');
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    let pic; try { pic = await shrink(f); } catch { await say("We couldn't read that photo. Try another one."); return; }
+    state.photos = [...(state.photos || []), pic].slice(0, 3); track('photo_more', { props: { n: state.photos.length } });
+    const img = document.createElement('img'); img.className = 'b-pic'; img.alt = 'Your extra photo'; img.src = pic; add(img);
+    const stop = typing();
+    try {
+      state.diag = await call('gf-api', { action: 'diagnose', text: state.lastText || '', images: state.photos });
+      if (!state.diag.match) { stop(); await say("Still not sure from these. Try describing it in a few words."); return; }
+      state.alts = state.diag.alternatives || []; state.jobId = state.diag.match.id; state.fromList = false;
+      state.deepP = results('value', true).catch(() => null);
+      const r = await results('value'); stop(); await narrate(r, state.diag.match);
+    } catch (err) { stop(); await say(esc(err.message), 'warn'); }
+  });
+  inp.click();
+}
 async function switchJob(a, quiet) {
   if (!quiet) me(`It's more like: ${a.problem}`); track('switch_job', { problem_id: a.id, props: { from: state.jobId || '' } });
   state.alts = [{ id: state.jobId, problem: state.job ? state.job.problem : '' }, ...(state.alts || [])].filter((x) => x.id && x.id !== a.id);
@@ -1385,7 +1406,8 @@ $('askForm').addEventListener('submit', async (e) => {
   me([text || 'Here\'s a photo.', sub === 'other' ? '' : sub].filter(Boolean).join(' · '));
   const stop = typing();
   try {
-    state.diag = await call('gf-api', { action: 'diagnose', text, image: state.photo });
+    state.photos = state.photo ? [state.photo] : []; state.lastText = text;
+    state.diag = await call('gf-api', { action: 'diagnose', text, images: state.photos });
     track('diagnosed', { problem_id: state.diag.match ? state.diag.match.id : null, props: { method: state.diag.method || '', confidence: state.diag.match ? state.diag.match.confidence : 'none', photo: !!state.photo } });
     if (!state.diag.match) { stop(); await say("Hmm, I couldn't work out what that is. Could you describe it in a few more words, or add a clearer photo?"); chips([['Start again', () => go('home')]]); return; }
     state.alts = state.diag.alternatives || [];

@@ -57,21 +57,22 @@ function keywordMatch(text: string, problems: any[]) {
   }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 4);
 }
 
-async function aiDiagnose(text: string, image: string | null, problems: any[], model: string) {
+async function aiDiagnose(text: string, images: string[], problems: any[], model: string) {
   const list = problems.filter((p) => p.id !== "not-sure").map((p) => `${p.id}: ${p.problem} [trades: ${(p.trade_ids ?? []).join(", ")}; usual first call: ${p.first_trade ?? p.trade_ids?.[0]}]`).join("\n");
   const content: any[] = [];
-  if (image) {
+  for (const image of images) {
     const m = image.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/);
     if (m) content.push({ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } });
   }
+  const image = images.length ? images[0] : null;
   content.push({ type: "text", text:
-`A person in Sydney needs help with something at home.${text ? `\nTheir words: "${text.slice(0, 500)}"` : ""}${image ? "\nThey sent the photo above." : ""}
+`A person in Sydney needs help with something at home.${text ? `\nTheir words: "${text.slice(0, 500)}"` : ""}${images.length > 1 ? `\nThey sent ${images.length} photos above of the same problem.` : image ? "\nThey sent the photo above." : ""}
 
 Pick the job from this list that best matches. Use only ids from the list.
 ${list}
 
 Reply with JSON only, no other text:
-{"problem_id": "<id or none>", "confidence": "high|medium|low", "what_it_is": "<one or two plain sentences, no jargon, what this most likely is and why>", "alternatives": ["<id>", "<id>"], "urgent": true|false, "call_first": "<one trade id from that job's trades: the best person to call first for an opinion, given what you see>", "first_why": "<one short plain sentence, under 20 words: why call them first for this>", "unsure_line": "<only if confidence is not high: one plain sentence, under 25 words, saying what decides between your pick and the alternatives, e.g. \"If it gets worse after rain it's likely the roof; if it's under a bathroom, more likely a pipe.\" Otherwise empty>", "alt_hints": {"<alternative id>": "<under 10 words: when it's more likely this one>"}, "ask": {"q": "<only if confidence is not high: ONE question a homeowner can answer just by looking or remembering, that best decides between your pick and the alternatives, under 12 words, e.g. \"Does it get worse after rain?\". Otherwise empty>", "options": [{"label": "<1 to 4 words, e.g. Yes>", "id": "<the job id this answer points to: your pick or one of your alternatives>"}]}}
+{"problem_id": "<id or none>", "confidence": "high|medium|low", "what_it_is": "<one or two plain sentences, no jargon, what this most likely is and why>", "alternatives": ["<id>", "<id>"], "urgent": true|false, "call_first": "<one trade id from that job's trades: the best person to call first for an opinion, given what you see>", "first_why": "<one short plain sentence, under 20 words: why call them first for this>", "unsure_line": "<only if confidence is not high: one plain sentence, under 25 words, saying what decides between your pick and the alternatives, e.g. \"If it gets worse after rain it's likely the roof; if it's under a bathroom, more likely a pipe.\" Otherwise empty>", "alt_hints": {"<alternative id>": "<under 10 words: when it's more likely this one>"}, "ask": {"q": "<only if confidence is not high: ONE question a homeowner can answer just by looking or remembering, that best decides between your pick and the alternatives, under 12 words, e.g. \"Does it get worse after rain?\". Otherwise empty>", "options": [{"label": "<1 to 4 words, e.g. Yes>", "id": "<the job id this answer points to: your pick or one of your alternatives>"}]}, "label_note": "<only if a brand plate, sticker, label or model number is readable in a photo: one plain sentence on what it tells us (brand, rough age, type) and what that means for this job, e.g. \"Rheem, made around 2011: at about 15 years old, replacing usually beats repairing.\" Never guess numbers you can't read. Otherwise empty>", "more_photo": "<only if a photo was sent, you are not highly confident, and a different photo would clearly settle it: under 10 words saying what to photograph, e.g. \"Step back so we can see the whole ceiling\". Otherwise empty>"}
 Be honest about confidence: use high only when the photo or words clearly show one job. If it could reasonably be more than one job, use medium or low and list the others as alternatives.
 If the photo or words don't show a home problem, use "none". Don't guess beyond what you can see or read.` });
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -95,6 +96,8 @@ If the photo or words don't show a home problem, use "none". Don't guess beyond 
     first_why: shortSentence(String(parsed.first_why ?? "")),
     unsure_line: parsed.confidence === "high" ? null : (String(parsed.unsure_line ?? "").trim().slice(0, 220) || null),
     alt_hints: Object.fromEntries(Object.entries(parsed.alt_hints ?? {}).filter(([k, v]) => ids.has(k) && typeof v === "string").map(([k, v]) => [k, String(v).trim().slice(0, 90)])),
+    label_note: String(parsed.label_note ?? "").trim().slice(0, 220) || null,
+    more_photo: parsed.confidence === "high" ? null : (String(parsed.more_photo ?? "").trim().slice(0, 80) || null),
     ask: (() => {
       const a = parsed.ask; if (parsed.confidence === "high" || !a || typeof a.q !== "string" || !a.q.trim() || !Array.isArray(a.options)) return null;
       const opts = a.options.filter((o: any) => o && typeof o.label === "string" && ids.has(o.id)).slice(0, 3).map((o: any) => ({ label: String(o.label).trim().slice(0, 30), id: o.id }));
@@ -365,7 +368,8 @@ Deno.serve(async (req) => {
 
   if (b.action === "diagnose") {
     const text = String(b.text ?? "").slice(0, 500);
-    const image = typeof b.image === "string" ? b.image : null;
+    const images = (Array.isArray(b.images) ? b.images : [b.image]).filter((x: unknown) => typeof x === "string" && x.startsWith("data:image/")).slice(0, 3) as string[];
+    const image = images[0] ?? null;
     if (!text.trim() && !image) return json({ error: "Tell us what's wrong or add a photo" }, 400);
     let ai: any = null;
     if (AKEY) {
@@ -378,9 +382,9 @@ Deno.serve(async (req) => {
       const { data: okSpend } = okHit ? await sb.rpc("spend_ok", { p_service: "claude_diagnose" }) : { data: false };
       if (okHit && okSpend) {
         // fast model first; only ask the stronger model when the first answer is unsure
-        try { ai = await aiDiagnose(text, image, cat.problems, FAST); } catch { ai = null; }
+        try { ai = await aiDiagnose(text, images, cat.problems, FAST); } catch { ai = null; }
         if (!ai || !ai.problem_id || ai.confidence === "low") {
-          try { const second = await aiDiagnose(text, image, cat.problems, MODEL); if (second.problem_id || !ai) ai = second; } catch { /* keep first */ }
+          try { const second = await aiDiagnose(text, images, cat.problems, MODEL); if (second.problem_id || !ai) ai = second; } catch { /* keep first */ }
         }
       }
     }
@@ -391,7 +395,7 @@ Deno.serve(async (req) => {
     return json({
       method: ai ? "ai" : "keywords",
       model: ai?.model ?? null,
-      match: best ? { id: best, problem: byId(best)?.problem, trade: byId(best)?.trade_label, ...advice(byId(best), cat.trades, ai?.problem_id === best ? ai?.call_first : null, ai?.problem_id === best ? ai?.first_why : null), confidence: ai?.confidence ?? (kw[0]?.s >= 4 ? "medium" : "low"), what_it_is: ai?.what_it_is ?? null, unsure_line: ai?.problem_id === best ? ai?.unsure_line ?? null : null, ask: ai?.problem_id === best ? ai?.ask ?? null : null, urgent: ai?.urgent ?? false } : null,
+      match: best ? { id: best, problem: byId(best)?.problem, trade: byId(best)?.trade_label, ...advice(byId(best), cat.trades, ai?.problem_id === best ? ai?.call_first : null, ai?.problem_id === best ? ai?.first_why : null), confidence: ai?.confidence ?? (kw[0]?.s >= 4 ? "medium" : "low"), what_it_is: ai?.what_it_is ?? null, unsure_line: ai?.problem_id === best ? ai?.unsure_line ?? null : null, ask: ai?.problem_id === best ? ai?.ask ?? null : null, label_note: ai?.label_note ?? null, more_photo: ai?.problem_id === best ? ai?.more_photo ?? null : null, urgent: ai?.urgent ?? false } : null,
       alternatives: alts.map((id) => ({ id, problem: byId(id)?.problem, trade: byId(id)?.trade_label, hint: ai?.alt_hints?.[id] ?? null })),
       needs_photo_help: !!image && !ai,
     });
