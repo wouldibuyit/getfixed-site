@@ -71,7 +71,7 @@ Pick the job from this list that best matches. Use only ids from the list.
 ${list}
 
 Reply with JSON only, no other text:
-{"problem_id": "<id or none>", "confidence": "high|medium|low", "what_it_is": "<one or two plain sentences, no jargon, what this most likely is and why>", "alternatives": ["<id>", "<id>"], "urgent": true|false, "call_first": "<one trade id from that job's trades: the best person to call first for an opinion, given what you see>", "first_why": "<one short plain sentence, under 20 words: why call them first for this>", "unsure_line": "<only if confidence is not high: one plain sentence, under 25 words, saying what decides between your pick and the alternatives, e.g. \"If it gets worse after rain it's likely the roof; if it's under a bathroom, more likely a pipe.\" Otherwise empty>", "alt_hints": {"<alternative id>": "<under 10 words: when it's more likely this one>"}}
+{"problem_id": "<id or none>", "confidence": "high|medium|low", "what_it_is": "<one or two plain sentences, no jargon, what this most likely is and why>", "alternatives": ["<id>", "<id>"], "urgent": true|false, "call_first": "<one trade id from that job's trades: the best person to call first for an opinion, given what you see>", "first_why": "<one short plain sentence, under 20 words: why call them first for this>", "unsure_line": "<only if confidence is not high: one plain sentence, under 25 words, saying what decides between your pick and the alternatives, e.g. \"If it gets worse after rain it's likely the roof; if it's under a bathroom, more likely a pipe.\" Otherwise empty>", "alt_hints": {"<alternative id>": "<under 10 words: when it's more likely this one>"}, "ask": {"q": "<only if confidence is not high: ONE question a homeowner can answer just by looking or remembering, that best decides between your pick and the alternatives, under 12 words, e.g. \"Does it get worse after rain?\". Otherwise empty>", "options": [{"label": "<1 to 4 words, e.g. Yes>", "id": "<the job id this answer points to: your pick or one of your alternatives>"}]}}
 Be honest about confidence: use high only when the photo or words clearly show one job. If it could reasonably be more than one job, use medium or low and list the others as alternatives.
 If the photo or words don't show a home problem, use "none". Don't guess beyond what you can see or read.` });
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -95,6 +95,11 @@ If the photo or words don't show a home problem, use "none". Don't guess beyond 
     first_why: shortSentence(String(parsed.first_why ?? "")),
     unsure_line: parsed.confidence === "high" ? null : (String(parsed.unsure_line ?? "").trim().slice(0, 220) || null),
     alt_hints: Object.fromEntries(Object.entries(parsed.alt_hints ?? {}).filter(([k, v]) => ids.has(k) && typeof v === "string").map(([k, v]) => [k, String(v).trim().slice(0, 90)])),
+    ask: (() => {
+      const a = parsed.ask; if (parsed.confidence === "high" || !a || typeof a.q !== "string" || !a.q.trim() || !Array.isArray(a.options)) return null;
+      const opts = a.options.filter((o: any) => o && typeof o.label === "string" && ids.has(o.id)).slice(0, 3).map((o: any) => ({ label: String(o.label).trim().slice(0, 30), id: o.id }));
+      return opts.length >= 2 ? { q: a.q.trim().slice(0, 90), options: opts } : null;
+    })(),
     model,
   };
 }
@@ -364,7 +369,11 @@ Deno.serve(async (req) => {
     if (!text.trim() && !image) return json({ error: "Tell us what's wrong or add a photo" }, 400);
     let ai: any = null;
     if (AKEY) {
-      const { data: okHit } = await sb.rpc("api_hit", { p_key: "ai:" + ip, p_max: 25 });
+      // our own accuracy tests (with the loader token) skip the per-person limit, not the daily spend cap
+      const evalTok = req.headers.get("x-loader-token");
+      const { data: lt } = evalTok ? await sb.from("server_config").select("value").eq("key", "loader_token").maybeSingle() : { data: null };
+      const isEval = !!evalTok && evalTok === lt?.value;
+      const { data: okHit } = isEval ? { data: true } : await sb.rpc("api_hit", { p_key: "ai:" + ip, p_max: 25 });
       // hard daily cap across all users; past it we fall back to keyword matching
       const { data: okSpend } = okHit ? await sb.rpc("spend_ok", { p_service: "claude_diagnose" }) : { data: false };
       if (okHit && okSpend) {
@@ -382,7 +391,7 @@ Deno.serve(async (req) => {
     return json({
       method: ai ? "ai" : "keywords",
       model: ai?.model ?? null,
-      match: best ? { id: best, problem: byId(best)?.problem, trade: byId(best)?.trade_label, ...advice(byId(best), cat.trades, ai?.problem_id === best ? ai?.call_first : null, ai?.problem_id === best ? ai?.first_why : null), confidence: ai?.confidence ?? (kw[0]?.s >= 4 ? "medium" : "low"), what_it_is: ai?.what_it_is ?? null, unsure_line: ai?.problem_id === best ? ai?.unsure_line ?? null : null, urgent: ai?.urgent ?? false } : null,
+      match: best ? { id: best, problem: byId(best)?.problem, trade: byId(best)?.trade_label, ...advice(byId(best), cat.trades, ai?.problem_id === best ? ai?.call_first : null, ai?.problem_id === best ? ai?.first_why : null), confidence: ai?.confidence ?? (kw[0]?.s >= 4 ? "medium" : "low"), what_it_is: ai?.what_it_is ?? null, unsure_line: ai?.problem_id === best ? ai?.unsure_line ?? null : null, ask: ai?.problem_id === best ? ai?.ask ?? null : null, urgent: ai?.urgent ?? false } : null,
       alternatives: alts.map((id) => ({ id, problem: byId(id)?.problem, trade: byId(id)?.trade_label, hint: ai?.alt_hints?.[id] ?? null })),
       needs_photo_help: !!image && !ai,
     });

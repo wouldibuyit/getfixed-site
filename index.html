@@ -1185,7 +1185,14 @@ async function narrate(r, m, intro) {
   else if (j.first) await say(firstCall.trim() + thenCall);
   if (m && m.urgent) await say('This one needs attention today.', 'warn');
   if (j.safety) await say(`Safety first: ${esc(j.safety)}.`, 'warn');
-  if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Or is it one of these?' : 'Not quite right? Tap one:');
+  if (m && unsure && !state.fromList && m.ask && (m.ask.options || []).length >= 2) {
+    const nameOf = (id) => (id === j.id ? j.problem : ((state.alts || []).find((a) => a.id === id) || {}).problem) || '';
+    chips(m.ask.options.map((o) => [o.label, () => {
+      track('ask_answer', { problem_id: o.id, props: { from: j.id, same: o.id === j.id } });
+      if (o.id === j.id || !nameOf(o.id)) { me(o.label); say(`Thanks, that points to <b>${esc(lower(j.problem))}</b>. Your top 3 below are the right people.`); }
+      else { me(o.label); switchJob({ id: o.id, problem: nameOf(o.id) }, true); }
+    }]), m.ask.q);
+  } else if (m && !state.fromList && (state.alts || []).length) chips(state.alts.filter((a) => a.id !== j.id).slice(0, 3).map((a) => [a.problem, () => switchJob(a)]), unsure ? 'Or is it one of these?' : 'Not quite right? Tap one:');
   if (!r.in_area) {
     track('out_of_area', { suburb: $('suburb').value });
     await say(`I only cover Sydney for now, so I can't check tradies near you yet.${j.price ? ` In Sydney this usually costs <b>${money(j.price.low)}–${money(j.price.high)}</b>.` : ''}`);
@@ -1342,8 +1349,8 @@ async function sortBy(mode) {
   try { const r = await results(mode); stop(); state.last = r; await showPicks(r, mode === 'experience' ? 'Sorted by experience.' : "Sorted by who usually comes quickest. Most tradies haven't told me their wait times yet, so treat this as a guide."); }
   catch (err) { stop(); await say(esc(err.message), 'warn'); }
 }
-async function switchJob(a) {
-  me(`It's more like: ${a.problem}`); track('switch_job', { problem_id: a.id, props: { from: state.jobId || '' } });
+async function switchJob(a, quiet) {
+  if (!quiet) me(`It's more like: ${a.problem}`); track('switch_job', { problem_id: a.id, props: { from: state.jobId || '' } });
   state.alts = [{ id: state.jobId, problem: state.job ? state.job.problem : '' }, ...(state.alts || [])].filter((x) => x.id && x.id !== a.id);
   state.jobId = a.id; state.mode = 'value'; state.fromList = true;
   const stop = typing();
