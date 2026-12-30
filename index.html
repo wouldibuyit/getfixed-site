@@ -474,6 +474,7 @@ textarea.in{padding:14px 16px;min-height:76px;resize:vertical;line-height:1.4}
 .ct .call{margin-top:auto;display:block;text-align:center;background:#1c6b33;color:#fff;font-weight:900;padding:14px;text-decoration:none;font-size:17px}
 .chips{align-self:flex-start;display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;max-width:100%}
 .chips button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:15px}
+.chips .lbl2.q{font-size:17px;color:var(--navy);font-weight:900}
 .chips .lbl2{flex-basis:100%;font-size:14px;color:#6b6f80;font-weight:700;margin:2px 0 0}
 .fine{align-self:center;text-align:center;font-size:13px;color:#8a8d99;margin:8px 20px 4px;line-height:1.5}
 .b-typing span{margin-left:10px;font-size:15px;color:var(--muted)}
@@ -1063,10 +1064,12 @@ function bringIntoView(el) {
 function add(el) { chatEl().appendChild(el); requestAnimationFrame(() => bringIntoView(el)); return el; }
 function node(cls, html, tag = 'div') { const d = document.createElement(tag); d.className = cls; if (html != null) d.innerHTML = html; return d; }
 const me = (text) => { const el = add(node('b-me', esc(text))); state.anchor = el; state.pillTo = null; follow = true; $('newMsg').classList.add('hide'); return el; };
+// typing dots that explain the wait: label changes as time passes
+function typingSteps(steps) { const t = add(node('b-typing', '<i></i><i></i><i></i><span></span>')); const sp = t.querySelector('span'); const ids = steps.map(([ms, txt]) => setTimeout(() => { sp.textContent = txt; }, ms)); return () => { ids.forEach(clearTimeout); t.remove(); }; }
 function typing(label) { const t = add(node('b-typing', '<i></i><i></i><i></i>' + (label ? `<span>${label}</span>` : ''))); return () => t.remove(); }
 async function say(html, cls = '') { const stop = typing(); await sleep(Math.min(750, 250 + html.replace(/<[^>]+>/g, '').length * 4)); stop(); return add(node('b-them' + (cls ? ' ' + cls : ''), html)); }
 async function show2(el) { const stop = typing(); await sleep(250); stop(); return add(el); }
-function chips(list, label) { const c = node('chips', label ? `<span class="lbl2">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
+function chips(list, label) { const c = node('chips', label ? `<span class="lbl2${/\?$/.test(label) ? ' q' : ''}">${esc(label)}</span>` : ''); list.forEach(([text, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => { c.remove(); fn(text); }); c.appendChild(b); }); return add(c); }
 const noLic = (j) => /^none/i.test((j && j.licence) || '');
 const tradePlural = (j) => { if (!j.first) return 'tradies'; let w = j.first.label.split(/ or /)[0].trim(); if (!/(er|or|ist|ian|man)$/i.test(w)) w = w.split(/ and /)[0].trim(); const t = /^[A-Z]{2}/.test(w) ? w : lower(w); return /s$/.test(t) ? t : t.replace(/y$/, 'ie') + 's'; };
 function yearsOf(p) { const y = (p.why || []).map((x) => x.match(/Licensed for (\d+) years/)).find(Boolean); return y ? Number(y[1]) : null; }
@@ -1407,7 +1410,7 @@ $('askForm').addEventListener('submit', async (e) => {
   if (state.photo) { const img = document.createElement('img'); img.className = 'b-pic'; img.alt = 'Your photo'; img.src = state.photo; add(img); }
   const sub = $('suburb').value;
   me([text || 'Here\'s a photo.', sub === 'other' ? '' : sub].filter(Boolean).join(' · '));
-  const stop = typing();
+  const stop = typingSteps([[2500, state.photo ? 'Looking at your photo…' : 'Working out what it is…'], [9000, 'Taking a closer look to be sure…'], [17000, 'Checking local tradies…']]);
   try {
     state.photos = state.photo ? [state.photo] : []; state.lastText = text;
     state.diag = await call('gf-api', { action: 'diagnose', text, images: state.photos });
