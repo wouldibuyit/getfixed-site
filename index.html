@@ -1044,7 +1044,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, matchMedia('(prefers-redu
 const chatEl = () => $('chat');
 let follow = true, unseen = 0;
 const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 140;
-window.addEventListener('scroll', () => { if (state.pillTo && state.pillTo.isConnected && state.pillTo.getBoundingClientRect().top < window.innerHeight - 120) { state.pillTo = null; $('newMsg').classList.add('hide'); } if (atBottom()) { unseen = 0; $('newMsg').classList.add('hide'); } }, { passive: true });
+window.addEventListener('scroll', () => { if (state.pillTo && (!state.pillTo.isConnected || state.pillTo.getBoundingClientRect().top < window.innerHeight - 120)) { state.pillTo = null; $('newMsg').classList.add('hide'); } if (atBottom()) { unseen = 0; $('newMsg').classList.add('hide'); } }, { passive: true });
 const headH = () => { const h = document.querySelector('.top'); return h ? h.getBoundingClientRect().bottom + 12 : 72; };
 function pill(el) {
   state.pillTo = el; unseen++;
