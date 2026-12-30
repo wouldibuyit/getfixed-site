@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Get Fixed · Reply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1F2FC9;--navy:#0E1660;--yel:#FFD23F;--muted:#5A6090;--bg:#F3F1EA;--green:#2F6B3A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Archivo,system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.hd{background:var(--blue);padding:18px 20px 22px;color:#fff}.hd img{width:120px;height:23px;display:block;margin-bottom:14px}
+.k{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--yel)}h1{margin:4px 0;font-size:30px;line-height:1.1;font-weight:900}.hd .s{color:#DDE2FF;font-size:16px}
+.bd{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.4}.card small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row span:first-child{color:var(--muted);font-size:15px}.row b{font-size:18px;font-weight:900;white-space:nowrap}
+.ft{margin-top:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:60px;border:0;border-radius:16px;font:inherit;font-size:19px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
+.g{background:var(--green);color:#fff}.y{background:var(--yel);color:var(--navy)}.o{background:transparent;border:2px solid #C9C4B8;color:var(--muted);font-size:17px;min-height:52px}
+.btn:disabled{opacity:.6}.fine{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.lbl{font-size:15px;font-weight:800;margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch{min-height:62px;border-radius:14px;padding:8px 12px;font:inherit;text-align:left;cursor:pointer;border:2px solid #C9C4B8;background:#fff;color:var(--navy)}.ch b{display:block;font-size:16px}.ch span{font-size:14px}
+.ch.on,.pill.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{min-height:46px;padding:0 20px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;border:2px solid #C9C4B8;background:#fff;color:var(--navy)}
+textarea{width:100%;border:2px solid #D9D4C7;border-radius:16px;padding:12px 14px;background:#fff;font:inherit;font-size:16px;color:var(--navy);resize:none}
+.back{width:44px;height:44px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.done{padding:40px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}.tick{width:76px;height:76px;border-radius:50%;background:#3DDC84;display:grid;place-items:center}
+.err{color:#B3261E;font-weight:700;text-align:center;margin:0}.hide{display:none!important}
+</style></head><body><main class="wrap" id="app"><p class="fine" style="padding:40px">Loading…</p></main>
+<script>
+(() => {
+const FN = 'https://ingvyewtalnxpykkjwqm.supabase.co/functions/v1/gf-quote';
+const LOGO = '/img/logo-email.png';
+const app = document.getElementById('app');
+const q = new URLSearchParams(location.search);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const call = (body) => fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json()).catch(() => ({ error: 'No connection. Try again.' }));
+const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+const ICON = { phone: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>', cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>', tick: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E1660" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' };
+const doneView = (title, text) => { app.innerHTML = `<div class="done"><div class="tick">${ICON.tick}</div><h1 style="font-size:28px">${title}</h1><p style="margin:0;font-size:17px;line-height:1.45;color:var(--muted)">${text}</p><img src="${LOGO}" alt="Get Fixed" style="width:120px;height:23px;margin-top:20px;background:var(--blue);border-radius:4px"></div>`; };
+const failView = (msg) => { app.innerHTML = `<div class="done"><h1 style="font-size:26px">${esc(msg || 'That link has expired.')}</h1><p style="margin:0;color:var(--muted)">Reply to the email and we'll sort it out.</p></div>`; };
+
+// time slots in Sydney time
+function slots() {
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Australia/Sydney' }));
+  const day = (d) => d.toLocaleDateString('en-AU', { weekday: 'long' });
+  const add = (n) => { const d = new Date(now); d.setDate(d.getDate() + n); return d; };
+  const out = [];
+  if (now.getHours() < 12) out.push(['Today', '1 – 3pm']);
+  if (now.getHours() < 15) out.push(['Today', '3 – 5pm']);
+  out.push(['Tomorrow', '7 – 9am'], ['Tomorrow', '12 – 2pm'], [day(add(2)), 'Any time']);
+  if (out.length < 6) out.push([day(add(3)), 'Any time']);
+  return out.slice(0, 6);
+}
+
+async function tradie(token, pre) {
+  const j = await call({ action: 'reply_info', token });
+  if (j.error) return failView(j.error);
+  const header = `<div class="hd"><img src="${LOGO}" alt="Get Fixed"><div class="k">NEW JOB${j.suburb ? ' · ' + esc(j.suburb.toUpperCase()) : ''}</div><h1>${esc(j.job || 'Quote request')}</h1><div class="s">${esc(j.when)}</div></div>`;
+  const info = `<div class="bd">${j.note ? `<div class="card">“${esc(j.note)}”<small>${esc(j.first)} · ${ago(j.posted)}</small></div>` : `<div class="card">${esc(j.first)} wants a quote<small>${ago(j.posted)}</small></div>`}
+    ${j.had_photo ? '<div class="card" style="font-size:15px;color:var(--muted)">Their photo is attached to the email we sent you.</div>' : ''}
+    ${j.price ? `<div class="card row"><span>Fair price${j.suburb ? ' in ' + esc(j.suburb) : ''}</span><b>${esc(j.price)}</b></div>` : ''}</div>`;
+  if (j.booked) return doneView(`${esc(j.first)} booked you in`, `${esc(j.slot)}. Call them on <a href="tel:${esc(j.phone)}">${esc(j.phone)}</a> for the address.`);
+  const choose = () => {
+    app.innerHTML = header + info + `<div class="ft">
+      ${j.reply ? `<p class="fine" style="font-size:14px;font-weight:700;color:var(--navy)">You replied: ${j.reply === 'call' ? "I'll call them" : j.reply === 'visit' ? 'Book a time, ' + esc(j.slot) : "Can't take it"}. You can change it.</p>` : ''}
+      <button class="btn g" id="bc">${ICON.phone} I'll call them</button>
+      <button class="btn y" id="bv">${ICON.cal} Book a time to see it</button>
+      <button class="btn o" id="bd">Can't take it</button>
+      <p class="err hide" id="er"></p>
+      <p class="fine">No login. ${esc(j.first)} sees your answer straight away.</p></div>`;
+    const er = document.getElementById('er');
+    const send = async (kind, extra, btn) => { btn.disabled = true; const r = await call({ action: 'reply', token, kind, ...extra }); if (r.error && !r.ok) { er.textContent = r.error; er.classList.remove('hide'); btn.disabled = false; return; }
+      if (kind === 'call') doneView(`We've told ${esc(j.first)}`, `They know you'll call. Their number is in the email we sent you.${j.phone ? `<br><br><a class="btn g" style="margin-top:8px" href="tel:${esc(j.phone)}">${ICON.phone} Call ${esc(j.first)} now</a>` : ''}`);
+      else if (kind === 'decline') doneView('No worries', `We'll let ${esc(j.first)} know. Thanks for replying, it helps your ranking.`); };
+    document.getElementById('bc').onclick = (e) => send('call', {}, e.currentTarget);
+    document.getElementById('bd').onclick = (e) => send('decline', {}, e.currentTarget);
+    document.getElementById('bv').onclick = visit;
+    return send;
+  };
+  const visit = () => {
+    const sl = slots(); let si = 0, fi = 0; const fees = ['Free', '$80', '$120', '$150'];
+    app.innerHTML = `<div style="padding:18px 20px 6px;display:flex;align-items:center;gap:12px"><button class="back" id="bk" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span style="font-size:15px;color:var(--muted)">${esc(j.job)}${j.suburb ? ' · ' + esc(j.suburb) : ''}</span></div>
+      <div class="bd" style="gap:16px"><h1 style="font-size:30px">When can you come and take a look?</h1>
+      <p class="lbl">Pick a time</p><div class="grid" id="sl">${sl.map(([d, t], i) => `<button type="button" class="ch${i ? '' : ' on'}" data-i="${i}"><b>${esc(d)}</b><span>${esc(t)}</span></button>`).join('')}</div>
+      <p class="lbl">Call-out fee to quote</p><div class="pills" id="fe">${fees.map((f, i) => `<button type="button" class="pill${i ? '' : ' on'}" data-i="${i}">${f}</button>`).join('')}</div>
+      <label class="lbl" for="nt">Quick note <span style="font-weight:500;color:var(--muted)">(optional)</span></label><textarea id="nt" rows="2" maxlength="300" placeholder="e.g. I'll bring the camera to check the pipe."></textarea>
+      ${j.price ? `<div class="card row"><span style="font-size:14px">${esc(j.first)} sees the fair price, so they know what to expect.</span><b style="font-size:16px">${esc(j.price)}</b></div>` : ''}</div>
+      <div class="ft"><button class="btn y" id="go"></button><p class="err hide" id="er"></p><p class="fine">They tap yes and it's booked. You quote properly once you've seen it.</p></div>`;
+    const go = document.getElementById('go'), er = document.getElementById('er');
+    const label = () => { go.textContent = `Send ${sl[si][0]} ${sl[si][1]} to ${j.first}`; };
+    const pick = (id, cb) => document.getElementById(id).querySelectorAll('button').forEach((b) => b.onclick = () => { document.getElementById(id).querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); cb(+b.dataset.i); label(); });
+    pick('sl', (i) => si = i); pick('fe', (i) => fi = i); label();
+    document.getElementById('bk').onclick = choose;
+    go.onclick = async () => { go.disabled = true; const slot = `${sl[si][0]} ${sl[si][1]}`; const r = await call({ action: 'reply', token, kind: 'visit', slot, fee: fees[fi], note: document.getElementById('nt').value });
+      if (r.error && !r.ok) { er.textContent = r.error; er.classList.remove('hide'); go.disabled = false; return; }
+      doneView(`Sent to ${esc(j.first)}`, `We've offered ${esc(slot)}. You'll get an email the moment they say yes.`); };
+  };
+  const send = choose();
+  if (pre === 'visit') visit();
+  else if (pre === 'call' && !j.reply) document.getElementById('bc').click();
+}
+
+async function homeowner(token) {
+  const j = await call({ action: 'confirm_info', token });
+  if (j.error) return failView(j.error);
+  if (j.booked) return doneView("You're booked in", `${esc(j.business)} is coming ${esc(j.slot)}. They'll call you for the address.`);
+  app.innerHTML = `<div class="hd"><img src="${LOGO}" alt="Get Fixed"><div class="k">${esc((j.job || 'Your job').toUpperCase())}</div><h1>${esc(j.business)} can come and take a look</h1></div>
+    <div class="bd"><div class="card row"><span>When</span><b>${esc(j.slot)}</b></div><div class="card row"><span>Call-out fee</span><b>${esc(j.fee)}</b></div></div>
+    <div class="ft"><button class="btn y" id="ok">Yes, book it</button>${j.phone ? `<a class="btn o" href="tel:${esc(String(j.phone).replace(/\s/g, ''))}">Call to change the time</a>` : ''}<p class="err hide" id="er"></p></div>`;
+  document.getElementById('ok').onclick = async (e) => { e.currentTarget.disabled = true; const r = await call({ action: 'confirm', token });
+    if (r.error) { const er = document.getElementById('er'); er.textContent = r.error; er.classList.remove('hide'); e.currentTarget.disabled = false; return; }
+    doneView("You're booked in", `${esc(j.business)} is coming ${esc(j.slot)}. They'll call you for the address.`); };
+}
+
+if (q.get('t')) tradie(q.get('t'), q.get('a')); else if (q.get('c')) homeowner(q.get('c')); else failView('That link is missing something.');
+})();
+</script></body></html>
