@@ -726,13 +726,16 @@ Deno.serve(async (req) => {
     const { data: q } = await sb.from("quote_requests").select("id, email, name, problem_id, suburb, tradie_id, is_test, rated_at, outcome").eq("rate_token", tok).maybeSingle();
     if (!q) return json({ error: "That link has expired." }, 404);
     const p = cat.problems.find((x) => x.id === q.problem_id);
-    const { data: t } = await sb.from("tradies").select("business_name").eq("id", q.tradie_id).maybeSingle();
+    const { data: t } = await sb.from("tradies").select("business_name, google_place_id").eq("id", q.tradie_id).maybeSingle();
     const pr = q.problem_id ? cat.prices[q.problem_id] : null;
-    const { data: existing } = await sb.from("ratings").select("id, quality, on_time, paid, went_ahead, hire_again").eq("quote_request_id", q.id).maybeSingle();
+    const { data: existing } = await sb.from("ratings").select("id, quality, on_time, paid, went_ahead, hire_again, tags").eq("quote_request_id", q.id).maybeSingle();
+    const TAGS = ["On time", "Tidy", "Fair price", "Friendly", "Explained it well", "Fixed it first time"];
     if (b.action === "qrate_info") {
       return json({ tradie: t?.business_name ?? "the tradie", problem: p?.problem ?? "your job",
         price: pr ? { low: pr.price_low, typical: pr.price_typical, high: pr.price_high } : null, outcome: q.outcome,
-        done: !!(existing && existing.hire_again !== null) || q.outcome === "not_used", stars: existing?.quality ?? null });
+        done: !!(existing && existing.hire_again !== null) || q.outcome === "not_used", stars: existing?.quality ?? null,
+        tags: existing?.tags ?? [], paid: existing?.paid ?? null, suburb: q.suburb ?? "",
+        review_url: t?.google_place_id ? `https://search.google.com/local/writereview?placeid=${encodeURIComponent(t.google_place_id)}` : null });
     }
     if (b.not_used === true) {
       await sb.from("quote_requests").update({ outcome: "not_used", rated_at: new Date().toISOString() }).eq("id", q.id);
@@ -746,6 +749,7 @@ Deno.serve(async (req) => {
     if (b.paid === 0 || b.paid === "none") { patch.went_ahead = false; patch.paid = null; }
     else if (Number.isFinite(Number(b.paid)) && Number(b.paid) > 0 && Number(b.paid) < 200000) { patch.went_ahead = true; patch.paid = Math.round(Number(b.paid)); }
     if (typeof b.again === "boolean") patch.hire_again = b.again;
+    if (Array.isArray(b.tags)) { patch.tags = b.tags.filter((x: unknown) => TAGS.includes(String(x))).slice(0, 6); if ((patch.tags as string[]).includes("On time") && !patch.on_time) patch.on_time = 5; }
     if (!Object.keys(patch).length) return json({ error: "Pick an answer." }, 400);
     if (!existing && !patch.quality) return json({ error: "Tap a star rating first." }, 400);
     if (patch.paid && pr && pr.price_high) patch.price = Number(patch.paid) <= pr.price_high ? 5 : Number(patch.paid) <= pr.price_high * 1.3 ? 3 : 1;
