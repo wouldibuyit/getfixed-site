@@ -81,10 +81,13 @@ If the photo or words don't show a home problem, use "none". Don't guess beyond 
     body: JSON.stringify({ model, max_tokens: 1000, messages: [{ role: "user", content }] }),
     signal: AbortSignal.timeout(20000),
   });
-  if (!r.ok) throw new Error("ai " + r.status);
+  if (!r.ok) throw new Error("ai " + r.status + " " + (await r.text()).slice(0, 200));
   const j = await r.json();
   const out = (j.content ?? []).map((c: any) => c.text ?? "").join("");
-  const parsed = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
+  const raw = out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1);
+  let parsed: any;
+  try { parsed = JSON.parse(raw); }
+  catch { try { parsed = JSON.parse(raw.replace(/,\s*([}\]])/g, "$1")); } catch { throw new Error("bad json (" + j.stop_reason + "): " + out.slice(0, 160)); } }
   const ids = new Set(problems.map((p) => p.id));
   return {
     problem_id: ids.has(parsed.problem_id) ? parsed.problem_id : null,
@@ -384,7 +387,7 @@ Deno.serve(async (req) => {
         // photos are hard: start the stronger model at the same time, so a second look costs no extra wait.
         // words: the fast model is enough; when it's unsure, the one-tap question settles it.
         const strongP = images.length ? aiDiagnose(text, images, cat.problems, MODEL).catch(() => null) : null;
-        try { ai = await aiDiagnose(text, images, cat.problems, FAST); } catch { ai = null; }
+        try { ai = await aiDiagnose(text, images, cat.problems, FAST); } catch (e) { console.error("fast diagnose failed:", String(e).slice(0, 300)); ai = null; }
         if (!ai || !ai.problem_id || ai.confidence === "low") {
           let second: any = null;
           if (strongP) second = await strongP;
