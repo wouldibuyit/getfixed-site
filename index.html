@@ -921,17 +921,20 @@ async function renderRq() {
       <p class="rq2-w">${WORD[ans.stars] || 'Tap a star'}</p>
       <p class="rq2-l">What stood out? Tap any</p><div class="rq2-tags">${TAGS.map((t) => `<button type="button" class="${ans.tags.has(t) ? 'on' : ''}" data-t="${esc(t)}" aria-pressed="${ans.tags.has(t)}">${esc(t)}</button>`).join('')}</div>
       <p class="rq2-l">Roughly what did you pay?</p><div class="rq2-paid">${PAID.map(([v, l], i) => `<button type="button" class="${ans.paid === v ? 'on' : ''}" data-i="${i}">${esc(l)}</button>`).join('')}</div>
+      <p class="rq2-l">Was it ${esc(lower(info.problem))}, like we said?</p><div class="rq2-paid two"><button type="button" class="${ans.right === true ? 'on' : ''}" data-r="1">Yes</button><button type="button" class="${ans.right === false ? 'on' : ''}" data-r="0">Something else</button></div>
       <p class="rq2-l">Would you use them again?</p><div class="rq2-paid two"><button type="button" class="${ans.again === true ? 'on' : ''}" data-a="1">Yes</button><button type="button" class="${ans.again === false ? 'on' : ''}" data-a="0">No</button></div>
       <p class="err hide" id="rqErr"></p><button class="btn y full" id="rqGo" type="button"${ans.stars ? '' : ' disabled'}>Done</button></div>`;
     box.querySelectorAll('.rq2-stars button').forEach((b) => b.onclick = () => { ans.stars = +b.dataset.n; draw(); send({ stars: ans.stars }).catch(() => {}); track('rq_stars', { props: { stars: ans.stars } }); });
     box.querySelectorAll('.rq2-tags button').forEach((b) => b.onclick = () => { const t = b.dataset.t; ans.tags.has(t) ? ans.tags.delete(t) : ans.tags.add(t); draw(); });
     box.querySelectorAll('.rq2-paid [data-i]').forEach((b) => b.onclick = () => { ans.paid = PAID[+b.dataset.i][0]; ans.paidLabel = PAID[+b.dataset.i][1]; draw(); });
     box.querySelectorAll('.rq2-paid [data-a]').forEach((b) => b.onclick = () => { ans.again = b.dataset.a === '1'; draw(); });
+    box.querySelectorAll('.rq2-paid [data-r]').forEach((b) => b.onclick = () => { ans.right = b.dataset.r === '1'; draw(); });
     $('rqGo').onclick = async () => {
       const go = $('rqGo'); go.disabled = true;
       const body = { stars: ans.stars, tags: [...ans.tags] };
       if (ans.paid !== null) body.paid = ans.paid;
       if (ans.again !== null) body.again = ans.again;
+      if (typeof ans.right === 'boolean') body.diag_right = ans.right;
       try { await send(body); track('rq_done', { props: { stars: ans.stars, tags: ans.tags.size } }); done(); }
       catch (e) { $('rqErr').textContent = e.message; $('rqErr').classList.remove('hide'); go.disabled = false; }
     };

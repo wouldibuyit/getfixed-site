@@ -762,6 +762,7 @@ Deno.serve(async (req) => {
     if (b.paid === 0 || b.paid === "none") { patch.went_ahead = false; patch.paid = null; }
     else if (Number.isFinite(Number(b.paid)) && Number(b.paid) > 0 && Number(b.paid) < 200000) { patch.went_ahead = true; patch.paid = Math.round(Number(b.paid)); }
     if (typeof b.again === "boolean") patch.hire_again = b.again;
+    if (typeof b.diag_right === "boolean") patch.diag_right = b.diag_right;
     if (Array.isArray(b.tags)) { patch.tags = b.tags.filter((x: unknown) => TAGS.includes(String(x))).slice(0, 6); if ((patch.tags as string[]).includes("On time") && !patch.on_time) patch.on_time = 5; }
     if (!Object.keys(patch).length) return json({ error: "Pick an answer." }, 400);
     if (!existing && !patch.quality) return json({ error: "Tap a star rating first." }, 400);
