@@ -152,7 +152,7 @@ before 17 Dec (ep 1 and ep 2) keep the old wordmark.
 
 Scripts waiting for Jayden's thumbs-up (each episode's script is approved before anything is spent).
 
-**Ep 10, Tina the Termite vs Grant the Grout (Sun 10 Jan 2027, 6pm). Written 29 Dec 2026, sent to Jayden, waiting for his thumbs-up.**
+**Ep 10, Tina the Termite vs Grant the Grout (Sun 10 Jan 2027, 6pm). Written 29 Dec 2026, sent to Jayden, re-sent 1 Jan 2027 (no answer yet), waiting for his thumbs-up.**
 Premise: Tina has moved her dinner party into the bathroom wall, and she's thanking Grant for the leak that made the timber so soft.
 Set: the bathroom (Tina inside the wall cavity, Grant on the other side of the tiles). Reuses saved frames only, no new images:
 Tina `out/hb-05-tina/frame_a.png` (clips A and C), Grant `out/confessions-01-grout/conf_frame.png` (clip B). Request: hb-12-tina-grant.
